@@ -1,15 +1,18 @@
 # Robots.txt for Lens & Latitude (https://lensandlattitude.in)
-# All search engine crawlers and Googlebot are fully allowed to crawl and index all public pages
+# Optimized for Google Search Console, Bing Webmaster Tools, and AI Search Crawlers
 
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /checkout
 
 User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Googlebot-Mobile
 Allow: /
+Disallow: /api/
+Disallow: /checkout
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -17,10 +20,41 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: BingPreview
+Allow: /
+
+User-agent: msnbot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: adidxbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /checkout
 
-# Sitemap Location for Search Engine Crawlers
+# Primary XML Sitemap for Google Search Console & Bing Webmaster Tools
 Sitemap: https://lensandlattitude.in/sitemap.xml
-

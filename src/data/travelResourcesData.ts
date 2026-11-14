@@ -558,9 +558,9 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
   },
 
   // --------------------------------------------------------------------------
-  // 14. SE ASIA PACKING BLUEPRINT
+  // 14. SOLO ASIA PACKING BLUEPRINT
   // --------------------------------------------------------------------------
-  "se-asia-packing-blueprint-30-day": {
+  "solo-asia-packing": {
     topFoods: [
       { name: "Tropical Fruit Medley", desc: "Fresh dragonfruit, golden mango, rambutan, and sweet mangosteen bought at street stalls" },
       { name: "Night Market Pad Thai", desc: "Fresh wok-fried tamarind noodles prepared in under 2 minutes for less than $2 USD" },
@@ -730,17 +730,45 @@ export function getTravelResourcesForPost(postId: string, title?: string, tag?: 
     return TRAVEL_RESOURCES_BY_POST[postId];
   }
 
-  // Fallback matching by tag or keyword
+  // Fallback matching by postId, title, or tag keywords
+  const lowerAll = `${postId} ${title || ""} ${tag || ""}`.toLowerCase();
   const lowerTitle = (title || "").toLowerCase();
-  const lowerTag = (tag || "").toLowerCase();
 
-  if (lowerTitle.includes("vietnam") || lowerTag.includes("vietnam")) {
+  if (
+    lowerAll.includes("vietnam") ||
+    lowerAll.includes("hanoi") ||
+    lowerAll.includes("ho chi minh") ||
+    lowerAll.includes("saigon") ||
+    lowerAll.includes("hoi an") ||
+    lowerAll.includes("da nang") ||
+    lowerAll.includes("ninh binh") ||
+    lowerAll.includes("ha long") ||
+    lowerAll.includes("sapa")
+  ) {
     return TRAVEL_RESOURCES_BY_POST["vietnam-secrets-2025"];
   }
-  if (lowerTitle.includes("phuket") || lowerTitle.includes("thailand") || lowerTag.includes("thailand")) {
+  if (
+    lowerAll.includes("phuket") ||
+    lowerAll.includes("thailand") ||
+    lowerAll.includes("thai") ||
+    lowerAll.includes("krabi") ||
+    lowerAll.includes("samui") ||
+    lowerAll.includes("koh chang") ||
+    lowerAll.includes("ayutthaya") ||
+    lowerAll.includes("chiang mai")
+  ) {
     return TRAVEL_RESOURCES_BY_POST["phuket-expedition-guide"];
   }
-  if (lowerTitle.includes("malaysia") || lowerTitle.includes("penang") || lowerTitle.includes("langkawi")) {
+  if (
+    lowerAll.includes("malaysia") ||
+    lowerAll.includes("penang") ||
+    lowerAll.includes("langkawi") ||
+    lowerAll.includes("kuala lumpur") ||
+    lowerAll.includes("ipoh") ||
+    lowerAll.includes("malacca") ||
+    lowerAll.includes("cameron") ||
+    lowerAll.includes("sabah")
+  ) {
     return TRAVEL_RESOURCES_BY_POST["malaysia-expedition-2025"];
   }
   if (lowerTitle.includes("amritsar") || lowerTitle.includes("punjab")) {
@@ -765,7 +793,7 @@ export function getTravelResourcesForPost(postId: string, title?: string, tag?: 
     return TRAVEL_RESOURCES_BY_POST["mobile-photography-masterclass"];
   }
   if (lowerTitle.includes("pack")) {
-    return TRAVEL_RESOURCES_BY_POST["se-asia-packing-blueprint-30-day"];
+    return TRAVEL_RESOURCES_BY_POST["solo-asia-packing"];
   }
   if (lowerTitle.includes("slow")) {
     return TRAVEL_RESOURCES_BY_POST["slow-travel-philosophy"];

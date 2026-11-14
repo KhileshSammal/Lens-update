@@ -4,14 +4,23 @@
 
 ## Core Sections & Documentation
 - [Destinations Directory](https://lensandlattitude.in/destinations): Comprehensive travel itineraries across Uttarakhand, Kerala, Punjab, Goa, Thailand, Malaysia, and Vietnam.
-- [Travel Journal & Blog](https://lensandlattitude.in/blog): Documentary field notes, packing checklists, food guides, and route logistics.
+- [Travel Journal & Blog](https://lensandlattitude.in/blog): 78 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
 - [Patal Bhuvaneshwar Caves Guide](https://lensandlattitude.in/blog/patal-bhuvneswar-cave-secrets): Visitor guide to Uttarakhand's sacred subterranean limestone cave temple in Pithoragarh.
 - [Nainital & Kumaon Lakes Itinerary](https://lensandlattitude.in/blog/nainital-heights-2025): 5-day mountain route covering Nainital, Bhimtal, Sattal, and local logistics.
 - [Archival Print Store](https://lensandlattitude.in/shop): Museum-grade fine art photography prints on archival cotton rag paper.
 - [About Khilesh Sammal](https://lensandlattitude.in/bio): Background, artistic philosophy, and commercial portfolio.
 - [Editorial & Commercial Contact](https://lensandlattitude.in/contact): Inquiries for licensing, assignments, and collaborations.
 
-## Policies & Compliance
+## Regional Travel Cornerstones (India -> Southeast Asia)
+- [Thailand Trip Cost from India](https://lensandlattitude.in/thailand-trip-cost-from-india): Three dated travel styles, flights, islands, and ferries.
+- [Thailand Entry Requirements for Indians](https://lensandlattitude.in/thailand-entry-requirements-for-indians): Official Thai Embassy and TDAC arrival readiness checklist.
+- [Malaysia Trip Cost from India](https://lensandlattitude.in/malaysia-trip-cost-from-india): Peninsula rail, island, and Borneo budget comparisons.
+- [Malaysia Entry Requirements for Indians](https://lensandlattitude.in/malaysia-entry-requirements-for-indians): Malaysia Immigration visa rules and MDAC filing checklist.
+- [Vietnam Trip Cost from India](https://lensandlattitude.in/vietnam-trip-cost-from-india): Transparent north-only vs. north-to-south budgets.
+- [Vietnam Visa Guide for Indians](https://lensandlattitude.in/vietnam-visa-guide-for-indians): National e-visa portal accuracy and entry checkpoint rules.
+
+## Sitemap & Policies
+- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Full index of 102 canonical pages and photography dispatches.
 - [Privacy Policy](https://lensandlattitude.in/privacy-policy): Privacy practices, cookies, and data processing.
 - [Terms of Use](https://lensandlattitude.in/terms-of-use): Terms and conditions governing site access and content usage.
 - [Shipping Policy](https://lensandlattitude.in/shipping-policy): Domestic and international print shipping timelines and packaging.

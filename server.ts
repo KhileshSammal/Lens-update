@@ -5,7 +5,7 @@ import { createServer as createViteServer } from "vite";
 import Stripe from "stripe";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
-import { injectSeoTagsIntoHtml } from "./src/utils/routerSeo";
+import { injectSeoTagsIntoHtml, isKnownRoute, getSeoMetadata } from "./src/utils/routerSeo";
 
 // Load local environment variables from .env file
 dotenv.config();
@@ -58,28 +58,42 @@ async function startServer() {
 
   // Explicit handlers for search engine robots.txt and sitemap.xml
   app.get("/robots.txt", (req, res) => {
-    const robotsPath = path.join(process.cwd(), "public", "robots.txt");
+    const publicRobots = path.join(process.cwd(), "public", "robots.txt");
+    const distRobots = path.join(process.cwd(), "dist", "robots.txt");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=86400");
     res.setHeader("X-Robots-Tag", "all");
-    if (fs.existsSync(robotsPath)) {
-      res.status(200).sendFile(robotsPath);
+    const target = [publicRobots, distRobots].find(p => fs.existsSync(p));
+    if (target) {
+      res.status(200).sendFile(target);
     } else {
-      res.status(200).send("User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://lensandlattitude.in/sitemap.xml\n");
+      res.status(200).send("User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout\n\nSitemap: https://lensandlattitude.in/sitemap.xml\n");
     }
   });
 
   app.get("/sitemap.xml", (req, res) => {
-    const sitemapPath = path.join(process.cwd(), "public", "sitemap.xml");
+    const publicSitemap = path.join(process.cwd(), "public", "sitemap.xml");
+    const distSitemap = path.join(process.cwd(), "dist", "sitemap.xml");
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=3600");
     res.setHeader("X-Robots-Tag", "all");
-    if (fs.existsSync(sitemapPath)) {
-      res.status(200).sendFile(sitemapPath);
+    const target = [publicSitemap, distSitemap].find(p => fs.existsSync(p));
+    if (target) {
+      res.status(200).sendFile(target);
     } else {
       res.status(404).send("Sitemap not found");
     }
   });
+
+  // Optional Bing IndexNow verification key file handler when INDEXNOW_KEY env is configured
+  const indexNowKey = (process.env.INDEXNOW_KEY || "").trim();
+  if (indexNowKey && /^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) {
+    app.get(`/${indexNowKey}.txt`, (req, res) => {
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.status(200).send(indexNowKey);
+    });
+  }
 
   // Explicit handler for Google AdSense ads.txt verification crawler
   app.get("/ads.txt", (req, res) => {
@@ -133,7 +147,7 @@ async function startServer() {
     if (target) {
       res.status(200).sendFile(target);
     } else {
-      res.status(200).send("# Lens & Latitude\n\n> Documentary travel photography and slows-travel guides by Khilesh Sammal.\n\n## Guides\n- [Destinations](https://lensandlattitude.in/destinations): Comprehensive travel itineraries.\n- [Travel Blog](https://lensandlattitude.in/blog): Documentary field notes.\n");
+      res.status(200).send("# Lens & Latitude\n\n> Documentary travel photography and slow-travel guides by Khilesh Sammal.\n\n## Guides\n- [Destinations](https://lensandlattitude.in/destinations): Comprehensive travel itineraries.\n- [Travel Blog](https://lensandlattitude.in/blog): Documentary field notes.\n");
     }
   });
 
@@ -279,12 +293,18 @@ async function startServer() {
       if (req.path.startsWith("/api/")) return next();
       try {
         const url = req.originalUrl;
+        const normalizedReqPath = req.path === "/" ? "/" : req.path.replace(/\/$/, "");
+        const known = isKnownRoute(normalizedReqPath);
+        const seoMeta = getSeoMetadata(normalizedReqPath);
+        if (known && req.path !== seoMeta.canonicalPath && req.path !== "/index.html") {
+          return res.redirect(301, seoMeta.canonicalPath);
+        }
         const rawTemplate = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf-8");
         const viteTransformed = await vite.transformIndexHtml(url, rawTemplate);
-        const finalHtml = injectSeoTagsIntoHtml(viteTransformed, req.path);
-        res.status(200).set({
-          "Content-Type": "text/html",
-          "X-Robots-Tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        const finalHtml = injectSeoTagsIntoHtml(viteTransformed, normalizedReqPath);
+        res.status(known ? 200 : 404).set({
+          "Content-Type": "text/html; charset=utf-8",
+          "X-Robots-Tag": seoMeta.robots
         }).end(finalHtml);
       } catch (e: any) {
         vite.ssrFixStacktrace(e);
@@ -312,12 +332,18 @@ async function startServer() {
     app.get("*", (req, res) => {
       try {
         if (fs.existsSync(indexHtmlPath)) {
+          const normalizedReqPath = req.path === "/" ? "/" : req.path.replace(/\/$/, "");
+          const known = isKnownRoute(normalizedReqPath);
+          const seoMeta = getSeoMetadata(normalizedReqPath);
+          if (known && req.path !== seoMeta.canonicalPath && req.path !== "/index.html") {
+            return res.redirect(301, seoMeta.canonicalPath);
+          }
           const rawHtml = fs.readFileSync(indexHtmlPath, "utf-8");
-          const renderedHtml = injectSeoTagsIntoHtml(rawHtml, req.path);
-          res.status(200).set({
-            "Content-Type": "text/html",
-            "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
-            "X-Robots-Tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          const renderedHtml = injectSeoTagsIntoHtml(rawHtml, normalizedReqPath);
+          res.status(known ? 200 : 404).set({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": known ? "public, max-age=3600, stale-while-revalidate=86400" : "no-store",
+            "X-Robots-Tag": seoMeta.robots
           }).send(renderedHtml);
         } else {
           res.status(404).send("Application build not found.");
@@ -325,7 +351,7 @@ async function startServer() {
       } catch (error) {
         console.error("Error serving page with SEO injection:", error);
         res.status(200).set({
-          "Content-Type": "text/html",
+          "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
           "X-Robots-Tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         }).sendFile(indexHtmlPath);

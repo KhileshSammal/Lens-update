@@ -541,7 +541,7 @@ export const VietnamExpeditionView = memo(({ onBackToHome, onOpenBlog }: Vietnam
 
         {/* FULL BLOG ITINERARY LINK */}
         <DestinationBlogLinkCard 
-          blogPostId="vietnam-12-day-expedition"
+          blogPostId="vietnam-secrets-2025"
           destinationLabel="Vietnam Expedition"
           onOpenBlog={onOpenBlog}
         />

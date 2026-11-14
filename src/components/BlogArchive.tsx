@@ -28,6 +28,7 @@ import { TripCopyBanner } from "./TripCopyBanner";
 import { PremiumTravelResourcesSection } from "./PremiumTravelResourcesSection";
 import { getTravelResourcesForPost } from "../data/travelResourcesData";
 import { formatInlineText } from "../utils/formatText";
+import { routeToPath } from "../utils/routerSeo";
 
 interface BlogArchiveProps {
   onBackToHome: () => void;
@@ -705,7 +706,9 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {recommendedPosts.map((post) => (
+                {recommendedPosts.map((post) => {
+                  const postHref = routeToPath("blog-archive", post.id);
+                  return (
                   <motion.article
                     key={post.id}
                     id={`recommended-post-${post.id}`}
@@ -743,7 +746,18 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
                       </div>
 
                       <h4 className="text-lg font-serif font-bold text-white group-hover:text-amber-400 transition-colors leading-snug line-clamp-2 mb-2">
-                        {post.title}
+                        <a
+                          href={postHref}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onSelectBlogPost(post.id);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="focus:outline-none"
+                        >
+                          {post.title}
+                        </a>
                       </h4>
 
                       <p className="text-xs text-zinc-400 font-sans leading-relaxed line-clamp-2 mb-4">
@@ -751,12 +765,22 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-amber-400 font-ui font-semibold uppercase tracking-wider group-hover:text-amber-300">
+                    <a
+                      href={postHref}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSelectBlogPost(post.id);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-amber-400 font-ui font-semibold uppercase tracking-wider group-hover:text-amber-300"
+                    >
                       <span>Read Dispatch</span>
                       <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </div>
+                    </a>
                   </motion.article>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}
@@ -834,7 +858,9 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
         {/* Article Cards Grid */}
         {filteredPosts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, idx) => (
+            {filteredPosts.map((post, idx) => {
+              const postHref = routeToPath("blog-archive", post.id);
+              return (
               <motion.article 
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -867,7 +893,17 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
                     </div>
 
                     <h2 className="text-xl font-serif font-bold text-white group-hover:text-amber-400 transition-colors leading-snug mb-3">
-                      {post.title}
+                      <a
+                        href={postHref}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onSelectBlogPost(post.id);
+                        }}
+                        className="focus:outline-none"
+                      >
+                        {post.title}
+                      </a>
                     </h2>
 
                     <p className="text-zinc-400 text-xs font-sans leading-relaxed line-clamp-3">
@@ -876,12 +912,21 @@ export const BlogArchive = memo(({ onBackToHome, openBlogPostId, onSelectBlogPos
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5 text-xs text-amber-400 font-ui font-semibold uppercase tracking-wider group-hover:text-amber-300">
+                <a
+                  href={postHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onSelectBlogPost(post.id);
+                  }}
+                  className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5 text-xs text-amber-400 font-ui font-semibold uppercase tracking-wider group-hover:text-amber-300"
+                >
                   <span>Read Article</span>
                   <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </div>
+                </a>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-24 border border-dashed border-zinc-800 rounded-lg">

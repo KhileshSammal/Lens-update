@@ -70,6 +70,18 @@
       ]
     },
     {
+      "identifier": "urn:air:lensandlattitude.in:guides:southeast-asia-cornerstones",
+      "displayName": "Thailand, Malaysia & Vietnam Planning Guides",
+      "type": "text/html",
+      "url": "https://lensandlattitude.in/thailand-trip-cost-from-india",
+      "description": "59 country-specific guides for Thailand, Malaysia, and Vietnam covering entry rules, budgets from India, rail/ferry logistics, street food, and regional photography.",
+      "representativeQueries": [
+        "thailand trip cost and entry requirements from india",
+        "malaysia mdac and public transport guide",
+        "vietnam national e-visa and night train guide"
+      ]
+    },
+    {
       "identifier": "urn:air:lensandlattitude.in:contact:licensing",
       "displayName": "Editorial & Commercial Licensing Inquiries",
       "type": "text/html",

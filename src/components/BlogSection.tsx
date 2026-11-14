@@ -2,6 +2,7 @@ import { memo } from "react";
 import { motion } from "motion/react";
 import { Tag, Clock, ChevronRight } from "lucide-react";
 import { DETAILED_BLOG_POSTS } from "../blogData";
+import { routeToPath } from "../utils/routerSeo";
 
 interface BlogSectionProps {
   onSelectPost: (id: string) => void;
@@ -21,17 +22,23 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
           <h2 className="text-3xl md:text-4xl font-serif mb-2">The Journal</h2>
           <p className="text-accent text-xs md:text-sm italic font-ui font-medium">Detailed guides and personal notes.</p>
         </div>
-        <button 
-          onClick={() => onSelectPost("archive-list")}
+        <a 
+          href="/blog"
+          onClick={(e) => {
+            e.preventDefault();
+            onSelectPost("archive-list");
+          }}
           aria-label="View all journal articles in archive"
-          className="text-text-dim hover:text-accent font-ui font-bold text-xs uppercase tracking-widest border border-border-main hover:border-accent/40 px-5 py-2.5 transition-all w-fit cursor-pointer"
+          className="text-text-dim hover:text-accent font-ui font-bold text-xs uppercase tracking-widest border border-border-main hover:border-accent/40 px-5 py-2.5 transition-all w-fit cursor-pointer inline-block"
         >
           View All Posts
-        </button>
+        </a>
       </motion.div>
       
       <div className="grid md:grid-cols-2 gap-10 md:gap-16">
-        {DETAILED_BLOG_POSTS.slice(0, 2).map((post, idx) => (
+        {DETAILED_BLOG_POSTS.slice(0, 2).map((post, idx) => {
+          const postHref = routeToPath("blog-archive", post.id);
+          return (
           <motion.article 
             key={post.id} 
             onClick={() => onSelectPost(post.id)}
@@ -58,9 +65,10 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
             </div>
             <h3 className="text-xl md:text-2xl font-serif mb-4 leading-tight transition-all group-hover:text-accent">
               <a 
-                href={`/blog/${post.id}`}
+                href={postHref}
                 onClick={(e) => {
                   e.preventDefault();
+                  e.stopPropagation();
                   onSelectPost(post.id);
                 }}
                 className="hover:underline focus:outline-none"
@@ -69,9 +77,10 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
               </a>
             </h3>
             <a 
-              href={`/blog/${post.id}`}
+              href={postHref}
               onClick={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 onSelectPost(post.id);
               }}
               aria-label={`Read full post: ${post.title}`}
@@ -80,7 +89,8 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
               Read Post <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
             </a>
           </motion.article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
