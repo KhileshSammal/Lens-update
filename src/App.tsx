@@ -1,9 +1,6 @@
-import { useState, useEffect, useMemo, useCallback, lazy, Suspense } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense, type ComponentType, type ComponentProps, type FC } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  TRIP_ID_TO_VIEW_MAP,
-  TRIP_ID_TO_BLOG_ID_MAP
-} from "./constants";
+import { TRIP_ID_TO_VIEW_MAP, TRIP_ID_TO_BLOG_ID_MAP } from "./constants";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -15,25 +12,117 @@ import { FAQSection } from "./components/FAQSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { AuthProvider } from "./context/AuthContext";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { DatabaseConsoleModal } from "./components/DatabaseConsoleModal";
 import { parseCurrentRoute, routeToPath, updatePageSeo, AppView } from "./utils/routerSeo";
+import { initWebMcpTools } from "./utils/webmcp";
 
-// Code-split secondary views for high performance & ultra-fast initial page load
-const ContactView = lazy(() => import("./components/ContactView").then(m => ({ default: m.ContactView })));
-const BlogArchive = lazy(() => import("./components/BlogArchive").then(m => ({ default: m.BlogArchive })));
-const CheckoutView = lazy(() => import("./components/CheckoutView").then(m => ({ default: m.CheckoutView })));
-const ShopView = lazy(() => import("./components/ShopView").then(m => ({ default: m.ShopView })));
-const ThailandDiariesView = lazy(() => import("./components/ThailandDiariesView").then(m => ({ default: m.ThailandDiariesView })));
-const MalaysiaExpeditionView = lazy(() => import("./components/MalaysiaExpeditionView").then(m => ({ default: m.MalaysiaExpeditionView })));
-const AmritsarExpeditionView = lazy(() => import("./components/AmritsarExpeditionView").then(m => ({ default: m.AmritsarExpeditionView })));
-const KeralaExpeditionView = lazy(() => import("./components/KeralaExpeditionView").then(m => ({ default: m.KeralaExpeditionView })));
-const PatalBhuvaneshwarExpeditionView = lazy(() => import("./components/PatalBhuvaneshwarExpeditionView").then(m => ({ default: m.PatalBhuvaneshwarExpeditionView })));
-const RishikeshExpeditionView = lazy(() => import("./components/RishikeshExpeditionView").then(m => ({ default: m.RishikeshExpeditionView })));
-const GoaExpeditionView = lazy(() => import("./components/GoaExpeditionView").then(m => ({ default: m.GoaExpeditionView })));
-const VietnamExpeditionView = lazy(() => import("./components/VietnamExpeditionView").then(m => ({ default: m.VietnamExpeditionView })));
-const ExploringSoonView = lazy(() => import("./components/ExploringSoonView").then(m => ({ default: m.ExploringSoonView })));
-const BioView = lazy(() => import("./components/BioView").then(m => ({ default: m.BioView })));
-const PolicyPageView = lazy(() => import("./components/PolicyPageView").then(m => ({ default: m.PolicyPageView })));
+export interface CartItem {
+  name: string;
+  price: number;
+  img: string;
+  quantity: number;
+}
 
+const MAX_CART_ITEMS = 30;
+const MAX_ITEM_QUANTITY = 20;
+
+function ssrLazy<T extends ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+): FC<ComponentProps<T>> & { preload: () => Promise<void> } {
+  let LoadedComponent: T | null = null;
+  let loadPromise: Promise<{ default: T }> | null = null;
+
+  const ensureLoaded = () => {
+    if (!loadPromise) {
+      loadPromise = loader().then((mod) => {
+        LoadedComponent = mod.default;
+        return mod;
+      });
+    }
+    return loadPromise;
+  };
+
+  const LazyComponent = lazy(ensureLoaded);
+  const PreloadableComponent = ((props: ComponentProps<T>) => {
+    if (LoadedComponent) {
+      const Resolved = LoadedComponent;
+      return <Resolved {...props} />;
+    }
+    return <LazyComponent {...props} />;
+  }) as FC<ComponentProps<T>> & { preload: () => Promise<void> };
+
+  PreloadableComponent.preload = async () => {
+    await ensureLoaded();
+  };
+
+  return PreloadableComponent;
+}
+
+// Lazy-load secondary pages and modals so the initial home page bundle stays small and fast
+const NewsletterPromptModal = ssrLazy(() =>
+  import("./components/NewsletterPromptModal").then((m) => ({ default: m.NewsletterPromptModal }))
+);
+const ContactView = ssrLazy(() =>
+  import("./components/ContactView").then((m) => ({ default: m.ContactView }))
+);
+const BlogArchive = ssrLazy(() =>
+  import("./components/BlogArchive").then((m) => ({ default: m.BlogArchive }))
+);
+const CheckoutView = ssrLazy(() =>
+  import("./components/CheckoutView").then((m) => ({ default: m.CheckoutView }))
+);
+const ShopView = ssrLazy(() =>
+  import("./components/ShopView").then((m) => ({ default: m.ShopView }))
+);
+const ThailandDiariesView = ssrLazy(() =>
+  import("./components/ThailandDiariesView").then((m) => ({ default: m.ThailandDiariesView }))
+);
+const MalaysiaExpeditionView = ssrLazy(() =>
+  import("./components/MalaysiaExpeditionView").then((m) => ({ default: m.MalaysiaExpeditionView }))
+);
+const AmritsarExpeditionView = ssrLazy(() =>
+  import("./components/AmritsarExpeditionView").then((m) => ({ default: m.AmritsarExpeditionView }))
+);
+const KeralaExpeditionView = ssrLazy(() =>
+  import("./components/KeralaExpeditionView").then((m) => ({ default: m.KeralaExpeditionView }))
+);
+const PatalBhuvaneshwarExpeditionView = ssrLazy(() =>
+  import("./components/PatalBhuvaneshwarExpeditionView").then((m) => ({
+    default: m.PatalBhuvaneshwarExpeditionView,
+  }))
+);
+const RishikeshExpeditionView = ssrLazy(() =>
+  import("./components/RishikeshExpeditionView").then((m) => ({ default: m.RishikeshExpeditionView }))
+);
+const GoaExpeditionView = ssrLazy(() =>
+  import("./components/GoaExpeditionView").then((m) => ({ default: m.GoaExpeditionView }))
+);
+const VietnamExpeditionView = ssrLazy(() =>
+  import("./components/VietnamExpeditionView").then((m) => ({ default: m.VietnamExpeditionView }))
+);
+const ExploringSoonView = ssrLazy(() =>
+  import("./components/ExploringSoonView").then((m) => ({ default: m.ExploringSoonView }))
+);
+const BioView = ssrLazy(() =>
+  import("./components/BioView").then((m) => ({ default: m.BioView }))
+);
+const PolicyPageView = ssrLazy(() =>
+  import("./components/PolicyPageView").then((m) => ({ default: m.PolicyPageView }))
+);
+const AdminPortalView = ssrLazy(() =>
+  import("./components/AdminPortalView").then((m) => ({ default: m.AdminPortalView }))
+);
+const AdminNewsletterDashboard = ssrLazy(() =>
+  import("./components/AdminNewsletterDashboard").then((m) => ({
+    default: m.AdminNewsletterDashboard,
+  }))
+);
+
+/**
+ * Fallback spinner displayed briefly while a lazy-loaded page chunk downloads.
+ */
 const ViewLoadingFallback = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center bg-bg text-text-main py-24 transition-colors">
     <div className="w-10 h-10 border-2 border-accent/20 border-t-accent rounded-full animate-spin mb-4" />
@@ -42,39 +131,165 @@ const ViewLoadingFallback = () => (
 );
 
 /**
- * AppContent Component:
- * Core application controller handling routing, cart state, global toast notifications,
- * and high-performance device rendering across all viewports.
+ * Reads and strictly validates any previously saved cart array from localStorage.
+ * Discards malformed or tampered items so corrupted storage never crashes the UI.
  */
-function AppContent() {
+function loadValidatedCartFromStorage(): CartItem[] {
+  try {
+    const stored = localStorage.getItem("latitude_cart");
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .filter(
+        (item): item is CartItem =>
+          Boolean(item) &&
+          typeof item === "object" &&
+          typeof item.name === "string" &&
+          item.name.trim().length > 0 &&
+          typeof item.price === "number" &&
+          Number.isFinite(item.price) &&
+          item.price > 0 &&
+          typeof item.img === "string" &&
+          (item.img.startsWith("https://") || item.img.startsWith("/"))
+      )
+      .slice(0, MAX_CART_ITEMS)
+      .map((item) => ({
+        name: item.name.slice(0, 120),
+        price: Math.round(item.price),
+        img: item.img.slice(0, 500),
+        quantity:
+          typeof item.quantity === "number" && Number.isFinite(item.quantity)
+            ? Math.max(1, Math.min(MAX_ITEM_QUANTITY, Math.round(item.quantity)))
+            : 1,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Scrolls smoothly to an HTML element ID such as "#directory" or "directory"
+ * without using querySelector (which throws SyntaxError on unexpected hash strings).
+ */
+function scrollToSectionById(hashOrId: string, block: ScrollLogicalPosition = "start"): void {
+  const cleanId = hashOrId.replace(/^#/, "").trim();
+  if (!cleanId) return;
+  const element = document.getElementById(cleanId);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth", block });
+  }
+}
+
+/**
+ * Preloads the lazy page module for the initial route before client hydration so
+ * React 19 hydrateRoot matches server-rendered markup without a Suspense fallback flash.
+ */
+export async function preloadRouteModule(pathname: string, hash: string = ""): Promise<void> {
+  const { view } = parseCurrentRoute(pathname, hash);
+  switch (view) {
+    case "blog-archive":
+      await BlogArchive.preload();
+      break;
+    case "shop":
+      await ShopView.preload();
+      break;
+    case "checkout":
+      await CheckoutView.preload();
+      break;
+    case "contact":
+      await ContactView.preload();
+      break;
+    case "bio":
+      await BioView.preload();
+      break;
+    case "thailand-diaries":
+      await ThailandDiariesView.preload();
+      break;
+    case "malaysia-expedition":
+      await MalaysiaExpeditionView.preload();
+      break;
+    case "amritsar-expedition":
+      await AmritsarExpeditionView.preload();
+      break;
+    case "kerala-expedition":
+      await KeralaExpeditionView.preload();
+      break;
+    case "patal-bhuvaneshwar-expedition":
+      await PatalBhuvaneshwarExpeditionView.preload();
+      break;
+    case "rishikesh-expedition":
+      await RishikeshExpeditionView.preload();
+      break;
+    case "goa-expedition":
+      await GoaExpeditionView.preload();
+      break;
+    case "vietnam-expedition":
+      await VietnamExpeditionView.preload();
+      break;
+    case "mulki-expedition":
+    case "andaman-expedition":
+    case "philippines-expedition":
+    case "nepal-expedition":
+      await ExploringSoonView.preload();
+      break;
+    case "privacy-policy":
+    case "terms-of-use":
+    case "disclaimer":
+    case "shipping-policy":
+    case "return-policy":
+      await PolicyPageView.preload();
+      break;
+    case "admin-portal":
+      await AdminPortalView.preload();
+      break;
+    case "admin-newsletter":
+      await AdminNewsletterDashboard.preload();
+      break;
+    default:
+      break;
+  }
+}
+
+/**
+ * Main controller component managing SPA routing, SEO sync, cart persistence,
+ * toast alerts, and lazy route prefetching.
+ */
+function AppContent({ initialUrl }: { initialUrl?: string }) {
   const { theme, toggleTheme } = useTheme();
 
-  // 1. Current active view route
-  const [view, setView] = useState<AppView>(() => {
-    const route = parseCurrentRoute(window.location.pathname, window.location.hash);
-    return route.view;
-  });
-
-  // 2. Active blog post ID for deep-linking journal articles
-  const [activeBlogPostId, setActiveBlogPostId] = useState<string | null>(() => {
-    const route = parseCurrentRoute(window.location.pathname, window.location.hash);
-    return route.activeBlogPostId;
-  });
-
-  // 3. Persistent travel cart state
-  const [cart, setCart] = useState<any[]>(() => {
-    try {
-      const stored = localStorage.getItem("latitude_cart");
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
+  // Parse the initial URL consistently on both server (initialUrl) and browser (window.location)
+  const initialRoute = useMemo(() => {
+    if (typeof window !== "undefined") {
+      return parseCurrentRoute(window.location.pathname, window.location.hash);
     }
-  });
+    return parseCurrentRoute(initialUrl || "/", "");
+  }, [initialUrl]);
 
-  // 4. Temporary toast notification message
+  const [view, setView] = useState<AppView>(initialRoute.view);
+  const [activeBlogPostId, setActiveBlogPostId] = useState<string | null>(initialRoute.activeBlogPostId);
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isDatabaseConsoleOpen, setIsDatabaseConsoleOpen] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
-  // Synchronize browser URL and dynamic SEO tags whenever view or activeBlogPostId changes
+  // Refs allow stable callbacks to read current cart items and prevent overwriting storage prior to hydration
+  const cartRef = useRef<CartItem[]>(cart);
+  cartRef.current = cart;
+  const hasHydratedCartRef = useRef(false);
+  const scrollTimerRef = useRef<number | null>(null);
+
+  // Clean up any pending scroll timer when the component unmounts
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Single source of truth for syncing document <title>, canonical URL, and JSON-LD SEO tags
   useEffect(() => {
     const path = routeToPath(view, activeBlogPostId);
     if (window.location.pathname !== path && !window.location.hash.startsWith("#/")) {
@@ -83,94 +298,126 @@ function AppContent() {
     updatePageSeo(view, activeBlogPostId);
   }, [view, activeBlogPostId]);
 
-  // Listen for browser back / forward navigation (popstate)
+  // Keep React state in sync when the user clicks Browser Back / Forward
   useEffect(() => {
     const handlePopState = () => {
       const route = parseCurrentRoute(window.location.pathname, window.location.hash);
       setView(route.view);
       setActiveBlogPostId(route.activeBlogPostId);
-      updatePageSeo(route.view, route.activeBlogPostId);
     };
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Handle initial deep-linking anchor scrolling (e.g. #directory, #gallery)
+  // Scroll to deep-linked anchor section on initial load (e.g. /#directory)
   useEffect(() => {
-    const route = parseCurrentRoute(window.location.pathname, window.location.hash);
-    if (route.targetHash) {
-      setTimeout(() => {
-        const element = document.querySelector(route.targetHash!);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 300);
+    if (!initialRoute.targetHash) return;
+    const timer = window.setTimeout(() => {
+      scrollToSectionById(initialRoute.targetHash!);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [initialRoute]);
+
+  // Hydrate saved cart items after initial mount so SSR HTML matches first client render
+  useEffect(() => {
+    setHasMounted(true);
+    const saved = loadValidatedCartFromStorage();
+    hasHydratedCartRef.current = true;
+    if (saved.length > 0) {
+      setCart(saved);
     }
   }, []);
 
-  // Save cart changes to localStorage
+  // Persist cart changes to localStorage only after initial hydration completes
   useEffect(() => {
+    if (!hasHydratedCartRef.current) return;
     try {
       localStorage.setItem("latitude_cart", JSON.stringify(cart));
     } catch (e) {
-      console.error(e);
+      console.error("Failed to save cart:", e);
     }
   }, [cart]);
 
-  // Manage automatic closing of toast notifications (3 seconds)
+  // Automatically hide toast notifications after 3 seconds
   useEffect(() => {
-    if (toastMessage) {
-      const timer = setTimeout(() => setToastMessage(null), 3000);
-      return () => clearTimeout(timer);
-    }
+    if (!toastMessage) return;
+    const timer = window.setTimeout(() => setToastMessage(null), 3000);
+    return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  // Prefetch primary secondary routes during idle time to ensure instant transitions
+  // Prefetch frequently visited page chunks during browser idle time (skip if user enabled Data Saver)
   useEffect(() => {
+    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (navConn?.saveData) return;
+
     const prefetchRoutes = () => {
-      import("./components/BlogArchive");
-      import("./components/ContactView");
-      import("./components/ShopView");
-      import("./components/ThailandDiariesView");
-      import("./components/MalaysiaExpeditionView");
+      void BlogArchive.preload();
+      void ContactView.preload();
+      void ShopView.preload();
+      void ThailandDiariesView.preload();
+      void MalaysiaExpeditionView.preload();
     };
 
-    if (typeof window !== "undefined") {
-      if ("requestIdleCallback" in window) {
-        (window as any).requestIdleCallback(prefetchRoutes);
-      } else {
-        setTimeout(prefetchRoutes, 2000);
-      }
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(prefetchRoutes);
+      return () => {
+        if (typeof window.cancelIdleCallback === "function") {
+          window.cancelIdleCallback(idleId);
+        }
+      };
     }
+
+    const fallbackTimer = globalThis.setTimeout(prefetchRoutes, 2000);
+    return () => globalThis.clearTimeout(fallbackTimer);
   }, []);
 
-  // Cart operations (memoized callbacks)
+  /**
+   * Adds an item to the cart (or increments its quantity up to MAX_ITEM_QUANTITY).
+   * Keeps the React state updater completely pure and triggers toast feedback separately.
+   */
   const handleAddToCart = useCallback((item: { name: string; price: number; img: string }) => {
-    setCart(prev => {
-      const existingIdx = prev.findIndex(i => i.name === item.name);
-      if (existingIdx > -1) {
+    const existingItem = cartRef.current.find((i) => i.name === item.name);
+
+    if (existingItem && existingItem.quantity >= MAX_ITEM_QUANTITY) {
+      setToastMessage(`Maximum limit (${MAX_ITEM_QUANTITY}) reached for ${item.name}.`);
+      return;
+    }
+
+    if (!existingItem && cartRef.current.length >= MAX_CART_ITEMS) {
+      setToastMessage(`Cart limit of ${MAX_CART_ITEMS} items reached.`);
+      return;
+    }
+
+    setCart((prev) => {
+      const idx = prev.findIndex((i) => i.name === item.name);
+      if (idx > -1) {
         const nextCart = [...prev];
-        nextCart[existingIdx] = {
-          ...nextCart[existingIdx],
-          quantity: nextCart[existingIdx].quantity + 1
+        nextCart[idx] = {
+          ...nextCart[idx],
+          quantity: Math.min(MAX_ITEM_QUANTITY, nextCart[idx].quantity + 1),
         };
-        setToastMessage(`Updated quantity of ${item.name}!`);
         return nextCart;
-      } else {
-        setToastMessage(`Added ${item.name} to cart!`);
-        return [...prev, { ...item, quantity: 1 }];
       }
+      if (prev.length >= MAX_CART_ITEMS) return prev;
+      return [...prev, { ...item, quantity: 1 }];
     });
+
+    setToastMessage(
+      existingItem ? `Updated quantity of ${item.name}!` : `Added ${item.name} to cart!`
+    );
   }, []);
 
   const handleRemoveFromCart = useCallback((name: string) => {
-    setCart(prev => prev.filter(item => item.name !== name));
-    setToastMessage(`Removed from cart.`);
+    setCart((prev) => prev.filter((item) => item.name !== name));
+    setToastMessage("Removed from cart.");
   }, []);
 
   const handleUpdateQuantity = useCallback((name: string, quantity: number) => {
-    setCart(prev => prev.map(item => item.name === name ? { ...item, quantity } : item));
+    const safeQty = Math.max(1, Math.min(MAX_ITEM_QUANTITY, Math.round(Number(quantity) || 1)));
+    setCart((prev) =>
+      prev.map((item) => (item.name === name ? { ...item, quantity: safeQty } : item))
+    );
   }, []);
 
   const handleClearCart = useCallback(() => {
@@ -182,25 +429,27 @@ function AppContent() {
   }, [cart]);
 
   /**
-   * handleNavigate:
-   * View transitions with URL synchronization, SEO updates, and smooth section scrolling
+   * Navigates to a primary view, pushes clean history URL, and scrolls cleanly.
    */
   const handleNavigate = useCallback((targetView: AppView, targetHash?: string) => {
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = null;
+    }
+
     setView(targetView);
     setActiveBlogPostId(null);
+
     const newPath = routeToPath(targetView, null);
     if (window.location.pathname !== newPath) {
       window.history.pushState({}, "", newPath);
     }
-    updatePageSeo(targetView, null);
 
     if (targetView === "home") {
       if (targetHash) {
-        setTimeout(() => {
-          const element = document.querySelector(targetHash);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+        scrollTimerRef.current = window.setTimeout(() => {
+          scrollToSectionById(targetHash, "start");
+          scrollTimerRef.current = null;
         }, 80);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -211,71 +460,103 @@ function AppContent() {
   }, []);
 
   /**
-   * handleSelectPost:
-   * Opens full blog post or archive list, synchronizes route path, and updates SEO metadata
+   * Opens either a specific blog article by ID or the full archive list view.
    */
   const handleSelectPost = useCallback((postId: string | null) => {
     const isList = !postId || postId === "archive-list";
     const selectedId = isList ? null : postId;
     setActiveBlogPostId(selectedId);
     setView("blog-archive");
+
     const newPath = routeToPath("blog-archive", selectedId);
     if (window.location.pathname !== newPath) {
       window.history.pushState({}, "", newPath);
     }
-    updatePageSeo("blog-archive", selectedId);
     window.scrollTo({ top: 0 });
   }, []);
 
   /**
-   * handleSelectTrip:
-   * Unified trip selection handler utilizing centralized lookup tables to eliminate repetitive branching
+   * Opens an expedition page (for full interactive guides) or falls back to its blog article.
    */
-  const handleSelectTrip = useCallback((id: number) => {
-    const mappedView = TRIP_ID_TO_VIEW_MAP[id] as AppView | undefined;
-    if (mappedView) {
-      handleNavigate(mappedView);
-    } else if (TRIP_ID_TO_BLOG_ID_MAP[id]) {
-      handleSelectPost(TRIP_ID_TO_BLOG_ID_MAP[id]);
-    } else {
-      handleNavigate("home");
-    }
-  }, [handleNavigate, handleSelectPost]);
+  const handleSelectTrip = useCallback(
+    (id: number) => {
+      const mappedView = TRIP_ID_TO_VIEW_MAP[id] as AppView | undefined;
+      if (mappedView) {
+        handleNavigate(mappedView);
+      } else if (TRIP_ID_TO_BLOG_ID_MAP[id]) {
+        handleSelectPost(TRIP_ID_TO_BLOG_ID_MAP[id]);
+      } else {
+        handleNavigate("home");
+      }
+    },
+    [handleNavigate, handleSelectPost]
+  );
 
-  const handleBackToHome = useCallback(() => {
-    handleNavigate("home");
-  }, [handleNavigate]);
+  // Stable callbacks prevent memoized child sections (Header, About, Modal) from re-rendering unnecessarily
+  const handleReadBio = useCallback(() => handleNavigate("bio"), [handleNavigate]);
+  const handleBackToHome = useCallback(() => handleNavigate("home"), [handleNavigate]);
+  const handleOpenCheckout = useCallback(() => handleNavigate("checkout"), [handleNavigate]);
+  const handleOpenDatabaseConsole = useCallback(() => setIsDatabaseConsoleOpen(true), []);
+  const handleCloseDatabaseConsole = useCallback(() => setIsDatabaseConsoleOpen(false), []);
 
-  const handleOpenCheckout = useCallback(() => {
-    handleNavigate("checkout");
-  }, [handleNavigate]);
+  // Register WebMCP tools once so AI browser agents can search posts or add presets to cart
+  useEffect(() => {
+    void initWebMcpTools({
+      onNavigate: handleNavigate,
+      onSelectPost: handleSelectPost,
+      onAddToCart: handleAddToCart,
+    });
+  }, [handleNavigate, handleSelectPost, handleAddToCart]);
 
-  // Clean, modular view renderer
+  const homeBreadcrumbNav = (
+    <nav
+      aria-label="Breadcrumb"
+      className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-[11px] font-ui uppercase tracking-widest text-text-dim"
+    >
+      <ol className="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavigate("home");
+            }}
+            className="text-accent hover:underline font-bold"
+          >
+            Home
+          </a>
+        </li>
+        <li aria-hidden="true" className="text-border-main">/</li>
+        <li>
+          <a
+            href="/destinations"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavigate("home", "#directory");
+            }}
+            className="hover:text-accent transition-colors"
+          >
+            India &amp; Southeast Asia Expeditions
+          </a>
+        </li>
+        <li aria-hidden="true" className="text-border-main">/</li>
+        <li aria-current="page" className="text-text-main font-semibold">
+          Field Journal &amp; Portfolio
+        </li>
+      </ol>
+    </nav>
+  );
+
+  /**
+   * Renders the active view based on the current route state.
+   */
   const renderCurrentView = () => {
     switch (view) {
-      case "home":
-        return (
-          <>
-            <Hero />
-            <About onReadBio={() => handleNavigate("bio")} />
-            <Directory onSelectTrip={handleSelectTrip} />
-            <PortfolioGallery />
-            <ExpeditionHub 
-              cartItems={cart}
-              onAddToCart={handleAddToCart}
-              onOpenCheckout={handleOpenCheckout}
-            />
-            <BlogSection onSelectPost={handleSelectPost} />
-            <FAQSection />
-            <ContactSection onNavigate={handleNavigate} />
-          </>
-        );
-
       case "blog-archive":
         return (
-          <BlogArchive 
-            onBackToHome={handleBackToHome} 
-            openBlogPostId={activeBlogPostId} 
+          <BlogArchive
+            onBackToHome={handleBackToHome}
+            openBlogPostId={activeBlogPostId}
             onSelectBlogPost={handleSelectPost}
             onNavigate={handleNavigate}
           />
@@ -283,7 +564,7 @@ function AppContent() {
 
       case "shop":
         return (
-          <ShopView 
+          <ShopView
             onBackToHome={handleBackToHome}
             onAddToCart={handleAddToCart}
             onOpenCheckout={handleOpenCheckout}
@@ -293,7 +574,7 @@ function AppContent() {
 
       case "checkout":
         return (
-          <CheckoutView 
+          <CheckoutView
             cartItems={cart}
             onRemoveFromCart={handleRemoveFromCart}
             onUpdateQuantity={handleUpdateQuantity}
@@ -303,12 +584,7 @@ function AppContent() {
         );
 
       case "contact":
-        return (
-          <ContactView 
-            onBackToHome={handleBackToHome}
-            onNavigate={handleNavigate}
-          />
-        );
+        return <ContactView onBackToHome={handleBackToHome} onNavigate={handleNavigate} />;
 
       case "thailand-diaries":
         return <ThailandDiariesView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
@@ -336,10 +612,10 @@ function AppContent() {
 
       case "mulki-expedition":
         return (
-          <ExploringSoonView 
+          <ExploringSoonView
             locationName="Mulki Expedition"
             subtitle="Karnataka Surfing Haven"
-            bgImage="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+            bgImage="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80&fm=webp"
             category="India Expeditions"
             expectedDate="Late 2026"
             onBackToHome={handleBackToHome}
@@ -348,10 +624,10 @@ function AppContent() {
 
       case "andaman-expedition":
         return (
-          <ExploringSoonView 
+          <ExploringSoonView
             locationName="Andaman Islands"
             subtitle="Emerald Archipelago"
-            bgImage="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1200&q=80"
+            bgImage="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1200&q=80&fm=webp"
             category="India Expeditions"
             expectedDate="Early 2027"
             onBackToHome={handleBackToHome}
@@ -360,10 +636,10 @@ function AppContent() {
 
       case "philippines-expedition":
         return (
-          <ExploringSoonView 
+          <ExploringSoonView
             locationName="Philippines Expedition"
             subtitle="Tropical Archipelagos"
-            bgImage="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80"
+            bgImage="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80&fm=webp"
             category="International Expeditions"
             expectedDate="Mid 2027"
             onBackToHome={handleBackToHome}
@@ -372,10 +648,10 @@ function AppContent() {
 
       case "nepal-expedition":
         return (
-          <ExploringSoonView 
+          <ExploringSoonView
             locationName="Nepal Heights"
             subtitle="Himalayan Sanctuary"
-            bgImage="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+            bgImage="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80&fm=webp"
             category="International Expeditions"
             expectedDate="Autumn 2026"
             onBackToHome={handleBackToHome}
@@ -395,9 +671,9 @@ function AppContent() {
       case "destinations":
         return (
           <>
-            <Hero />
+            <Hero onNavigate={handleNavigate} />
             <Directory onSelectTrip={handleSelectTrip} />
-            <ExpeditionHub 
+            <ExpeditionHub
               cartItems={cart}
               onAddToCart={handleAddToCart}
               onOpenCheckout={handleOpenCheckout}
@@ -409,28 +685,34 @@ function AppContent() {
         );
 
       case "privacy-policy":
-        return <PolicyPageView policyType="privacy-policy" onNavigate={handleNavigate} />;
-
       case "terms-of-use":
-        return <PolicyPageView policyType="terms-of-use" onNavigate={handleNavigate} />;
-
       case "disclaimer":
-        return <PolicyPageView policyType="disclaimer" onNavigate={handleNavigate} />;
-
       case "shipping-policy":
-        return <PolicyPageView policyType="shipping-policy" onNavigate={handleNavigate} />;
-
       case "return-policy":
-        return <PolicyPageView policyType="return-policy" onNavigate={handleNavigate} />;
+        return <PolicyPageView policyType={view} onNavigate={handleNavigate} />;
 
+      case "admin-portal":
+        return (
+          <AdminPortalView
+            initialSection="overview"
+            onBackToHome={handleBackToHome}
+            onSelectPost={handleSelectPost}
+          />
+        );
+
+      case "admin-newsletter":
+        return <AdminNewsletterDashboard onBackToHome={handleBackToHome} />;
+
+      case "home":
       default:
         return (
           <>
-            <Hero />
-            <About onReadBio={() => handleNavigate("bio")} />
+            <Hero onNavigate={handleNavigate} />
+            {view === "home" && homeBreadcrumbNav}
+            <About onReadBio={handleReadBio} />
             <Directory onSelectTrip={handleSelectTrip} />
             <PortfolioGallery />
-            <ExpeditionHub 
+            <ExpeditionHub
               cartItems={cart}
               onAddToCart={handleAddToCart}
               onOpenCheckout={handleOpenCheckout}
@@ -444,23 +726,37 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-bg selection:bg-accent selection:text-black">
-      <Header 
-        currentView={view} 
-        onNavigate={handleNavigate} 
-        onSelectPost={handleSelectPost} 
+    <div className="min-h-screen bg-bg selection:bg-accent selection:text-black overflow-x-clip">
+      <Header
+        currentView={view}
+        onNavigate={handleNavigate}
+        onSelectPost={handleSelectPost}
         totalCartItems={totalCartItems}
         theme={theme}
         toggleTheme={toggleTheme}
+        onOpenDatabaseConsole={handleOpenDatabaseConsole}
       />
-      
+
       <main>
-        <Suspense fallback={<ViewLoadingFallback />}>
-          {renderCurrentView()}
-        </Suspense>
+        <Suspense fallback={<ViewLoadingFallback />}>{renderCurrentView()}</Suspense>
       </main>
 
       <Footer onNavigate={handleNavigate} />
+
+      {hasMounted && (
+        <Suspense fallback={null}>
+          <NewsletterPromptModal />
+        </Suspense>
+      )}
+
+      {isDatabaseConsoleOpen && (
+        <DatabaseConsoleModal
+          isOpen={isDatabaseConsoleOpen}
+          onClose={handleCloseDatabaseConsole}
+          onNavigate={handleNavigate}
+          onSelectPost={handleSelectPost}
+        />
+      )}
 
       {/* Floating Toast Notification */}
       <AnimatePresence>
@@ -469,9 +765,9 @@ function AppContent() {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[100] bg-zinc-950 border border-accent/40 text-white px-5 py-4 rounded-sm shadow-2xl flex items-center gap-3 max-w-sm font-sans"
+            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 sm:left-auto md:bottom-10 md:right-10 z-[100] bg-zinc-950 border border-accent/40 text-white px-5 py-4 rounded-sm shadow-2xl flex items-center gap-3 sm:max-w-sm font-sans"
           >
-            <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
             <p className="text-xs uppercase tracking-widest font-ui font-semibold">{toastMessage}</p>
           </motion.div>
         )}
@@ -480,10 +776,14 @@ function AppContent() {
   );
 }
 
-export default function App() {
+export default function App({ initialUrl }: { initialUrl?: string }) {
   return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppContent initialUrl={initialUrl} />
+        </AuthProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }

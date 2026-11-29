@@ -31,7 +31,7 @@ export const ExploringSoonView = memo(({
       {/* Background Film Grain Overlay */}
       <div className="fixed inset-0 pointer-events-none opacity-5 z-50 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Navigation Back Header */}
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
@@ -58,8 +58,12 @@ export const ExploringSoonView = memo(({
         >
           <img 
             src={bgImage} 
+            width={1920}
+            height={1080}
             alt={`Upcoming expedition preview for ${locationName} — ${subtitle}`} 
+            title={`${locationName} — ${subtitle} Upcoming Expedition Preview`}
             className="w-full h-full object-cover brightness-[0.75]"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />

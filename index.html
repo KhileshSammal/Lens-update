@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Lens & Latitude | Travel Photography & Expeditions</title>
     
     <!-- Performance & Preconnect Resource Hints -->
@@ -17,8 +20,19 @@
     <meta name="theme-color" content="#0c0c0e" />
 
     <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-BLV06FW15K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <!-- Meta Tags for SEO & Monetization -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4403028175426468"
@@ -28,24 +42,26 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="description" content="Lens & Latitude by Khilesh Sammal — Documentary travel stories, slow-travel itineraries across India & Southeast Asia, and expedition field photography." />
+    <meta name="description" content="Explore travel photography and slow travel expeditions on Lens &amp; Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia." />
+    <meta name="keywords" content="Lens &amp; Latitude, travel photography, expeditions, slow travel itineraries India, Khilesh Sammal, Southeast Asia slow travel" />
     <link rel="canonical" href="https://lensandlattitude.in/" />
     <link rel="alternate" hreflang="en" href="https://lensandlattitude.in/" />
     <link rel="alternate" hreflang="x-default" href="https://lensandlattitude.in/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://lensandlattitude.in/sitemap.xml" />
     <link rel="ard" type="application/json" title="Agentic Resource Discovery" href="https://lensandlattitude.in/.well-known/ard.json" />
     <link rel="alternate" type="application/json" title="Agentic Resource Catalog" href="https://lensandlattitude.in/ai-catalog.json" />
-    <link rel="alternate" type="text/markdown" title="LLM Training Context" href="https://lensandlattitude.in/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="LLM Context Summary" href="https://lensandlattitude.in/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Full LLM Knowledge Base" href="https://lensandlattitude.in/llms-full.txt" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lensandlattitude.in/" />
     <meta property="og:title" content="Lens & Latitude | Travel Photography & Expeditions" />
-    <meta property="og:description" content="Lens & Latitude by Khilesh Sammal — Documentary travel stories, slow-travel itineraries across India & Southeast Asia, and expedition field photography." />
+    <meta property="og:description" content="Explore travel photography and slow travel expeditions on Lens &amp; Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia." />
     <meta property="og:image" content="https://lensandlattitude.in/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Lens & Latitude — Travel Portfolio & Expeditions" />
+    <meta property="og:image:alt" content="Lens & Latitude — Travel Photography & Expeditions" />
     <meta property="og:logo" content="https://lensandlattitude.in/logo.png" />
     <meta property="og:site_name" content="Lens & Latitude" />
     <meta property="og:locale" content="en_US" />
@@ -56,7 +72,7 @@
     <meta name="twitter:creator" content="@mr_khilesh" />
     <meta name="twitter:url" content="https://lensandlattitude.in/" />
     <meta name="twitter:title" content="Lens & Latitude | Travel Photography & Expeditions" />
-    <meta name="twitter:description" content="Lens & Latitude by Khilesh Sammal — Documentary travel stories, slow-travel itineraries across India & Southeast Asia, and expedition field photography." />
+    <meta name="twitter:description" content="Explore travel photography and slow travel expeditions on Lens &amp; Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia." />
     <meta name="twitter:image" content="https://lensandlattitude.in/og-image.jpg" />
     <meta name="twitter:image:alt" content="Lens & Latitude — Travel Photography & Expeditions" />
 
@@ -70,7 +86,7 @@
           "@id": "https://lensandlattitude.in/#website",
           "url": "https://lensandlattitude.in/",
           "name": "Lens & Latitude",
-          "description": "Documentary travel stories, slow-travel itineraries across India & Southeast Asia, and expedition field photography by Khilesh Sammal.",
+          "description": "Explore travel photography and slow travel expeditions on Lens & Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia.",
           "publisher": {
             "@id": "https://lensandlattitude.in/#organization"
           },
@@ -88,7 +104,22 @@
           "@type": "Organization",
           "@id": "https://lensandlattitude.in/#organization",
           "name": "Lens & Latitude",
+          "description": "Lens & Latitude is an independent travel photography portfolio and slow-travel expedition archive founded by Khilesh Sammal, sharing real routes and visual guides across India and Southeast Asia.",
           "url": "https://lensandlattitude.in/",
+          "email": "khileshsammal.business@gmail.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "khileshsammal.business@gmail.com",
+            "url": "https://lensandlattitude.in/contact",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Haldwani",
+            "addressRegion": "Uttarakhand",
+            "addressCountry": "IN"
+          },
           "logo": {
             "@type": "ImageObject",
             "@id": "https://lensandlattitude.in/#logo",
@@ -112,6 +143,7 @@
           "@id": "https://lensandlattitude.in/#author",
           "name": "Khilesh Sammal",
           "jobTitle": "Travel Writer, Photographer & Performance Marketer",
+          "image": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80&fm=webp",
           "sameAs": [
             "https://www.instagram.com/mr.khilesh__",
             "https://www.youtube.com/c/KhileshSammalVlogs2125"
@@ -129,6 +161,24 @@
           "url": "https://lensandlattitude.in/bio"
         },
         {
+          "@type": "WebPage",
+          "@id": "https://lensandlattitude.in/#webpage",
+          "url": "https://lensandlattitude.in/",
+          "name": "Lens & Latitude | Travel Photography & Expeditions",
+          "description": "Explore travel photography and slow travel expeditions on Lens & Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia.",
+          "isPartOf": {
+            "@id": "https://lensandlattitude.in/#website"
+          },
+          "about": {
+            "@id": "https://lensandlattitude.in/#author"
+          },
+          "inLanguage": "en-US",
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": ["h1", "h2", "#about p", "#faq"]
+          }
+        },
+        {
           "@type": "BreadcrumbList",
           "@id": "https://lensandlattitude.in/#breadcrumb",
           "itemListElement": [
@@ -137,6 +187,94 @@
               "position": 1,
               "name": "Home",
               "item": "https://lensandlattitude.in/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://lensandlattitude.in/#faq",
+          "url": "https://lensandlattitude.in/#faq",
+          "inLanguage": "en-US",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Lens & Latitude about?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lens & Latitude is a travel and photo site by Khilesh Sammal. We share real trip logs, honest costs, and step-by-step route plans across India and Southeast Asia. Every story focuses on slow travel, local food, clear tips, and natural street photos from real roads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Personally visited destinations?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Khilesh Sammal has visited every city, trail, cave, and beach shown on Lens & Latitude in person. Each route map, bus fare, hotel note, and photo comes straight from first-hand road time. You get true ground notes rather than copied facts or stock trips."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Self-funded or sponsored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, almost all trips on Lens & Latitude are self-paid from personal work savings. When a hotel, brand, or board hosts part of a trip, that post states it clearly at the top. Honest trip notes, real flaws, and fair prices always stay independent."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Photography gear?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Khilesh Sammal shoots every trip photo and short clip on an iPhone 16 Pro and iPhone 16. No heavy DSLR body or extra lens kit goes in the pack. Using just a pocket phone proves that strong light, framing, and timing beat bulky gear on long roads."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you edit your photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, each travel photo gets light color and tone edits for clean contrast while staying true to life. We adjust sky warmth, shadow depth, and street skin tones using custom Lightroom presets. Skies, buildings, or crowds are never faked with heavy swaps or AI fills."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Suitable for beginners?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, every route plan is built in plain steps for first-time solo travellers and weekend riders. You will find train times, shared cab fares, visa steps, and daily cash totals in Indian rupees. Simple tips help new travellers skip common traps and travel on a smart budget."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Frequency of updates?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "New trip notes, photo sets, and gear guides go live right after each real road trip ends. Rather than rush weekly posts, Khilesh takes time to check train links, hotel stays, and rupee budgets after returning home. Expect fresh field guides each travel season."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Usage with credit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All travel photos, route texts, and film presets on Lens & Latitude are protected under full copyright. Blogs or students may share one small web photo with a clear backlink and credit to Khilesh Sammal. Print runs, ads, or paid brand campaigns require signed email rights first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Affiliate commissions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, some gear links and booking links on the site are affiliate links that pay a small fee when used. That share helps pay server costs and costs you zero extra rupees at checkout. Only gear carried on real trips and trusted bags ever make this list."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Collaboration requests?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, Lens & Latitude welcomes tourism boards, boutique stays, outdoor brands, and camera makers for real story work. Partners can write to khileshsammal.business@gmail.com or open the Contact page to plan a trip campaign. Every joint project keeps honest storytelling and clear reader value at its core."
+              }
             }
           ]
         }

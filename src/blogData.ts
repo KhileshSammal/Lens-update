@@ -5,6 +5,8 @@
 import { THAILAND_NEW_ARTICLES } from "./data/thailandArticles";
 import { MALAYSIA_NEW_ARTICLES } from "./data/malaysiaArticles";
 import { VIETNAM_NEW_ARTICLES } from "./data/vietnamArticles";
+import { BLOG_SEO_KEYWORDS } from "./data/blogSeoKeywords";
+import { calculatePostReadingTime } from "./utils/readingTime";
 
 export interface BlogQuickStats {
   estimatedBudget: string;
@@ -37,8 +39,11 @@ export interface BlogPost {
   rootSlug?: boolean;      // Serve article at root /{id} rather than /blog/{id}
   title: string;           // Clear, attractive H1 Title
   seoTitle?: string;       // Optional dedicated SEO <title>
+  keywords?: string[];     // High-search-volume SEO & archive search keywords
   tag: string;             // Category flag
-  read: string;            // Estimated reading duration (e.g., "6 Min Read")
+  read: string;            // Dynamically calculated reading duration (e.g., "4 Min Read")
+  readingMinutes?: number; // Calculated estimated reading time in minutes
+  wordCount?: number;      // Calculated readable word count
   date: string;            // Formatted display date
   img: string;             // High-res featured cover image URL (16:9 ratio)
   excerpt: string;         // Short summary displayed in preview tiles
@@ -64,7 +69,7 @@ export interface BlogPost {
   closingQuestion: string;
 }
 
-export const DETAILED_BLOG_POSTS: BlogPost[] = [
+const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
   // --------------------------------------------------------------------------
   // 1. PHUKET
   // --------------------------------------------------------------------------
@@ -74,7 +79,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: "May 23, 2026",
-    img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Planning an unforgettable 5-day holiday in Phuket. Here are the 6 key things to book in advance, from island tours to visas and local stays.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -82,8 +87,8 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     introSectionTitle: "Trip Overview & Planning Strategy",
     introHook: "Visiting Phuket for 5 days is a wonderful tropical break, but popular tours and hotels fill up fast. By booking a few essential items ahead of time, you can save money and avoid long lines upon arrival.",
     highlights: [
-      "Book a central hotel like Ramada Plaza Chao Fah ahead of time to easily travel north, south, and east across the island.",
-      "Apply for your Thailand e-Visa online before flying to skip long airport immigration queues.",
+      "Book a central hotel like [Ramada Plaza Chao Fah](https://ramadaplazachaofah.com/) ahead of time to easily travel north, south, and east across the island.",
+      "Verify current Thailand visa/exemption rules on [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa) and complete the mandatory free [TDAC](https://tdac.immigration.go.th) online before flying.",
       "Reserve early morning boat charters to Phang Nga Bay to enjoy quiet beaches before large crowds arrive."
     ],
     tableOfContents: [
@@ -109,7 +114,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Towering limestone cliffs rising from the emerald green waters of Phang Nga Bay."
       },
       {
@@ -137,7 +142,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Charming Sino-Portuguese shophouses in Old Phuket Town."
       },
       {
@@ -152,7 +157,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         title: "The 6 Things to Book Ahead",
         badge: "Essential Checklist",
         items: [
-          "1. Thailand e-Visa: Apply online 2 weeks before your flight to enter the country quickly without waiting in arrival queues.",
+          "1. Thailand Entry & TDAC: Check live visa/exemption terms via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa) and submit the free [Thailand Digital Arrival Card (TDAC)](https://tdac.immigration.go.th) within 72 hours before landing.",
           "2. Central Hotel Stay: Pick a well-connected hotel in central Phuket or Old Town to easily travel across the island without getting stuck in beach traffic.",
           "3. Sunrise Boat Charter: Reserve a shared or private boat in advance for Phang Nga Bay or the Phi Phi Islands.",
           "4. Local eSIM Card: Purchase a digital Thailand SIM online so you have fast internet the moment you land.",
@@ -180,7 +185,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Strategy",
     read: "5 Min Read",
     date: "Jun 14, 2026",
-    img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Learn how to travel comfortably across Southeast Asia for a month with just one 7kg carry-on backpack. No checked bags, no extra airline fees.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -205,7 +210,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "about-place",
         title: "About the Concept: Ultralight Travel in Asia",
         subtitle: "Why Packing Light Works So Well in Asia",
-        body: "Southeast Asia has warm tropical weather year-round, friendly local laundromats on almost every street corner, and convenient 24-hour convenience stores like 7-Eleven. Because you never need heavy winter coats or bulky boots, traveling with a single backpack is easy, comfortable, and affordable. Most budget airlines in the region strictly enforce a 7kg cabin luggage limit, making a compact pack the smartest way to travel."
+        body: "Southeast Asia has warm tropical weather year-round, friendly local laundromats on almost every street corner, and convenient 24-hour convenience stores like [7-Eleven](https://www.7-eleven.com). Because you never need heavy winter coats or bulky boots, traveling with a single backpack is easy, comfortable, and affordable. Most budget airlines in the region check cabin bag weight limits strictly, making a compact pack the smartest way to travel."
       },
       {
         type: "callout",
@@ -218,7 +223,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "golden-rule",
         title: "The 7kg Carry-On Rule",
         subtitle: "Save Money and Move Faster",
-        body: "Budget airlines like AirAsia, VietJet, and Scoot charge high fees for checked bags at the airport gate. Keeping your total pack weight under 7kg ensures you can walk straight through security to your gate. A lighter bag also means you can easily hop on public buses, tuk-tuks, and ferries without breaking a sweat."
+        body: "Budget airlines like [AirAsia](https://www.airasia.com), [VietJet Air](https://www.vietjetair.com), and [Scoot](https://www.flyscoot.com) typically apply higher airport gate fees for oversized or gate-checked bags than advance online baggage allowances. Keeping your total pack weight under 7kg lets you walk straight through security without extra baggage charges, and a lighter bag makes hopping onto public buses, tuk-tuks, and ferries effortless."
       },
       {
         type: "bullet-list",
@@ -243,8 +248,8 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       {
         type: "callout",
         calloutType: "warning",
-        title: "AIRPORT RULE: Power Bank Guidelines",
-        body: "Always carry your portable power banks in your cabin bag, never in checked luggage. Airlines in Asia require power banks to be under 20,000 mAh (100Wh) with the capacity clearly printed on the casing."
+        title: "AIRPORT RULE: Power Bank & Customs Guidelines",
+        body: "Under international aviation safety rules, carry portable power banks strictly in your cabin carry-on bag (never in checked luggage), keep capacity under 100Wh (typically 20,000 mAh or below) with specs clearly printed on the casing, and verify your airline's live rule on in-flight charging or overhead bin storage."
       }
     ],
     quickStats: {
@@ -266,7 +271,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Photography",
     read: "7 Min Read",
     date: "Jul 08, 2026",
-    img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Simple tips and camera settings to capture natural, film-like travel photos using your smartphone and lightweight camera kit.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -304,11 +309,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "PRO TIP: Shoot in RAW Mode",
-        body: "Turn on ProRAW (iPhone) or Expert RAW (Android) in your camera settings. RAW files store uncompressed photo data, allowing you to easily adjust exposure and colors in free apps like Lightroom Mobile."
+        body: "Turn on ProRAW (iPhone) or Expert RAW (Android) in your camera settings. RAW files store uncompressed photo data, allowing you to easily adjust exposure and colors in apps like [Adobe Lightroom Mobile](https://www.adobe.com/products/photoshop-lightroom.html)."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Warm golden morning light shining through morning mist in a historic Asian village."
       },
       {
@@ -316,7 +321,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "film-look",
         title: "Getting the Classic Film Aesthetic",
         subtitle: "3 Easy Editing Steps",
-        body: "To make digital photos look more like real film, open your photo in Lightroom or VSCO. Slightly reduce the clarity or sharpness by -10, gently lift the shadow tones, and warm up the white balance. This removes the harsh digital look and creates a soft, nostalgic feeling."
+        body: "To make digital photos look more like real film, open your photo in [Adobe Lightroom](https://www.adobe.com/products/photoshop-lightroom.html) or [VSCO](https://vsco.co). Slightly reduce the clarity or sharpness by -10, gently lift the shadow tones, and warm up the white balance. This removes the harsh digital look and creates a soft, nostalgic feeling."
       },
       {
         type: "bullet-list",
@@ -340,7 +345,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       idealDuration: "Applicable on all trips",
       bestMonths: "Year-Round",
       routeAccess: "Fits in any pocket or small sling bag",
-      keyGear: "Smartphone with RAW mode, mini tripod, microfiber cleaning cloth, Lightroom Mobile"
+      keyGear: "Smartphone with RAW mode, mini tripod, microfiber cleaning cloth, [Adobe Lightroom Mobile](https://www.adobe.com/products/photoshop-lightroom.html)"
     },
     closingQuestion: "Do you prefer taking photos on your phone or on a dedicated camera when you travel?"
   },
@@ -354,7 +359,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Expeditions",
     read: "6 Min Read",
     date: "Aug 19, 2026",
-    img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/PATAL_BHUBNESWAR.jpg/960px-PATAL_BHUBNESWAR.jpg",
     excerpt: "How to visit the ancient subterranean limestone cave temple of Patal Bhuvaneshwar in Pithoragarh, Uttarakhand. Route guide, descent tips, and sacred folklore.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -396,7 +401,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Dense pine and deodar forests surrounding the mountain ridge in Kumaon, Uttarakhand."
       },
       {
@@ -417,7 +422,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "KATHGODAM TRANSIT & BIKE RENTAL: Reaching Patal Bhuvaneshwar",
-        body: "For riders planning the legendary 185-km Kumaon mountain circuit from Kathgodam through Bhimtal, Almora, and Berinag to Patal Bhuvaneshwar, mountain-ready Royal Enfields and scooters can be rented directly at the Kathgodam railhead from [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/). Having your own two-wheeler provides great flexibility to stop at pine ridge viewpoints and sacred roadside shrines at your own pace."
+        body: "For riders planning the legendary 185-km Kumaon mountain circuit from Kathgodam through Bhimtal, Almora, and Berinag to Patal Bhuvaneshwar, mountain-ready motorcycles and scooters can be rented directly at the Kathgodam railhead from [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/). Always carry a valid Indian two-wheeler driving license, wear a certified helmet, verify commercial rental papers, and ride cautiously on mountain hairpins."
       }
     ],
     quickStats: {
@@ -439,7 +444,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Creative",
     read: "5 Min Read",
     date: "Sep 02, 2026",
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Why spending more time in fewer destinations leads to deeper cultural connections, lower travel stress, and richer life memories.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -481,7 +486,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "A quiet morning tea stall where locals gather to talk, laugh, and watch the day begin."
       },
       {
@@ -515,7 +520,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: "Oct 12, 2026",
-    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "A complete 6-day travel itinerary connecting the modern skyline of Kuala Lumpur, the historic street food of Penang, and the sandy beaches of Langkawi.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -550,7 +555,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "The iconic Petronas Twin Towers glowing brightly in the Kuala Lumpur night sky."
       },
       {
@@ -597,7 +602,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Expeditions",
     read: "5 Min Read",
     date: "Nov 04, 2026",
-    img: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Experience the spiritual calm of Sri Harmandir Sahib (The Golden Temple), the solemn history of Jallianwala Bagh, and delicious Punjabi food in Amritsar.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -633,7 +638,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1609946850849-c8503a48e718?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1609946850849-c8503a48e718?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Sri Harmandir Sahib (The Golden Temple) glowing peacefully across the holy Amrit Sarovar lake."
       },
       {
@@ -663,7 +668,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1651877478051-b8ea83664f33?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1651877478051-b8ea83664f33?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "The patriotic crowd and ceremonial parade during the Beating Retreat at the Attari-Wagah Border."
       },
       {
@@ -693,7 +698,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: "Nov 28, 2026",
-    img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "A calm 5-day journey through God's Own Country. Explore the mist-covered tea gardens of Munnar, cruise on a traditional Alleppey houseboat, and stroll through Fort Kochi.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -728,7 +733,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "A traditional wooden houseboat cruising gently along the calm backwaters of Alleppey."
       },
       {
@@ -777,7 +782,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Travel Tips",
     read: "5 Min Read",
     date: "Dec 16, 2026",
-    img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Discover the authentic, peaceful side of Goa beyond the party crowds. Explore pastel-colored heritage houses in Fontainhas, quiet southern beaches, and organic spice plantations.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -808,11 +813,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "SCOOTER RENTAL TIP: Stay Safe",
-        body: "Renting a scooter (₹350 to ₹500 per day) is the easiest way to explore Goa's quiet backroads. Always wear a helmet, carry your driving license, and drive slowly on coastal curves."
+        body: "Renting a scooter (₹350 to ₹500 per day) is an easy way to explore Goa's backroads. Rent only legal commercial yellow-on-black number plate scooters (never illegal private white-plate rentals), ensure both rider and pillion wear certified helmets, and always carry your valid two-wheeler driving license and rental documents."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Colorful heritage Portuguese architecture in Fontainhas, Panaji."
       },
       {
@@ -861,7 +866,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Travel Tips",
     read: "7 Min Read",
     date: "Jan 10, 2026",
-    img: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "A complete 9-day journey through northern and central Vietnam. Explore Hanoi's Old Quarter, cruise across Ha Long Bay, and wander lantern-lit streets in Hoi An.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -892,11 +897,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "VISA TIP: Official Vietnam e-Visa",
-        body: "Apply for your Vietnam e-Visa directly on the official government immigration website at least 10 days before your departure. An approved 30-day single entry e-Visa costs just $25 USD."
+        body: "Apply for your Vietnam e-Visa strictly on the official government website ([evisa.gov.vn](https://evisa.gov.vn)) at least 10 to 14 days before departure. Verify current single- or multiple-entry official fees and approved entry ports directly on the portal before submitting."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Towering green limestone karsts rising gracefully from the emerald waters of Ha Long Bay."
       },
       {
@@ -944,7 +949,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Expeditions",
     read: "5 Min Read",
     date: "Feb 02, 2026",
-    img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "A calm 5-day mountain escape to Nainital and the quiet outer lakes of Bhimtal, Sattal, and Naukuchiatal in the Kumaon Himalayas.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
@@ -980,7 +985,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Morning mist floating over the peaceful mountain waters of Naini Lake in Nainital."
       },
       {
@@ -995,7 +1000,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "five-day-itinerary",
         title: "5-Day Travel Plan",
         items: [
-          "Day 1: Arrive via Kathgodam railway terminus. For total hill flexibility and to bypass mall road cab queues, travelers often pick up a rental scooty or motorcycle from [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) located right at Kathgodam, check in near Mallital, and enjoy an evening sunset row on Naini Lake.",
+          "Day 1: Arrive via Kathgodam railway terminus. Riders holding a valid Indian two-wheeler license who prefer hill flexibility sometimes rent a scooty or motorcycle from commercial operators like [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) at Kathgodam (always wear a certified helmet and verify commercial rental papers), check in near Mallital, and enjoy an evening sunset row on Naini Lake.",
           "Day 2: Take a scenic morning hike to China Peak (Naina Peak, 2,615m) for views of Nanda Devi, then stroll along the quiet Thandi Sadak walking path.",
           "Day 3: Take a scenic mountain ride to the quiet outer lakes: paddle on Bhimtal, spot colorful birds in the oak forests of Sattal, and walk around Naukuchiatal.",
           "Day 4: Visit the historic Governor's House (Raj Bhawan) and take the aerial ropeway cable car up to Snow View Point.",
@@ -1007,13 +1012,13 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "outer-lakes",
         title: "The Quiet Outer Lakes: Sattal & Bhimtal",
         subtitle: "Serene Water Bodies and Forest Trails",
-        body: "While Nainital's central lake is lively and bustling, the surrounding Kumaon hills harbor quieter freshwater havens. Bhimtal, centered around its picturesque island aquarium, offers a slower pace and scenic lakeside cafes. Just 25 minutes further lie Sattal's interconnected forest lakes, an internationally renowned birding corridor surrounded by dense oaks. Riding a two-wheeler between these outer lakes is one of the most rewarding ways to experience the region without waiting for hill taxis."
+        body: "While Nainital's central lake is lively and bustling, the surrounding Kumaon hills harbor quieter freshwater havens. Bhimtal, centered around its picturesque island aquarium, offers a slower pace and scenic lakeside cafes. Just 25 minutes further lie Sattal's interconnected forest lakes, an internationally renowned birding corridor surrounded by dense oaks. Traveling between these outer lakes lets you experience the region calmly at your own pace."
       },
       {
         type: "callout",
         calloutType: "tip",
-        title: "KATHGODAM TO BHIMTAL & NAINITAL: Two-Wheeler Hill Route",
-        body: "Kathgodam serves as the gateway railway station for all Kumaon journeys. If you prefer navigating the gentle winding ghats at your own pace, [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) located at Kathgodam provides well-conditioned mountain bikes and automatic scooters with helmets and documentation, making trips up through Bhowali, Bhimtal, and Nainital hassle-free."
+        title: "KATHGODAM TO BHIMTAL & NAINITAL: Two-Wheeler Hill Route & Safety",
+        body: "Kathgodam serves as the gateway railway station for all Kumaon journeys. If you hold a valid Indian two-wheeler driving license and prefer navigating the winding ghats independently, licensed commercial providers such as [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) at Kathgodam offer mountain bikes and scooters with helmets and original vehicle papers—otherwise stick to registered hill taxis."
       },
       {
         type: "text",
@@ -1043,17 +1048,17 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
     tag: "Strategy",
     read: "14 Min Read",
     date: "Oct 20, 2026",
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80",
-    excerpt: "Passports, digital arrival cards, border crossings, and booking everything yourself with total confidence.",
+    img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+    excerpt: "Self-planned Southeast Asia DIY guide from India: Thailand, Malaysia & Vietnam visas, MDAC, e-visas, Grab rides, budget apps & booking checklist.",
     author: "Khilesh Sammal",
     authorRole: "Travel Photographer & Full-Stack Marketer",
     authorBio: "Khilesh Sammal is a travel photographer and full-stack marketer who documents authentic travel guides, cultural heritage, and practical itineraries across Asia and beyond.",
     introSectionTitle: "The Complete Independent Travel Masterclass",
     introHook: "Planning your first trip to Southeast Asia on your own can feel overwhelming, but you do not need an expensive travel agency. With reliable smartphone apps, clear digital arrival forms, and transparent transport options, exploring Thailand, Malaysia, and Vietnam by yourself is safe, simple, and exciting.",
     highlights: [
-      "Fill out the free Malaysia Digital Arrival Card (MDAC) within 3 days before landing and check official e-Visa portals for Vietnam and Thailand.",
-      "Book all your flights and hotels ahead of time on reliable apps like Agoda and Booking, while keeping daily sightseeing flexible in your notes.",
-      "Use ride-hailing apps like Grab and Bolt to get fair, transparent prices and eliminate all price haggling with street taxis."
+      "Fill out the free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) and [Thailand TDAC](https://tdac.immigration.go.th) prior to landing, and verify visas strictly on official government portals.",
+      "Book flights and anchor stays ahead on reliable platforms like [Agoda](https://www.agoda.com) and [Booking.com](https://www.booking.com), while keeping daily sightseeing flexible in your notes.",
+      "Use ride-hailing apps like [Grab](https://www.grab.com) and [Bolt](https://bolt.eu) to get upfront fixed prices and tracked routes instead of unmetered airport taxis."
     ],
     tableOfContents: [
       { id: "about-place", title: "About the Region: Independent Travel Across SE Asia" },
@@ -1090,21 +1095,21 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "bullet-list",
         title: "Digital Entry & Visa Requirements Breakdown",
         items: [
-          "Malaysia Digital Arrival Card (MDAC): All foreign visitors must fill out the free online MDAC form within 3 days prior to arrival through the official Malaysian Immigration portal (https://imigresen-online.imi.gov.my). It takes only 3 minutes and generates a digital PDF confirmation.",
-          "Vietnam Official e-Visa: Apply only through the official government portal (https://evisa.xuatnhapcanh.gov.vn). Standard 90-day single entry ($25 USD) or multiple entry ($50 USD) visas take 3 to 5 business days to process. Print two physical color copies to carry with you.",
-          "Thailand Digital Arrival Card & Visa Exemption: Citizens from over 90 countries currently receive a 60-day tourist visa exemption stamp upon arrival at international airports. Complete any required digital arrival declarations (TDAC) before landing.",
+          "Malaysia Digital Arrival Card (MDAC): All foreign visitors must fill out the free online MDAC form within 3 days prior to arrival through the [Official Malaysian Immigration MDAC Portal](https://imigresen-online.imi.gov.my/mdac/main). It takes only 3 minutes and generates a digital PDF confirmation.",
+          "Vietnam Official e-Visa: Apply only through the [Official Vietnam Immigration e-Visa Portal](https://evisa.gov.vn) (or [thithucdientu.gov.vn](https://thithucdientu.gov.vn)). Check live official fee schedules and processing windows directly on the government portal, and print two physical copies to carry with you.",
+          "Thailand Digital Arrival Card & Visa Exemption: Confirm current rules on the [Thai Embassy New Delhi Visa Portal](https://newdelhi.thaiembassy.org/en/page/visa) and complete the mandatory free [Thailand Digital Arrival Card (TDAC)](https://tdac.immigration.go.th) online before landing.",
           "Proof of Onward Travel: Airlines at your departure airport will ask to see a confirmed onward ticket showing you will exit the country within your permitted visa window. Keep your return or next flight booking handy."
         ]
       },
       {
         type: "callout",
         calloutType: "warning",
-        title: "BEWARE: Visa Clone Scam Websites",
-        body: "Never pay third-party agency websites that charge $80 to $120 for visa processing. Always verify that you are on official government domain extensions (like .gov.vn or .gov.my)."
+        title: "BEWARE: Visa Clone Scam Websites & Prohibited Items",
+        body: "Never pay third-party agency websites that charge inflated markups for free arrival cards or visas—always verify official government domains ([evisa.gov.vn](https://evisa.gov.vn), [tdac.immigration.go.th](https://tdac.immigration.go.th), [imigresen-online.imi.gov.my](https://imigresen-online.imi.gov.my/mdac/main)). Also leave all e-cigarettes and vapes at home: importing, possessing, or using vapes is strictly illegal in Thailand and Vietnam and carries heavy fines or detention."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Planning your daily travel route on a laptop and smartphone from a comfortable cafe in Southeast Asia."
       },
       {
@@ -1112,14 +1117,14 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "self-booking-framework",
         title: "The Self-Booking Framework: Flights, Stays & Note Apps",
         subtitle: "How to Lock In the Big Pieces While Staying Flexible",
-        body: "The secret to stress-free independent travel is locking in your fixed anchors (international flights, domestic flights, and primary hotel stays) 3 to 6 weeks before departure on trustworthy apps like Agoda and Booking.com. Once your accommodation is confirmed, leave your daily sightseeing open. Use a simple free note app like Notion, Google Keep, or Apple Notes to jot down top cafes, temples, and viewpoint recommendations, choosing what to do each morning depending on the weather and your mood."
+        body: "The secret to stress-free independent travel is locking in your fixed anchors (international flights, domestic flights, and primary hotel stays) 3 to 6 weeks before departure on trustworthy platforms like [Agoda](https://www.agoda.com) and [Booking.com](https://www.booking.com). Once your accommodation is confirmed, leave your daily sightseeing open. Use a simple free note app like [Notion](https://www.notion.so), [Google Keep](https://keep.google.com), or Apple Notes to jot down top cafes, temples, and viewpoint recommendations, choosing what to do each morning depending on the weather and your mood."
       },
       {
         type: "bullet-list",
         title: "Recommended Note App Organization Template",
         items: [
           "Section 1 (Trip Essentials): Flight numbers, booking reference codes, hotel address in English & local script, and emergency contact numbers.",
-          "Section 2 (Saved Google Maps): Download offline Google Maps for each city (Hanoi, Bangkok, KL, Penang) onto your phone before leaving home.",
+          "Section 2 (Saved Offline Maps): Download offline [Google Maps](https://maps.google.com) for each city (Hanoi, Bangkok, KL, Penang) onto your phone before leaving home.",
           "Section 3 (Must-Try Food List): 4 to 5 authentic local dishes with names written in local script to show restaurant staff easily."
         ]
       },
@@ -1128,22 +1133,22 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "ground-transit-apps",
         title: "Ground Transit: Grab, Bolt, Trains & Avoiding Overcharges",
         subtitle: "How to Navigate Cities Safely and Affordably",
-        body: "Never accept rides from unmetered taxi drivers who approach you inside airport arrival halls shouting 'taxi, taxi!'. Instead, follow the official airport signs to public train links or use ride-hailing apps on your smartphone."
+        body: "Never accept rides from unmetered taxi drivers who approach you inside airport arrival halls shouting 'taxi, taxi!'. Instead, follow the official airport signs to public train links or use ride-hailing apps like [Grab](https://www.grab.com) and [Bolt](https://bolt.eu) on your smartphone."
       },
       {
         type: "bullet-list",
         title: "Essential Transport Apps and Airport Links",
         items: [
-          "Grab App: The most reliable super-app across Thailand, Malaysia, and Vietnam. You link your credit card, see the exact fixed fare upfront, and follow GPS tracking throughout your ride.",
-          "Bolt App: Highly popular in Thailand with lower rates for standard car taxis and quick motorbike rides.",
-          "Bangkok Airport Rail Link: Connects Suvarnabhumi Airport (BKK) directly to downtown Bangkok (Phaya Thai) in 26 minutes for just 45 THB ($1.30 USD).",
-          "Kuala Lumpur KLIA Ekspres: Connects KL Airport (KLIA 1 & 2) to KL Sentral in 28 minutes, or choose the comfortable direct airport bus for only 15 MYR ($3.50 USD).",
-          "Vietnam Sleeper Trains: Book soft-berth 4-bed cabins on the Reunification Express through the official Vietnam Railways website (dsvn.vn) or 12Go.asia."
+          "[Grab App](https://www.grab.com): The most reliable super-app across Thailand, Malaysia, and Vietnam. You link your card, see the exact fixed fare upfront, and follow GPS tracking throughout your ride.",
+          "[Bolt App](https://bolt.eu): Popular in Thailand for standard car taxis and quick urban rides.",
+          "Bangkok Airport Rail Link: Connects Suvarnabhumi Airport (BKK) directly to downtown Bangkok ([BTS Skytrain](https://www.bts.co.th/eng/index.html) Phaya Thai) in about 26 minutes.",
+          "[Kuala Lumpur KLIA Ekspres](https://www.kliaekspres.com): Connects KL Airport (KLIA 1 & 2) to KL Sentral in 28 minutes, or choose the direct airport express bus.",
+          "Vietnam Sleeper Trains: Book soft-berth 4-bed cabins on the Reunification Express through the official [Vietnam Railways website (dsvn.vn)](https://dsvn.vn) or [12Go.asia](https://12go.asia)."
         ]
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Modern and efficient public electric train arriving at a clean central station in Kuala Lumpur."
       },
       {
@@ -1151,7 +1156,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "money-cards-atms",
         title: "Money & Banking: Avoiding ATM Fees, Card Scams & DCC",
         subtitle: "Smart Card Setup and Cash Management",
-        body: "While card payments (Apple Pay, Visa, Mastercard) are widely accepted in modern shopping malls, hotels, and cafes, cash is still king for street food, local fruit markets, and tuk-tuks. Use a debit card with zero foreign transaction fees (like Wise, Revolut, or Niyo)."
+        body: "While contactless and card payments are widely accepted in modern shopping malls, hotels, and cafes, cash is still king for street food, local fruit markets, and tuk-tuks. Use a card with zero foreign transaction fees (like [Wise](https://wise.com), [Revolut](https://www.revolut.com), [Niyo](https://goniyo.com/), or [Scapia](https://www.scapia.cards/))."
       },
       {
         type: "callout",
@@ -1163,10 +1168,10 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         type: "bullet-list",
         title: "Country-by-Country ATM & Cash Tips",
         items: [
-          "Thailand: All Thai ATMs charge a fixed 220 THB (~$6 USD) fee per foreign card withdrawal. Withdraw larger amounts (e.g. 10,000 to 20,000 THB) at one time to minimize paying multiple transaction fees.",
-          "Malaysia: Major bank ATMs (such as Maybank and CIMB) generally do not charge extra local ATM machine fees for foreign cards.",
-          "Vietnam: TPBank and VPBank ATMs accept international debit cards with very low or zero local machine fees.",
-          "Emergency Backup Cash: Always keep $100 to $200 USD in clean, uncreased, crisp bills tucked safely in your passport wallet as an emergency backup."
+          "Thailand: Most Thai ATMs apply a flat foreign card withdrawal fee (often ~220 THB per transaction—always verify the on-screen prompt before confirming). Withdraw larger planned sums less frequently to minimize repeated fees.",
+          "Malaysia: Many major bank ATMs (such as Maybank and CIMB) do not charge an extra local ATM machine fee for foreign cards, though issuer terms vary.",
+          "Vietnam: Several banks such as TPBank and VPBank support international cards with low or zero local machine surcharges depending on card network.",
+          "Emergency Backup Cash: Always keep crisp, unmarked emergency foreign-currency bills tucked safely in a secondary pouch as backup, and pre-exchange initial local currency in India via [Orient Exchange](https://www.orientexchange.in)."
         ]
       },
       {
@@ -1174,17 +1179,16 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         id: "health-first-aid",
         title: "Health, Basic First-Aid Kit & Travel Insurance",
         subtitle: "Staying Healthy, Hydrated, and Fully Protected",
-        body: "Traveler's upset stomach is usually caused by changing water bacteria or spicy seasonings. Always drink bottled, filtered, or boiled water—never drink straight tap water. Ice cubes at established cafes and restaurants are factory-made with filtered water and are safe to enjoy."
+        body: "Traveler's upset stomach is usually caused by changing water bacteria or spicy seasonings. Always drink bottled, filtered, or boiled water—never drink straight tap water. Consult a qualified doctor or travel health clinic before departure regarding any medications you pack, carry prescriptions in original labeled strips, and verify destination customs rules on restricted medicines."
       },
       {
         type: "bullet-list",
-        title: "Compact Travel First-Aid Pouch Checklist",
+        title: "Compact Travel First-Aid & Protection Checklist",
         items: [
-          "Oral Rehydration Salts (ORS): Essential for quickly restoring electrolytes on hot days.",
-          "Digestive Relief: Pack Loperamide, activated charcoal capsules, and antacid tablets.",
-          "Motion Sickness Pills: Dimenhydrinate (Dramamine) for speedboat rides and winding mountain drives.",
-          "Mosquito Repellent: Buy local sprays containing DEET or citronella to protect against mosquito bites.",
-          "Comprehensive Travel Insurance: Buy a policy (SafetyWing, World Nomads, or Allianz) that covers emergency medical treatment, hospital stays, and flight cancellations."
+          "Oral Rehydration Salts (ORS): Essential for quickly restoring electrolytes on hot, humid walking days.",
+          "Doctor-Advised Travel Medicines: Bring physician-recommended stomach, fever, or motion-sickness remedies in original labeled packaging with a prescription copy.",
+          "Mosquito Repellent: Carry travel-sized repellent sprays containing DEET or picaridin to protect against mosquito-borne illnesses.",
+          "Comprehensive Travel Insurance: Compare plans on [Policybazaar](https://www.policybazaar.com) or buy directly from [Bajaj Allianz](https://www.bajajallianz.com), [Tata AIG](https://www.tataaig.com), [HDFC ERGO](https://www.hdfcergo.com), [SafetyWing](https://safetywing.com), [World Nomads](https://www.worldnomads.com), or [Allianz](https://www.allianz.com) for emergency medical treatment and evacuation."
         ]
       },
       {
@@ -1201,12 +1205,12 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
         badge: "Final 10-Point Checklist",
         items: [
           "1. Passport valid for 6+ months with 2 blank pages.",
-          "2. Approved e-Visa (Vietnam) and submitted MDAC digital card (Malaysia).",
+          "2. Approved e-Visa ([Vietnam e-Visa](https://evisa.gov.vn)) and submitted digital arrival cards ([Malaysia MDAC](https://imigresen-online.imi.gov.my/mdac/main) & [Thailand TDAC](https://tdac.immigration.go.th)).",
           "3. Confirmed onward flight ticket booked and saved on phone.",
           "4. Travel insurance policy active with 24/7 emergency hotline number saved.",
-          "5. Offline Google Maps downloaded for all arrival cities.",
-          "6. Grab and Bolt ride apps downloaded and tested.",
-          "7. Zero-forex debit cards activated for international use in banking app.",
+          "5. Offline [Google Maps](https://maps.google.com) downloaded for all arrival cities.",
+          "6. [Grab](https://www.grab.com) and [Bolt](https://bolt.eu) ride apps downloaded and tested.",
+          "7. Zero-forex cards ([Niyo](https://goniyo.com/), [Scapia](https://www.scapia.cards/), or [Wise](https://wise.com)) activated for international use in banking app.",
           "8. 15L waterproof dry bag and silica gel packs for tech gear.",
           "9. Travel first-aid pouch with rehydration salts and motion sickness pills.",
           "10. 1 set of physical printed copies of all bookings and passport photo page."
@@ -1224,6 +1228,195 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
   },
 
   // --------------------------------------------------------------------------
+  // 17. MONEY EXCHANGE GUIDE FOR INDIAN TRAVELLERS (THAILAND, VIETNAM, MALAYSIA)
+  // --------------------------------------------------------------------------
+  {
+    id: "money-exchange-guide-for-indian-travellers",
+    rootSlug: true,
+    title: "Money Exchange Guide for International Travel: Orient Exchange, Forex Cards & Currency Rules",
+    seoTitle: "Money Exchange Guide from India: Orient Exchange, Scapia & Niyo | Lens & Latitude",
+    tag: "Travel Tips",
+    read: "6 Min Read",
+    date: "Nov 24, 2026",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg/960px-SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg",
+    excerpt: "How to exchange currency from India for Thailand, Vietnam & Malaysia: Orient Exchange home delivery, why to skip airport booths, USD backup, Scapia/Niyo cards & currency rules.",
+    author: "Khilesh Sammal",
+    authorRole: "Travel Photographer & Full-Stack Marketer",
+    authorBio: "Khilesh Sammal is a travel photographer and full-stack marketer who documents slow-travel guides, verified route logistics, and field photography across India and Southeast Asia.",
+    introSectionTitle: "The Smart Way to Exchange Currency Before You Fly",
+    introHook: "Losing 8% to 12% of your travel budget at airport forex counters or bad conversion booths is completely avoidable. Exchanging your local currency in India beforehand, carrying US Dollars strictly for emergencies, and pairing them with a zero-forex card keeps every rupee working for your trip.",
+    highlights: [
+      "Exchange destination currency in India before departure via [Orient Exchange](https://www.orientexchange.in) (great rates plus home delivery; personally used for Thailand, Vietnam, and Malaysia with zero issues).",
+      "Never exchange money at airports and do not carry Indian Rupees (INR) to spend abroad—take US Dollars (USD) as emergency cash to convert at local city exchanges if needed.",
+      "Keep zero-forex cards like [Scapia](https://www.scapia.cards/) or [Niyo](https://goniyo.com/) (nothing is sponsored—that is simply what I use) and always read [RBI FEMA](https://www.rbi.org.in/Scripts/Fema.aspx) and destination currency rules before flying."
+    ],
+    tableOfContents: [
+      { id: "exchange-in-india-orient", title: "Exchange Local Currency in India via Orient Exchange" },
+      { id: "avoid-airport-exchange", title: "Do Not Exchange Money at Airports" },
+      { id: "no-inr-carry-usd", title: "Do Not Take INR Abroad — Carry USD for Emergencies" },
+      { id: "forex-cards-scapia-niyo", title: "Keep Zero-Forex Cards Like Scapia & Niyo" },
+      { id: "currency-rules-checklist", title: "Read Official Currency & Customs Rules Carefully" },
+      { id: "logistics-stats", title: "Money Exchange Quick Stats" }
+    ],
+    sections: [
+      {
+        type: "text",
+        id: "exchange-in-india-orient",
+        title: "Exchange Local Currency in India via Orient Exchange",
+        subtitle: "Best Rates, Doorstep Delivery & Zero Hassle for Thailand, Vietnam & Malaysia",
+        body: "Always exchange your primary local cash (Thai Baht, Vietnamese Dong, or Malaysian Ringgit) in India before you board your flight. The best place I prefer is [Orient Exchange](https://www.orientexchange.in)—an RBI-authorized forex dealer that consistently offers some of the sharpest live exchange rates and even provides doorstep home delivery. I have personally used [Orient Exchange](https://www.orientexchange.in) for Thailand, Vietnam, and Malaysia with zero issues, clean currency notes, and straightforward online KYC."
+      },
+      {
+        type: "text",
+        id: "avoid-airport-exchange",
+        title: "Do Not Exchange Money at Airports",
+        subtitle: "Avoid High Spreads & Hidden Counter Commissions",
+        body: "Whether you are at an Indian departure terminal or an arrival hall overseas, avoid exchanging currency at airport booths. Airport exchange desks face high terminal rents and charge wide buy/sell spreads plus flat service fees, giving you noticeably fewer units of local currency per rupee or dollar compared to pre-booking online on [Orient Exchange](https://www.orientexchange.in) or using licensed city changers abroad like [SuperRich Thailand](https://www.superrichthailand.com)."
+      },
+      {
+        type: "text",
+        id: "no-inr-carry-usd",
+        title: "Do Not Take INR Abroad — Carry USD for Emergencies",
+        subtitle: "Why US Dollars Beat Indian Rupees at Overseas Counters",
+        body: "Do not carry Indian Rupees (INR) expecting to exchange or spend them in Thailand, Vietnam, or Malaysia. Outside India, INR either gets terrible exchange rates or is refused altogether by local street changers. Instead, exchange your spending cash into local currency in India, and carry a modest reserve in US Dollars (USD) purely for emergencies. If you ever run short of local cash mid-trip, USD is accepted smoothly at authorized local city money exchanges (such as [SuperRich](https://www.superrichthailand.com) in Bangkok)—just make sure your USD bills are crisp, clean, and unmarked."
+      },
+      {
+        type: "callout",
+        calloutType: "tip",
+        title: "ZERO-FOREX CARDS I USE (NOT SPONSORED)",
+        body: "Along with pre-exchanged cash, keep zero-forex markup cards like [Scapia](https://www.scapia.cards/) or [Niyo](https://goniyo.com/) in your wallet for hotel deposits, card payments, and emergency ATM backup. Again, nothing is sponsored here—these are simply the cards I personally use. Whenever a card machine or ATM asks whether to charge in INR or local currency, always select local currency to avoid Dynamic Currency Conversion (DCC) markups."
+      },
+      {
+        type: "image",
+        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+        imageCaption: "Booking your foreign currency online in India lets you lock in competitive rates and arrange home delivery before departure day."
+      },
+      {
+        type: "text",
+        id: "forex-cards-scapia-niyo",
+        title: "Keep Zero-Forex Cards Like Scapia & Niyo",
+        subtitle: "Pairing Physical Cash with Zero-Markup Cards",
+        body: "Splitting your travel funds across pre-exchanged local cash and a zero-forex card such as [Scapia (scapia.cards)](https://www.scapia.cards/) or [Niyo (goniyo.com)](https://goniyo.com/) protects you if one payment method fails or faces network downtime. Enable international transactions inside your banking app before leaving India, carry at least two cards on separate networks (Visa/Mastercard) if possible, and keep small local currency denominations ready for cash-only street stalls."
+      },
+      {
+        type: "bullet-list",
+        id: "currency-rules-checklist",
+        title: "Read Official Currency & Customs Rules Before Flying",
+        badge: "Compliance Rules",
+        items: [
+          "Indian RBI & FEMA Cash Rules: Review the [Reserve Bank of India (RBI) FEMA Foreign Exchange guidelines](https://www.rbi.org.in/Scripts/Fema.aspx) on [rbi.org.in](https://www.rbi.org.in)—regulations strictly limit how much physical Indian currency (INR) you can carry out of India, and INR is not meant for foreign conversion abroad. Always purchase foreign currency through an RBI-authorized dealer like [Orient Exchange](https://www.orientexchange.in) using valid passport, flight ticket, and PAN details.",
+          "Destination Cash Declaration Limits: Read the official customs cash rules (for instance via [Thailand Immigration](https://tdac.immigration.go.th), [Malaysia Immigration](https://www.imi.gov.my), or [Vietnam Immigration](https://evisa.gov.vn)) before packing notes. Carrying high-value foreign cash beyond statutory thresholds requires mandatory customs declaration on arrival.",
+          "Show-Money Readiness: Some immigration checkpoints require proof of minimum available travel funds—keep your official currency exchange receipt from [Orient Exchange](https://www.orientexchange.in) alongside your cash and zero-forex cards ([Scapia](https://www.scapia.cards/) / [Niyo](https://goniyo.com/)).",
+          "Note Condition Check: Local exchanges in Thailand (like [SuperRich Thailand](https://www.superrichthailand.com)), Vietnam, and Malaysia often reject torn, heavily folded, stamped, or ink-marked USD bills. Inspect every emergency USD note before leaving India."
+        ]
+      }
+    ],
+    quickStats: {
+      estimatedBudget: "Split ~60% local cash exchanged in India + ~40% zero-forex card + emergency USD reserve",
+      idealDuration: "Order currency 4–7 days before flight for home delivery",
+      bestMonths: "Year-round best rates via pre-booked authorized Indian dealers",
+      routeAccess: "[Orient Exchange](https://www.orientexchange.in) (home delivery) + [Scapia](https://www.scapia.cards/) & [Niyo](https://goniyo.com/) (not sponsored)",
+      keyGear: "Crisp USD emergency bills, exchange receipts, RFID passport/cash pouch & 2 cards"
+    },
+    closingQuestion: "Do you prefer ordering local currency at home through Orient Exchange before flying, or splitting your spend with zero-forex cards like Scapia and Niyo?"
+  },
+
+  // --------------------------------------------------------------------------
+  // 18. REQUIRED TRAVEL FORMS GUIDE: TDAC, MDAC, VIETNAM PRE-ARRIVAL & AIR SUVIDHA
+  // --------------------------------------------------------------------------
+  {
+    id: "required-travel-forms-tdac-mdac-vietnam-air-suvidha",
+    rootSlug: true,
+    title: "Required Travel Forms Guide: Thailand TDAC, Malaysia MDAC, Vietnam Pre-Arrival & India Air Suvidha",
+    seoTitle: "Required Travel Forms: TDAC, MDAC, Vietnam e-Visa & Air Suvidha | Lens & Latitude",
+    tag: "Travel Tips",
+    read: "6 Min Read",
+    date: "Nov 24, 2026",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg/960px-Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg",
+    excerpt: "Essential digital travel forms with official government websites: free Thailand TDAC, free Malaysia MDAC, Vietnam pre-arrival vs. visa difference, and Air Suvidha returning to India.",
+    author: "Khilesh Sammal",
+    authorRole: "Travel Photographer & Full-Stack Marketer",
+    authorBio: "Khilesh Sammal is a travel photographer and full-stack marketer who documents slow-travel guides, verified route logistics, and field photography across India and Southeast Asia.",
+    introSectionTitle: "Official Entry & Return Forms Every Traveller Must Know",
+    introHook: "Missing a mandatory digital arrival card or confusing an entry declaration with an actual visa can delay you at airport check-in or immigration. Below is a clear breakdown of Thailand's [TDAC](https://tdac.immigration.go.th), Malaysia's [MDAC](https://imigresen-online.imi.gov.my/mdac/main), Vietnam's pre-arrival vs. [e-Visa](https://evisa.gov.vn) distinction, and India's [Air Suvidha](https://airsuvidha.civilaviation.gov.in) return form—with links strictly to official government portals.",
+    highlights: [
+      "[Thailand TDAC (tdac.immigration.go.th)](https://tdac.immigration.go.th) and [Malaysia MDAC (imigresen-online.imi.gov.my/mdac/main)](https://imigresen-online.imi.gov.my/mdac/main) are both 100% FREE official digital arrival cards—never pay third-party sites.",
+      "For Vietnam, pre-arrival declarations and your [Vietnam Visa / e-Visa (evisa.gov.vn)](https://evisa.gov.vn) are completely different requirements—having one does not replace the other.",
+      "When flying back to India, check and submit the official [Air Suvidha form (airsuvidha.civilaviation.gov.in)](https://airsuvidha.civilaviation.gov.in) and always read instructions directly on official government websites."
+    ],
+    tableOfContents: [
+      { id: "thailand-tdac-free", title: "1. Thailand TDAC (Free Digital Arrival Card)" },
+      { id: "malaysia-mdac-free", title: "2. Malaysia MDAC (Free Digital Arrival Card)" },
+      { id: "vietnam-prearrival-vs-visa", title: "3. Vietnam: Pre-Arrival Forms vs. Visa (They Are Different)" },
+      { id: "india-return-air-suvidha", title: "4. Returning to India: Air Suvidha Self-Declaration Form" },
+      { id: "read-official-websites", title: "Always Read & Fill Forms on Official Government Websites" },
+      { id: "logistics-stats", title: "Official Forms Quick Reference" }
+    ],
+    sections: [
+      {
+        type: "text",
+        id: "thailand-tdac-free",
+        title: "1. Thailand: TDAC (Thailand Digital Arrival Card) — Free",
+        subtitle: "Official Portal: tdac.immigration.go.th",
+        body: "All foreign nationals entering Thailand must complete the Thailand Digital Arrival Card (TDAC) online within 72 hours (3 days) prior to arrival. Filling out the TDAC is completely FREE—there is zero government fee. Remember that TDAC is an arrival card and does not replace visa or visa-exemption rules. Always check instructions and submit directly on the [Thailand Immigration Bureau Official TDAC Portal](https://tdac.immigration.go.th) and verify current visa policies on the [Thai Embassy New Delhi Visa Page](https://newdelhi.thaiembassy.org/en/page/visa)."
+      },
+      {
+        type: "text",
+        id: "malaysia-mdac-free",
+        title: "2. Malaysia: MDAC (Malaysia Digital Arrival Card) — Free",
+        subtitle: "Official Portal: imigresen-online.imi.gov.my/mdac/main",
+        body: "Foreign visitors travelling to Malaysia must register online using the Malaysia Digital Arrival Card (MDAC) within 3 days (72 hours) before arrival. Just like Thailand's card, MDAC is 100% FREE on the official government website. Submit your details and check exemption or visa notices directly through the [Immigration Department of Malaysia Official MDAC Portal](https://imigresen-online.imi.gov.my/mdac/main) and the main [Immigration Department of Malaysia Website](https://www.imi.gov.my)."
+      },
+      {
+        type: "text",
+        id: "vietnam-prearrival-vs-visa",
+        title: "3. Vietnam: Pre-Arrival Requirements vs. Visa (They Are Different)",
+        subtitle: "Official Portals: evisa.gov.vn & thithucdientu.gov.vn",
+        body: "Do not confuse Vietnam pre-arrival or customs/health declarations with your actual Vietnam entry visa—they are completely different documents. An arrival or customs form alone does not grant entry; Indian passport holders must hold a valid pre-approved Vietnam e-Visa (or approved visa) before boarding their flight. Apply and verify official requirements, fees, and border checkpoints strictly through the [Vietnam Immigration Official e-Visa Portal](https://evisa.gov.vn) or [Vietnam National e-Visa Portal (thithucdientu.gov.vn)](https://thithucdientu.gov.vn)."
+      },
+      {
+        type: "callout",
+        calloutType: "warning",
+        title: "AVOID PAID LOOK-ALIKE THIRD-PARTY WEBSITES",
+        body: "Scam and agent websites often rank on search engines and charge $30–$100+ USD for free forms like TDAC, MDAC, and Air Suvidha. Always check the browser URL before entering passport details—official portals end in .go.th, .gov.my, .gov.vn, or .gov.in."
+      },
+      {
+        type: "image",
+        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+        imageCaption: "Save offline PDF/QR confirmations of every submitted government form on your phone before reaching airport check-in."
+      },
+      {
+        type: "text",
+        id: "india-return-air-suvidha",
+        title: "4. Returning to India: Fill the Air Suvidha Form",
+        subtitle: "Official Portal: airsuvidha.civilaviation.gov.in",
+        body: "When flying back to India from an international trip, check live Indian government travel health advisories and complete the Air Suvidha self-declaration form if required for your origin or transit country (typically submitted up to 24 hours before arrival in India). The official portal is completely FREE and managed by India's Ministry of Health & Family Welfare and Ministry of Civil Aviation. Always read the latest return instructions directly on the [Official Air Suvidha Portal](https://airsuvidha.civilaviation.gov.in) before your return flight."
+      },
+      {
+        type: "bullet-list",
+        id: "read-official-websites",
+        title: "Checklist: Reading & Submitting Official Government Forms",
+        badge: "Official URLs Only",
+        items: [
+          "Thailand TDAC (Free — within 72h prior): Submit only at [tdac.immigration.go.th](https://tdac.immigration.go.th) and read official help instructions at [tdac.immigration.go.th/manual/en/index.html](https://tdac.immigration.go.th/manual/en/index.html).",
+          "Malaysia MDAC (Free — within 3 days prior): Submit only at [imigresen-online.imi.gov.my/mdac/main](https://imigresen-online.imi.gov.my/mdac/main) and confirm general rules at [imi.gov.my](https://www.imi.gov.my).",
+          "Vietnam e-Visa & Entry Rules (Separate from pre-arrival declarations): Apply and check rules only at [evisa.gov.vn](https://evisa.gov.vn) or [thithucdientu.gov.vn](https://thithucdientu.gov.vn).",
+          "India Return Air Suvidha (Free — before return arrival): Read live Ministry advisories and submit only at [airsuvidha.civilaviation.gov.in](https://airsuvidha.civilaviation.gov.in).",
+          "Verify Every Field & Save Offline PDFs: Match passport number, full name, and flight numbers character-for-character with your tickets, and store every confirmation QR/PDF offline on your phone."
+        ]
+      }
+    ],
+    quickStats: {
+      estimatedBudget: "TDAC: Free | MDAC: Free | Air Suvidha: Free | Vietnam e-Visa: Official gov fee only",
+      idealDuration: "TDAC & MDAC: 3 days (72h) prior | Air Suvidha: Before return | Vietnam e-Visa: 1–2 weeks prior",
+      bestMonths: "Year-round mandatory check 72 hours before outbound & return flights",
+      routeAccess: "[TDAC (tdac.immigration.go.th)](https://tdac.immigration.go.th) · [MDAC (imigresen-online.imi.gov.my)](https://imigresen-online.imi.gov.my/mdac/main) · [Vietnam e-Visa (evisa.gov.vn)](https://evisa.gov.vn) · [Air Suvidha (airsuvidha.civilaviation.gov.in)](https://airsuvidha.civilaviation.gov.in)",
+      keyGear: "Passport details, return flight numbers, hotel addresses & offline confirmation PDFs"
+    },
+    closingQuestion: "Have you bookmarked all four official government form portals—TDAC, MDAC, Vietnam e-Visa, and Air Suvidha—before your next trip?"
+  },
+
+  // --------------------------------------------------------------------------
   // THAILAND 1: 8-DAY THAILAND ROAD & ISLAND CIRCUIT: BANGKOK, PAT
   // --------------------------------------------------------------------------
   {
@@ -1232,7 +1425,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Itineraries",
       "read": "8 Min Read",
       "date": "Nov 15, 2026",
-      "img": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sanctuary_of_Truth_001.JPG/960px-Sanctuary_of_Truth_001.JPG",
       "excerpt": "From Bangkok's historic temples and street food to Pattaya's coastal sights and the peaceful jungle beaches of Koh Chang without internal flights.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
@@ -1282,7 +1475,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Intricately hand-carved teak wood architecture of the Sanctuary of Truth in Pattaya."
           },
           {
@@ -1315,11 +1508,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "type": "callout",
               "calloutType": "warning",
               "title": "SAFETY TIP: Koh Chang Mountain Roads",
-              "body": "The coastal road crossing between White Sand Beach and Kai Bae on Koh Chang features steep winding mountain curves. If you are not an experienced motorcycle rider, hire the island's white Songthaew shared pickup taxis instead of renting a scooter."
+              "body": "The coastal road crossing between White Sand Beach and Kai Bae on Koh Chang features steep winding mountain curves. Never ride a scooter in Thailand without a valid home motorcycle license, matching Class-A IDP, proper helmet, and travel insurance—when in doubt, hire the island's white Songthaew shared pickup taxis instead."
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Calm tropical waters and golden sands fringed with coconut palms on Koh Chang."
           }
       ],
@@ -1342,17 +1535,17 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Festivals & Events",
       "read": "7 Min Read",
       "date": "Nov 22, 2026",
-      "img": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
       "excerpt": "Everything you need to know about Tomorrowland Thailand 2026 in Chonburi/Pattaya: ticket sales, venue logistics, hotels, and travel planning.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
       "authorBio": "Khilesh Sammal is a travel photographer and full-stack marketer who documents authentic travel guides, cultural heritage, and practical itineraries across Asia and beyond.",
       "introSectionTitle": "The Magic of Tomorrowland Debuts in Asia",
-      "introHook": "Tomorrowland is officially coming to Southeast Asia in December 2026, marking a landmark moment for global electronic dance music. Bringing its world-famous fairy-tale stage designs and premier DJ lineups to Thailand, this multi-day festival promises an unforgettable tropical adventure.",
+      "introHook": "[Tomorrowland](https://www.tomorrowland.com) expands into Southeast Asia from December 11–13, 2026, bringing its multi-stage electronic music production to Wisdom Valley near Pattaya. Below is a practical planning overview for dates, accommodation, shuttles, and staying safe with official ticketing and Thai festival rules.",
       "highlights": [
-          "Tomorrowland officially arrives in Southeast Asia in December 2026 at Wisdom Valley, Sattahip (near Pattaya).",
-          "Pre-register on Tomorrowland's official platform early to secure passes and Global Journey travel packages with hotel transfers.",
-          "Base your stay in Jomtien or Central Pattaya to take official festival shuttle buses directly to and from the venue grounds."
+          "[Tomorrowland Thailand](https://www.tomorrowland.com) takes place December 11–13, 2026 at Wisdom Valley in Chonburi province (near Pattaya).",
+          "Pre-register and buy passes or Global Journey travel packages exclusively on [tomorrowland.com](https://www.tomorrowland.com)—never buy from unverified resellers.",
+          "Base your stay in Jomtien or Central Pattaya for dedicated festival shuttles, and strictly respect Thai laws (vapes/e-cigarettes and recreational drugs are illegal)."
       ],
       "tableOfContents": [
           {
@@ -1373,7 +1566,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "id": "festival-prep-tips",
-              "title": "Essential Festival Survival & Gear Tips"
+              "title": "Essential Festival Survival & Legal Safety Tips"
           },
           {
               "id": "logistics-stats",
@@ -1385,33 +1578,33 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "type": "text",
               "id": "about-festival",
               "title": "About the Event: Tomorrowland Expands to Asia",
-              "subtitle": "A Historic Milestone for Electronic Music in Thailand",
-              "body": "After years of anticipation, Belgian festival powerhouse Tomorrowland confirmed its expansion into Thailand for December 2026. The Thai government and the Tourism Authority of Thailand (TAT) have partnered with festival organizers to deliver a fully produced, world-class edition featuring the iconic Mainstage storytelling, breathtaking pyrotechnics, and the legendary People of Tomorrow gathering."
+              "subtitle": "Independent Planning Guide (Dec 11–13, 2026)",
+              "body": "Belgian festival organizer [Tomorrowland](https://www.tomorrowland.com) scheduled its inaugural Thailand edition for December 11–13, 2026 in coordination with the [Tourism Authority of Thailand (TAT)](https://www.tourismthailand.org/). Note: Lens & Latitude is an independent travel blog not affiliated with [Tomorrowland](https://www.tomorrowland.com)—always verify live lineup updates, entry terms, and official pass availability directly on [tomorrowland.com](https://www.tomorrowland.com)."
           },
           {
               "type": "callout",
-              "calloutType": "tip",
-              "title": "TICKET TIP: Pre-Register Your Tomorrowland Account",
-              "body": "Festival tickets for Tomorrowland always sell out within minutes. Create and verify your Tomorrowland Account on the official website several months before the sale date to access the exclusive pre-sale queue."
+              "calloutType": "warning",
+              "title": "OFFICIAL TICKETS & ANTI-SCAM NOTICE",
+              "body": "Festival tickets for [Tomorrowland](https://www.tomorrowland.com) sell out rapidly—create your account only on [tomorrowland.com](https://www.tomorrowland.com) and never buy wristbands or QR codes from unverified social media resellers. Also remember Thailand strictly bans e-cigarettes/vapes and enforces strict narcotics laws at festival security gates."
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Spectacular lasers, pyrotechnics, and massive festival crowds at a headline EDM performance."
           },
           {
               "type": "text",
               "id": "dates-location",
               "title": "Dates, Venue & Location (Wisdom Valley)",
-              "subtitle": "Lush Hills and Open Spaces in Sattahip",
-              "body": "The chosen venue is Wisdom Valley in Sattahip, Chonburi province, located just 25 minutes south of Pattaya and approximately 90 minutes from Bangkok's Suvarnabhumi Airport. Wisdom Valley features expansive green rolling lawns, natural lakes, and wide open event spaces, providing the ideal natural amphitheater for Tomorrowland's elaborate stage architecture."
+              "subtitle": "Lush Hills and Open Spaces in Khao Mai Kaew / Sattahip",
+              "body": "The festival grounds are at Wisdom Valley in Chonburi province near Pattaya, roughly 25–35 minutes from central Pattaya beaches and ~90 minutes from Bangkok's Suvarnabhumi Airport (BKK). Verify exact gate coordinates and approved shuttle drop-off zones directly on [tomorrowland.com](https://www.tomorrowland.com) before departure."
           },
           {
               "type": "text",
               "id": "ticket-packages",
               "title": "Ticket Pre-Registration & Global Journey Packages",
-              "subtitle": "Securing Your Passes with Hassle-Free Travel",
-              "body": "Similar to the Belgian flagship festival, Tomorrowland Thailand will offer both standard Full Madness passes and all-inclusive Global Journey packages. Global Journey packages combine official festival passes with hotel accommodations, airport meet-and-greets, and dedicated shuttle coaches between your hotel and Wisdom Valley, taking all the stress out of daily logistics."
+              "subtitle": "Securing Your Passes Safely",
+              "body": "[Tomorrowland](https://www.tomorrowland.com) offers Full Madness passes alongside Global Journey packages bundling official festival passes with hotel accommodations and shuttle transfers. Always confirm official waitlist or exchange-desk rules on [tomorrowland.com](https://www.tomorrowland.com) rather than risking invalid third-party tickets."
           },
           {
               "type": "bullet-list",
@@ -1419,9 +1612,9 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "title": "Where to Stay & Festival Shuttles",
               "badge": "Accommodation Blueprint",
               "items": [
-                  "Jomtien Beach: The most convenient area to stay. Features modern beach resorts, relaxed restaurants, and shorter 20-minute shuttle travel times to Wisdom Valley.",
-                  "Central Pattaya: Great if you want high-energy nightlife, beach clubs, and large international hotels like Hilton Pattaya and Marriott Resort.",
-                  "Bangkok Airport Hotels: A good option for international arrivals who plan to take dedicated daily express coach services straight to the festival gates."
+                  "Jomtien Beach: Relaxed coastal stays with convenient shuttle access toward Wisdom Valley.",
+                  "Central Pattaya: Wide choice of mid-range and international hotels with vibrant dining.",
+                  "Bangkok Airport / Express Transfers: Ideal if combining festival nights with city transit—allow generous post-event traffic buffers."
               ]
           },
           {
@@ -1429,21 +1622,21 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "festival-prep-tips",
               "title": "Essential Festival Survival & Gear Tips",
               "subtitle": "Staying Energized Under the Tropical Sun",
-              "body": "December in Thailand offers pleasant evening breezes around 23°C to 25°C, but daytime temperatures can reach 31°C under direct sunlight. Pack high-fidelity earplugs to protect your hearing, comfortable running sneakers for dancing on grassy terrain, and a festival hydration pack to drink water regularly throughout the day."
+              "body": "December in Thailand offers pleasant evening breezes around 23°C to 25°C, though afternoons can reach 30°C+. Pack high-fidelity earplugs, comfortable supportive sneakers for open grounds, and check allowed clear-bag rules on [tomorrowland.com](https://www.tomorrowland.com) before packing."
           },
           {
               "type": "callout",
               "calloutType": "gear",
               "title": "GEAR CHECKLIST: Portable Fan & Power Bank",
-              "body": "Bring a 10,000mAh portable power bank and a small rechargeable mini hand fan. Having constant phone battery ensures you can find your friends and book rides easily at the end of the night."
+              "body": "Bring a compact 10,000mAh portable power bank (under airline cabin 100Wh limits) and a small rechargeable fan so your phone stays charged for end-of-night [Grab](https://www.grab.com) or [Bolt](https://bolt.eu) rides."
           }
       ],
       "quickStats": {
           "estimatedBudget": "$850 - $1,400 USD per person (Festival pass, 4-night stay & local shuttles)",
-          "idealDuration": "4 to 5 Days (Thursday to Monday)",
-          "bestMonths": "December 2026",
-          "routeAccess": "Fly into Bangkok (BKK) or U-Tapao Airport (UTP), 30-min transfer to Pattaya",
-          "keyGear": "High-fidelity earplugs, festival hydration backpack, power bank, comfortable sneakers"
+          "idealDuration": "4 to 5 Days (December 11–13, 2026 event window)",
+          "bestMonths": "December 11–13, 2026",
+          "routeAccess": "Fly into Bangkok (BKK) or U-Tapao Airport (UTP); verify shuttles on [tomorrowland.com](https://www.tomorrowland.com)",
+          "keyGear": "High-fidelity earplugs, power bank, comfortable sneakers, valid passport ID"
       },
       "closingQuestion": "Which headlining DJ are you hoping to see perform at Tomorrowland Thailand 2026?"
   },
@@ -1457,17 +1650,17 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Festivals & Events",
       "read": "7 Min Read",
       "date": "Dec 02, 2026",
-      "img": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&h=900&q=80",
-      "excerpt": "Prepare for Insomniac's Electric Daisy Carnival in Phuket: stage lineups, ticket tiers, Bang Tao beach accommodations, and island recovery tips.",
+      "img": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+      "excerpt": "Plan for Insomniac's Electric Daisy Carnival (EDC Thailand) in Phuket (Dec 18–20, 2026): official site, Rhythm Park Laguna venue, 20+ age rules & stays.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
       "authorBio": "Khilesh Sammal is a travel photographer and full-stack marketer who documents authentic travel guides, cultural heritage, and practical itineraries across Asia and beyond.",
       "introSectionTitle": "Under the Electric Sky on Phuket's Shores",
-      "introHook": "Insomniac Events is bringing the magic of Electric Daisy Carnival (EDC) to Thailand, transforming the tropical island of Phuket into an immersive celebration of neon lights, world-class DJ sets, and carnival rides. This is your ultimate guide to tickets, beachside stays, and festival logistics.",
+      "introHook": "[Insomniac Events](https://www.insomniac.com/) brings [EDC Thailand (thailand.edc.com)](https://thailand.edc.com/) to Rhythm Park in Laguna Phuket from December 18–20, 2026. This independent planning guide covers official ticketing checks, Laguna/Bang Tao stays, age/ID rules, and post-festival recovery.",
       "highlights": [
-          "EDC Thailand lands on the tropical shores of Phuket with world-class kineticFIELD, circuitGROUNDS, and neonGARDEN stages.",
-          "Stay around Bang Tao, Laguna, or Surin Beach to remain close to the venue without dealing with long cross-island taxi rides.",
-          "Pair the 3-day music festival with relaxing island hopping trips to Phang Nga Bay and peaceful sunset dinners."
+          "[EDC Thailand](https://thailand.edc.com/) takes place December 18–20, 2026 at Rhythm Park in Laguna Phuket, featuring kineticFIELD, circuitGROUNDS, and neonGARDEN stages.",
+          "Attendance is strictly 20+ with valid passport ID—purchase passes only through official links on [thailand.edc.com](https://thailand.edc.com/).",
+          "Stay around Bang Tao, Laguna, or Surin Beach to remain close to the venue, and strictly avoid prohibited vapes and narcotics under Thai law."
       ],
       "tableOfContents": [
           {
@@ -1476,11 +1669,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "id": "stages-experience",
-              "title": "Stages, Music Genres & Production"
+              "title": "Stages, Music Genres & Venue Rules"
           },
           {
               "id": "tickets-vip",
-              "title": "GA vs VIP Tickets: What to Expect"
+              "title": "GA vs VIP Tickets & Official Partners"
           },
           {
               "id": "where-to-stay",
@@ -1500,18 +1693,18 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "type": "text",
               "id": "about-edc",
               "title": "About the Festival: EDC Comes to Phuket",
-              "subtitle": "Insomniac's Iconic Electronic Playground in Southeast Asia",
-              "body": "Electric Daisy Carnival (EDC) is one of the world's most famous dance music festivals, known for its motto 'Under the Electric Sky'. EDC Thailand brings this high-energy carnival atmosphere directly to Phuket, combining iconic electronic dance music with tropical palm trees, coastal breezes, and glowing art installations."
+              "subtitle": "Insomniac's Electronic Festival at Rhythm Park, Laguna Phuket (Dec 18–20, 2026)",
+              "body": "Produced by [Insomniac Events](https://www.insomniac.com/), [EDC Thailand](https://thailand.edc.com/) runs December 18–20, 2026 at Rhythm Park inside Laguna Phuket. Note: Lens & Latitude is an independent travel blog not affiliated with [Insomniac Events](https://www.insomniac.com/) or [EDC Thailand](https://thailand.edc.com/)—always confirm set times, official ticketing partners, and entry guidelines directly on [thailand.edc.com](https://thailand.edc.com/)."
           },
           {
               "type": "callout",
-              "calloutType": "tip",
-              "title": "FLIGHT TIP: Book Phuket Direct Flights Early",
-              "body": "January is peak tourist season in Phuket. Book your international or domestic flights to Phuket International Airport (HKT) as soon as your festival tickets are confirmed, as seat prices rise sharply closer to festival dates."
+              "calloutType": "warning",
+              "title": "AGE LIMIT (20+), OFFICIAL TICKETS & LOCAL LAWS",
+              "body": "The festival enforces a strict 20+ age limit with physical passport verification at entry. Buy passes only from official ticketing partners linked on [thailand.edc.com](https://thailand.edc.com/), and remember e-cigarettes/vapes and illegal drugs are strictly prohibited across Thailand with heavy penalties."
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Vibrant neon lighting, costumed performers, and festival energy under the night sky."
           },
           {
@@ -1519,14 +1712,14 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "stages-experience",
               "title": "Stages, Music Genres & Production",
               "subtitle": "kineticFIELD, circuitGROUNDS & neonGARDEN",
-              "body": "EDC is celebrated for its themed stages. The kineticFIELD stage delivers majestic mainstage EDM, electro-house, and melodic bass backed by massive LED walls and fireworks. The circuitGROUNDS stage features hard-hitting bass and dubstep, while neonGARDEN creates an immersive haven for deep underground house and techno lovers."
+              "body": "[EDC Thailand](https://thailand.edc.com/) is celebrated for its large-scale themed stages. Confirm the exact stage lineup, prohibited bag list, and hydration station map on [thailand.edc.com](https://thailand.edc.com/) during festival week."
           },
           {
               "type": "text",
               "id": "tickets-vip",
-              "title": "GA vs VIP Tickets: What to Expect",
-              "subtitle": "Why VIP Is Worth the Upgrade in the Tropics",
-              "body": "General Admission (GA) gives you full access to all stages, carnival rides, and food vendors. However, upgrading to VIP Enhanced Experience provides air-conditioned restrooms, dedicated viewing platforms with unobstructed stage sightlines, fast-track festival entry gates, and private cocktail bars—amenities that make a huge difference in tropical humidity."
+              "title": "GA vs VIP Tickets & Official Partners",
+              "subtitle": "Compare Tier Benefits Before Purchase",
+              "body": "General Admission (GA) grants access to stages and food zones, while GA+ and VIP tiers typically add upgraded restrooms, dedicated entry lanes, and shaded viewing decks. Review exact tier inclusions and refund terms exclusively on [thailand.edc.com](https://thailand.edc.com/) before checkout."
           },
           {
               "type": "bullet-list",
@@ -1534,9 +1727,9 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "title": "Where to Stay: Bang Tao, Laguna & Surin",
               "badge": "Location Guide",
               "items": [
-                  "Bang Tao Beach & Boat Avenue: Walking distance or a 5-minute ride to the festival grounds. Surrounded by upscale cafes, beach clubs, and boutique villas.",
-                  "Laguna Phuket: A luxury resort community featuring free lake ferries, 5-star beachfront resorts (Dusit Thani, Banyan Tree, SAii), and excellent security.",
-                  "Surin Beach: Just 10 minutes south of Bang Tao. Known for crystal-clear turquoise swimming waters, quiet boutique hotels, and great sunset dining."
+                  "Bang Tao Beach & Boat Avenue: Minutes from Rhythm Park Laguna with cafes, grocery stores, and boutique stays.",
+                  "Laguna Phuket Resort Complex: Direct walking/shuttle convenience to the festival grounds inside an integrated beachfront community.",
+                  "Surin Beach: Just 10 minutes south of Bang Tao with clear turquoise waters and quieter boutique hotels."
               ]
           },
           {
@@ -1544,15 +1737,15 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "island-itinerary",
               "title": "Post-Festival Island Recovery Itinerary",
               "subtitle": "Recharge with Island Sunsets and Thai Massages",
-              "body": "After 3 days of nonstop dancing, take 2 extra days to unwind. Book a traditional 2-hour Thai herbal compress massage at a local spa, spend a lazy afternoon sipping fresh young coconuts on Nai Yang Beach, and take a gentle sunset catamaran cruise around Promthep Cape."
+              "body": "December is peak dry season in Phuket, so book flights into Phuket International Airport (HKT) early. After three festival nights, unwind with a Thai herbal massage, calm morning swims at Nai Yang Beach, or an early-morning catamaran trip to Phang Nga Bay."
           }
       ],
       "quickStats": {
-          "estimatedBudget": "$900 - $1,500 USD per person (Festival pass, 4-night resort stay & local rides)",
-          "idealDuration": "5 Days & 4 Nights",
-          "bestMonths": "January 2026",
-          "routeAccess": "Fly into Phuket International Airport (HKT), 25-minute taxi to Bang Tao/Laguna",
-          "keyGear": "High-fidelity earplugs, holographic festival sunglasses, lightweight linen clothes, portable fan"
+          "estimatedBudget": "$900 - $1,500 USD per person (Festival pass, 4-night stay & local rides)",
+          "idealDuration": "5 Days & 4 Nights (December 18–20, 2026 event window)",
+          "bestMonths": "December 18–20, 2026 (Peak Dry Season)",
+          "routeAccess": "Fly into Phuket (HKT), 25-min transfer to Laguna Phuket; official portal [thailand.edc.com](https://thailand.edc.com/)",
+          "keyGear": "Physical passport (20+ ID check), earplugs, lightweight clothes, portable power bank"
       },
       "closingQuestion": "Are you planning to attend EDC Thailand for the mainstage EDM or the underground techno beats?"
   },
@@ -1566,7 +1759,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Travel Tips",
       "read": "6 Min Read",
       "date": "Dec 10, 2026",
-      "img": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Freedom_beach_-_Karon%2C_Phuket%2C_Thailand_-_panoramio.jpg/960px-Freedom_beach_-_Karon%2C_Phuket%2C_Thailand_-_panoramio.jpg",
       "excerpt": "Escape the crowded resort strips and discover Phuket's most beautiful quiet coves, hidden jungle trails, authentic night markets, and cliffside viewpoints.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
@@ -1635,7 +1828,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Crystal-clear turquoise water and tranquil granite boulders at an uncrowded Andaman cove."
           },
           {
@@ -1655,16 +1848,16 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           {
               "type": "callout",
               "calloutType": "warning",
-              "title": "SAFETY TIP: Helmet & International Driving Permit",
-              "body": "Police checkpoints are frequent across Phuket. Always wear a safety helmet, carry your physical International Driving Permit (IDP), and never drive above your skill level on steep hills."
+              "title": "SAFETY TIP: Motorcycle IDP & Helmet Compliance",
+              "body": "Police checkpoints are frequent across Phuket. A car-only license is invalid for scooters: only ride a motorbike if you hold a valid home motorcycle license plus a matching Class-A International Driving Permit (IDP), valid medical insurance, and a proper helmet—otherwise book tracked [Bolt](https://bolt.eu) or [Grab](https://www.grab.com) rides."
           }
       ],
       "quickStats": {
-          "estimatedBudget": "$45 - $80 USD per day (Scooter, local seafood & boutique guesthouses)",
+          "estimatedBudget": "$45 - $80 USD per day (Scooter or [Bolt](https://bolt.eu) rides, local seafood & boutique guesthouses)",
           "idealDuration": "4 to 6 Days",
           "bestMonths": "November through April (Dry & Sunny)",
-          "routeAccess": "Fly into Phuket (HKT), rent an automatic scooter (125cc) or hire Bolt drivers",
-          "keyGear": "Snorkel mask, dry bag, reef booties, International Driving Permit (IDP), sunscreen"
+          "routeAccess": "Fly into Phuket (HKT), hire [Bolt](https://bolt.eu) / [Grab](https://www.grab.com) or licensed scooter rental",
+          "keyGear": "Snorkel mask, dry bag, reef booties, motorcycle-class IDP (if riding), sunscreen"
       },
       "closingQuestion": "Which hidden beach would you visit first: Ao Sane or Banana Beach?"
   },
@@ -1678,7 +1871,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Expeditions",
       "read": "8 Min Read",
       "date": "Dec 18, 2026",
-      "img": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Wat_Rong_Khun-001.jpg/960px-Wat_Rong_Khun-001.jpg",
       "excerpt": "Immerse yourself in Northern Thailand's cultural soul: ancient Lanna temples, ethical elephant sanctuaries, specialty mountain coffee, and Chiang Rai's iconic art.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
@@ -1732,7 +1925,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Intricate mirrored glass sculptures and pure white spires of Wat Rong Khun (White Temple) in Chiang Rai."
           },
           {
@@ -1751,7 +1944,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
                   "Day 1 & 2 (Chiang Mai Old City): Walk among historic temples like Wat Chedi Luang and Wat Phra Singh. Drive up to Wat Phra That Doi Suthep at sunrise to hear morning monk chants, and explore the Sunday Walking Street night market.",
                   "Day 3 (Ethical Wildlife & Mountain Coffee): Spend a day observing rescued elephants roaming freely at an ethical sanctuary like Elephant Nature Park or ChangChill. In the afternoon, visit the mountain coffee village of Mae Kampong nestled in the misty cloud forest.",
                   "Day 4 (Doi Inthanon National Park): Take a day trip to the highest peak in Thailand (2,565m). Walk along the wooden Kew Mae Pan nature trail and admire the twin Royal Pagodas surrounded by blooming flower gardens.",
-                  "Day 5 & 6 (Chiang Rai Exploration): Take a comfortable 3-hour Greenbus or private transfer to Chiang Rai. Visit the iconic White Temple (Wat Rong Khun), the vivid sapphire Blue Temple (Wat Rong Suea Ten), and sip oolong tea at Choui Fong tea plantation.",
+                  "Day 5 & 6 (Chiang Rai Exploration): Take a comfortable 3-hour [Greenbus](https://web.greenbusthailand.com) or private transfer to Chiang Rai. Visit the iconic White Temple (Wat Rong Khun), the vivid sapphire Blue Temple (Wat Rong Suea Ten), and sip oolong tea at Choui Fong tea plantation.",
                   "Day 7 (Return & Departure): Visit the eccentric Baan Dam Black House museum in Chiang Rai, shop for local handicrafts, and fly out from Chiang Rai International Airport (CEI) or return to Chiang Mai (CNX)."
               ]
           },
@@ -1774,7 +1967,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           "estimatedBudget": "$450 - $750 USD per person (7-day boutique hotels, transit & food)",
           "idealDuration": "7 Days & 6 Nights (4 Nights Chiang Mai, 2 Nights Chiang Rai)",
           "bestMonths": "November through mid-February",
-          "routeAccess": "Fly into Chiang Mai (CNX), Greenbus VIP coach to Chiang Rai (CEI)",
+          "routeAccess": "Fly into Chiang Mai (CNX), [Greenbus VIP coach](https://web.greenbusthailand.com) to Chiang Rai (CEI)",
           "keyGear": "Light fleece jacket, modest temple clothing (covers shoulders and knees), walking sneakers"
       },
       "closingQuestion": "Have you ever tried authentic Northern Thai Khao Soi curry noodles?"
@@ -1789,7 +1982,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Itineraries",
       "read": "8 Min Read",
       "date": "Dec 28, 2026",
-      "img": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Stadthuys_Malacca_1.jpg/960px-Stadthuys_Malacca_1.jpg",
       "excerpt": "The ultimate overland circuit through Peninsular Malaysia: Kuala Lumpur's futuristic skyline, Malacca's colonial waterways, and Ipoh's limestone cave temples and coffee.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
@@ -1839,11 +2032,11 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "type": "callout",
               "calloutType": "tip",
               "title": "TRANSIT TIP: Book ETS Platinum Trains in Advance",
-              "body": "The KTM ETS electric train from KL Sentral to Ipoh is fast, smooth, and extremely popular. Book your tickets on the official KTMB Mobile app or website 2 to 3 weeks in advance, especially for Friday and Sunday travel."
+              "body": "The [KTM ETS electric train](https://www.ktmb.com.my) from KL Sentral to Ipoh is fast, smooth, and extremely popular. Book your tickets on the official [KTMB website (ktmb.com.my)](https://www.ktmb.com.my) or official app 2 to 3 weeks in advance, especially for Friday and Sunday travel."
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Colonial Dutch Square with Christ Church and the historic Queen Victoria Fountain in Malacca."
           },
           {
@@ -1861,13 +2054,13 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "items": [
                   "Day 1 & 2 (Kuala Lumpur): Ascend to the Skybridge of the Petronas Twin Towers, climb the 272 colorful steps of Batu Caves, and explore vibrant street food and shopping around Jalan Alor and Bukit Bintang.",
                   "Day 3 & 4 (Malacca): Take a comfortable 2-hour luxury coach south to Malacca. Stroll through Dutch Square, tour St. Paul's Hill and A Famosa fortress, take an evening Malacca River boat cruise, and feast on Nyonya laksa on lively Jonker Street.",
-                  "Day 5 & 6 (Ipoh): Travel north via KL on the ETS electric train to Ipoh. Explore stunning cave temples carved into limestone cliffs (Perak Tong and Kek Lok Tong), photograph street murals along Concubine Lane, and taste authentic white coffee.",
-                  "Day 7 (Return to KL / Departure): Take the 2-hour ETS train from Ipoh straight back to KL Sentral, connect directly to the KLIA Ekspres train, and reach the airport in under 30 minutes."
+                  "Day 5 & 6 (Ipoh): Travel north via KL on the [KTMB ETS electric train](https://www.ktmb.com.my) to Ipoh. Explore stunning cave temples carved into limestone cliffs (Perak Tong and Kek Lok Tong), photograph street murals along Concubine Lane, and taste authentic white coffee.",
+                  "Day 7 (Return to KL / Departure): Take the 2-hour [KTMB ETS train](https://www.ktmb.com.my) from Ipoh straight back to KL Sentral, connect directly to the [KLIA Ekspres train](https://www.kliaekspres.com), and reach the airport in under 30 minutes."
               ]
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Breathtaking limestone cliffs and serene reflection ponds surrounding Ipoh's historic temples."
           },
           {
@@ -1875,7 +2068,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "train-bus-transit",
               "title": "Transit Guide: ETS Electric Trains & Express Coaches",
               "subtitle": "Smooth, Cheap, and Reliable Public Transit",
-              "body": "Malaysia has some of the finest ground transit in Asia. Clean express buses between KL's Terminal Bersepadu Selatan (TBS) and Malacca cost just 10 to 15 MYR ($2.50 to $3.50 USD). The KTM ETS train between KL Sentral and Ipoh takes just 2 hours and 15 minutes, with tickets costing around 35 to 45 MYR ($8 to $10 USD) with spacious air-conditioned seating."
+              "body": "Malaysia has some of the finest ground transit in Asia. Clean express buses between KL's Terminal Bersepadu Selatan (TBS) and Malacca cost just 10 to 15 MYR ($2.50 to $3.50 USD). The [KTM ETS train](https://www.ktmb.com.my) between KL Sentral and Ipoh takes just 2 hours and 15 minutes, with tickets costing around 35 to 45 MYR ($8 to $10 USD) with spacious air-conditioned seating."
           },
           {
               "type": "text",
@@ -1889,7 +2082,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           "estimatedBudget": "$420 - $650 USD per person (7 days hotels, train/bus tickets & meals)",
           "idealDuration": "7 Days & 6 Nights (2N Kuala Lumpur, 2N Malacca, 2N Ipoh)",
           "bestMonths": "Year-round (December to April is particularly sunny)",
-          "routeAccess": "Fly into Kuala Lumpur (KUL), overland via ETS train & TBS express coaches",
+          "routeAccess": "Fly into Kuala Lumpur (KUL), overland via [KTM ETS train](https://www.ktmb.com.my) & TBS express coaches",
           "keyGear": "Slip-on walking shoes for temples, compact umbrella, power bank, comfortable daypack"
       },
       "closingQuestion": "Which city's cuisine are you most excited to taste: Malacca's Nyonya food or Ipoh's famous white coffee?"
@@ -1905,7 +2098,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "tag": "Expeditions",
       "read": "6 Min Read",
       "date": "Jan 16, 2027",
-      "img": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&h=900&q=80",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg/960px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg",
       "excerpt": "Escape the tropical humidity and breathe crisp mountain air at 1,500m: BOH Tea plantations, the mystical Mossy Forest, strawberry farms, and jungle hiking.",
       "author": "Khilesh Sammal",
       "authorRole": "Travel Photographer & Full-Stack Marketer",
@@ -1913,7 +2106,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
       "introSectionTitle": "Misty Mountain Ridges and Emerald Valleys",
       "introHook": "Perched high in the Titiwangsa Mountain Range, Cameron Highlands is Malaysia's premier highland retreat. With cool temperatures rarely exceeding 22°C, rolling green tea estates, and ancient moss-draped cloud forests, it offers a refreshing mountain getaway unlike anywhere else in the country.",
       "highlights": [
-          "Breathe fresh 18°C mountain air and marvel at sweeping green views across the BOH Sungei Palas Tea Centre.",
+          "Breathe fresh 18°C mountain air and marvel at sweeping green views across the [BOH Sungei Palas Tea Centre](https://bohtea.com/).",
           "Walk the elevated wooden boardwalks through the ancient cloud-covered Mossy Forest on Mount Brinchang.",
           "Savor traditional English scones with fresh strawberry jam and hot local highland black tea."
       ],
@@ -1959,7 +2152,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           },
           {
               "type": "image",
-              "imageUrl": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&h=900&q=80",
+              "imageUrl": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
               "imageCaption": "Vast emerald rolling tea terraces spreading across the morning valleys of Cameron Highlands."
           },
           {
@@ -1974,7 +2167,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "tea-plantations",
               "title": "Visiting the BOH Tea Plantations & Teahouse",
               "subtitle": "The Iconic BOH Sungei Palas Experience",
-              "body": "Founded in 1929, BOH (Best of Highlands) is Malaysia's largest tea producer. The BOH Sungei Palas Tea Centre features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys. Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
+              "body": "Founded in 1929, [BOH (Best of Highlands)](https://bohtea.com/) is Malaysia's largest tea producer. The [BOH Sungei Palas Tea Centre](https://bohtea.com/) features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys (note: estates often close Mondays—verify opening hours on [bohtea.com](https://bohtea.com/)). Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
           },
           {
               "type": "text",
@@ -2000,7 +2193,7 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
           "idealDuration": "3 Days & 2 Nights",
           "bestMonths": "February through July (Visit on weekdays to avoid weekend holiday traffic)",
           "routeAccess": "Express coach or private transfer from Ipoh (2 hours) or KL (3.5 hours)",
-          "keyGear": "Fleece jacket, hiking shoes with good grip, rain poncho, motion sickness pills for curves"
+          "keyGear": "Fleece jacket, hiking shoes with good grip, rain poncho, doctor-advised motion-sickness remedies for curves"
       },
       "closingQuestion": "Would you rather hike the elevated boardwalks of the Mossy Forest or relax with tea overlooking BOH plantation?"
   },
@@ -2010,4 +2203,18 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = [
   ...MALAYSIA_NEW_ARTICLES,
   ...VIETNAM_NEW_ARTICLES
 ];
+
+export const DETAILED_BLOG_POSTS: BlogPost[] = RAW_DETAILED_BLOG_POSTS.map((post) => {
+  const stats = calculatePostReadingTime(post);
+  const seoEnrichment = BLOG_SEO_KEYWORDS[post.id];
+  return {
+    ...post,
+    seoTitle: seoEnrichment?.seoTitle || post.seoTitle,
+    keywords: seoEnrichment?.keywords || post.keywords || [post.tag],
+    read: stats.label,
+    readingMinutes: stats.minutes,
+    wordCount: stats.wordCount,
+  };
+});
+
 

@@ -24,7 +24,7 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
   return (
     <div className="bg-bg text-white min-h-screen pt-24 pb-16 font-sans selection:bg-accent selection:text-black">
       {/* Container holding the layout */}
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation & Back Action */}
         <motion.div 
@@ -52,10 +52,13 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
           >
             <div className="aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-zinc-900 group relative">
               <img 
-                src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80" 
+                src="/assets/aistudio/Tropical_Island_Boat_Adventure_8bae34b6.png" 
+                width={979}
+                height={1607}
                 alt="Khilesh Sammal, travel storyteller, photographer, and creator of Lens & Latitude" 
-                className="w-full h-full object-cover transition-all duration-700 ease-in-out group-hover:scale-105"
-                referrerPolicy="no-referrer"
+                title="Khilesh Sammal — Travel Storyteller, Photographer & Creator of Lens & Latitude"
+                className="w-full h-full object-cover object-center transition-all duration-700 ease-in-out group-hover:scale-105"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
               <div className="absolute bottom-4 left-4 right-4">
@@ -91,12 +94,14 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
             <div className="flex flex-wrap gap-4 items-center">
               <a 
                 href="mailto:khileshsammal.business@gmail.com"
+                title="Email Khilesh Sammal about travel brand collaborations and photography licensing"
                 className="inline-flex items-center gap-2 bg-accent hover:bg-white text-black px-5 py-3 rounded-sm font-ui text-[10px] md:text-xs uppercase tracking-[0.2em] font-black transition-all"
               >
-                Email Collaboration <ExternalLink size={12} />
+                Inquire About Collaborations <ExternalLink size={12} />
               </a>
               <a 
                 href="mailto:khileshsammal.business@gmail.com"
+                title="Direct business email for Khilesh Sammal"
                 className="inline-flex items-center gap-2 border border-white/10 hover:border-accent px-5 py-3 rounded-sm font-ui text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold text-white hover:text-accent transition-all"
               >
                 khileshsammal.business@gmail.com
@@ -490,9 +495,10 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
             <div className="flex justify-center gap-4">
               <a 
                 href="mailto:khileshsammal.business@gmail.com"
+                title="Email Khilesh Sammal to start a travel or marketing collaboration inquiry"
                 className="bg-accent hover:bg-white text-black px-6 py-3 rounded-sm font-ui text-[10px] uppercase tracking-widest font-black transition-all"
               >
-                Start Conversation
+                Start Collaboration Inquiry
               </a>
               <button 
                 onClick={onBackToHome}

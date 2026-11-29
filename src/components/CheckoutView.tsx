@@ -1,20 +1,21 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { 
-  ArrowLeft, 
-  Trash2, 
-  Minus, 
-  Plus, 
-  CreditCard, 
-  ShieldCheck, 
-  Tag, 
-  ShoppingBag, 
-  Sparkles, 
-  CheckCircle2, 
-  Truck, 
-  RefreshCw,
-  QrCode
+import React, { useState, useMemo, useEffect, useRef, memo } from "react";
+import { motion } from "motion/react";
+import {
+  ArrowLeft,
+  Trash2,
+  Minus,
+  Plus,
+  CreditCard,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  CheckCircle2,
+  Truck,
+  QrCode,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { createShopOrderInDb } from "../services/database";
+import { computeAuthoritativeOrder } from "../data/catalogPrices";
 
 interface CartItem {
   name: string;
@@ -31,13 +32,23 @@ interface CheckoutViewProps {
   onBackToHome: () => void;
 }
 
-export const CheckoutView = ({
+const CHECKOUT_STEPS = [
+  "Verifying secure transaction node...",
+  "Securing credentials and certificates...",
+  "Injecting regional tax matrices...",
+  "Establishing direct payment handshake...",
+  "Verifying balances on safe ledger...",
+  "Finalizing luxury ticket booking...",
+] as const;
+
+export const CheckoutView = memo(({
   cartItems,
   onRemoveFromCart,
   onUpdateQuantity,
   onClearCart,
   onBackToHome
 }: CheckoutViewProps) => {
+  const { user } = useAuth();
   // Coupon state
   const [coupon, setCoupon] = useState("");
   const [discountPercent, setDiscountPercent] = useState(0);
@@ -64,6 +75,16 @@ export const CheckoutView = ({
   const [orderId, setOrderId] = useState("");
   const [stripeError, setStripeError] = useState("");
   const [formError, setFormError] = useState("");
+
+  // Pre-fill signed-in explorer name & email once without overwriting user typing
+  const hasPrefilledAuthRef = useRef(false);
+  useEffect(() => {
+    if (!hasPrefilledAuthRef.current && user) {
+      hasPrefilledAuthRef.current = true;
+      if (user.displayName) setFullName((prev) => prev || user.displayName || "");
+      if (user.email) setEmail((prev) => prev || user.email || "");
+    }
+  }, [user]);
 
   // Promotion code trigger
   const handleApplyCoupon = (e: React.FormEvent) => {
@@ -98,33 +119,20 @@ export const CheckoutView = ({
     setCardCvv(value.slice(0, 3));
   };
 
-  // Order Calculations
-  const subtotal = useMemo(() => {
-    return cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  }, [cartItems]);
+  // Single-pass memoized order totals (subtotal, promo discount, shipping threshold, final total)
+  const { subtotal, discountAmount, shipping, total } = useMemo(() => {
+    const computedSubtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    const computedDiscount = Math.floor(computedSubtotal * (discountPercent / 100));
+    const computedShipping = computedSubtotal === 0 ? 0 : computedSubtotal > 2000 ? 0 : 150;
+    return {
+      subtotal: computedSubtotal,
+      discountAmount: computedDiscount,
+      shipping: computedShipping,
+      total: computedSubtotal - computedDiscount + computedShipping,
+    };
+  }, [cartItems, discountPercent]);
 
-  const discountAmount = useMemo(() => {
-    return Math.floor(subtotal * (discountPercent / 100));
-  }, [subtotal, discountPercent]);
-
-  const shipping = useMemo(() => {
-    if (subtotal === 0) return 0;
-    return subtotal > 2000 ? 0 : 150; // free shipping on orders over ₹2,000
-  }, [subtotal]);
-
-  const total = useMemo(() => {
-    return subtotal - discountAmount + shipping;
-  }, [subtotal, discountAmount, shipping]);
-
-  // Loading Steps texts
-  const steps = [
-    "Verifying secure transaction node...",
-    "Securing credentials and certificates...",
-    "Injecting regional tax matrices...",
-    "Establishing direct payment handshake...",
-    "Verifying balances on safe ledger...",
-    "Finalizing luxury ticket booking..."
-  ];
+  const steps = CHECKOUT_STEPS;
 
   // Placed Order Simulator
   const handleSimulatedSubmit = (e: React.FormEvent) => {
@@ -132,8 +140,13 @@ export const CheckoutView = ({
     setFormError("");
     if (isProcessing) return;
 
-    if (!fullName || !email || !address || !city || !pinCode) {
+    if (!fullName.trim() || !email.trim() || !address.trim() || !city.trim() || !pinCode.trim()) {
       setFormError("Please fill in all delivery coordinate fields.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError("Please provide a valid email address.");
       return;
     }
 
@@ -149,52 +162,101 @@ export const CheckoutView = ({
     setProgressStep(0);
   };
 
-  // Staggered loading progress
+  // Keep latest order/user values in a ref so the timer completion step always reads fresh values
+  const latestCheckoutRef = useRef({ cartItems, total, discountPercent, email, user });
+  latestCheckoutRef.current = { cartItems, total, discountPercent, email, user };
+
+  // Staggered simulated checkout progress bar and authoritative order persistence
   useEffect(() => {
-    if (isProcessing && progressStep < steps.length) {
-      const interval = setTimeout(() => {
-        setProgressStep(prev => prev + 1);
+    if (!isProcessing) return;
+
+    if (progressStep < steps.length) {
+      const timer = window.setTimeout(() => {
+        setProgressStep((prev) => prev + 1);
       }, 700);
-      return () => clearTimeout(interval);
-    } else if (isProcessing && progressStep >= steps.length) {
-      // Completed! Define order id and launch receipt state
-      const randomId = `LL-${Math.floor(100000 + Math.random() * 900000)}`;
-      setOrderId(randomId);
-      setOrderCompleted(true);
-      setIsProcessing(false);
+      return () => window.clearTimeout(timer);
     }
-  }, [isProcessing, progressStep]);
+
+    const {
+      cartItems: currentItems,
+      total: currentTotal,
+      discountPercent: currentDiscount,
+      email: currentEmail,
+      user: currentUser,
+    } = latestCheckoutRef.current;
+
+    const randomId = `LL-${Math.floor(100000 + Math.random() * 900000)}`;
+    let itemCount = currentItems.reduce((sum, item) => sum + item.quantity, 0);
+    let authoritativeTotal = currentTotal;
+    try {
+      const computed = computeAuthoritativeOrder(
+        currentItems.map((i) => ({ name: i.name, quantity: i.quantity })),
+        currentDiscount > 0 ? "EXPEDITION" : undefined
+      );
+      itemCount = computed.itemCount;
+      authoritativeTotal = computed.totalInr;
+    } catch {
+      // Fallback to local computed bounds
+    }
+    const itemSummary = currentItems.map((i) => `${i.name} x${i.quantity}`).join(", ");
+    void createShopOrderInDb({
+      userId: currentUser?.emailVerified ? currentUser.uid : null,
+      customerEmail: currentEmail || currentUser?.email || null,
+      itemCount: Math.max(1, itemCount),
+      totalInr: Math.max(1, authoritativeTotal),
+      itemSummary: itemSummary || "Travel Shop Order",
+    }).catch((err) => console.warn("Order persistence skipped:", err));
+
+    // Clear sensitive transient card fields from memory once settled
+    setCardNumber("");
+    setCardExpiry("");
+    setCardCvv("");
+    setOrderId(randomId);
+    setOrderCompleted(true);
+    setIsProcessing(false);
+  }, [isProcessing, progressStep, steps.length]);
 
   // Handle actual Stripe redirection
   const handleStripeCheckout = async () => {
     setIsProcessing(true);
     setStripeError("");
     try {
+      const computed = computeAuthoritativeOrder(
+        cartItems.map((i) => ({ name: i.name, quantity: i.quantity })),
+        discountPercent > 0 ? "EXPEDITION" : undefined
+      );
+      const itemSummary = computed.lines.map((i) => `${i.name} x${i.quantity}`).join(", ");
+      void createShopOrderInDb({
+        userId: user?.emailVerified ? user.uid : null,
+        customerEmail: email || user?.email || null,
+        itemCount: Math.max(1, computed.itemCount),
+        totalInr: Math.max(1, computed.totalInr),
+        itemSummary: itemSummary || "Stripe Checkout Order",
+      }).catch((err) => console.warn("Stripe order intent persistence skipped:", err));
+
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: cartItems.map(item => ({
+          items: computed.lines.map(item => ({
             name: item.name,
-            price: item.price,
             quantity: item.quantity,
-            image: item.img
-          }))
+          })),
+          couponCode: discountPercent > 0 ? coupon.trim().toUpperCase() : undefined,
         })
       });
 
       const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
+      if (!response.ok || data.error) {
+        throw new Error(data.error || "Unable to start Stripe Checkout.");
       }
-      if (data.url) {
+      if (typeof data.url === "string" && data.url.startsWith("https://checkout.stripe.com/")) {
         window.location.href = data.url;
       } else {
-        throw new Error("Stripe did not return a checkout session URL.");
+        throw new Error("Stripe returned an unexpected checkout session URL.");
       }
     } catch (err: any) {
-      console.error("Stripe Checkout Session compilation failed:", err);
-      setStripeError(err.message || "Checkout compiled failure. Stripe tokens or API configuration may be unset.");
+      setStripeError(err.message || "Checkout session creation failed. Stripe API configuration may be unset.");
       setIsProcessing(false);
     }
   };
@@ -266,11 +328,12 @@ export const CheckoutView = ({
           </div>
 
           <button 
+            type="button"
             onClick={() => {
               onClearCart();
               onBackToHome();
             }}
-            className="px-8 py-4 bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs uppercase tracking-widest transition-all rounded-sm font-ui flex items-center justify-center gap-2 mx-auto w-full md:w-auto"
+            className="px-8 py-4 bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs uppercase tracking-widest transition-all rounded-sm font-ui flex items-center justify-center gap-2 mx-auto w-full md:w-auto cursor-pointer"
           >
             <ShoppingBag size={14} /> Back to Hub Pages
           </button>
@@ -313,11 +376,12 @@ export const CheckoutView = ({
 
   return (
     <div className="min-h-screen bg-bg text-white pt-28 pb-32">
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button navigation link */}
         <button 
+          type="button"
           onClick={onBackToHome}
-          className="group inline-flex items-center gap-2 text-zinc-500 hover:text-white transition-colors text-xs uppercase tracking-widest font-ui font-bold mb-10"
+          className="group inline-flex items-center gap-2 text-zinc-500 hover:text-white transition-colors text-xs uppercase tracking-widest font-ui font-bold mb-10 cursor-pointer"
         >
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
           Continue Exploring
@@ -339,8 +403,9 @@ export const CheckoutView = ({
                 <h3 className="font-serif text-lg mb-2">Cart is empty</h3>
                 <p className="text-xs text-zinc-500 max-w-sm mx-auto mb-6">Select curations from the Travel Shop or add presets from the Expedition Hub.</p>
                 <button 
+                  type="button"
                   onClick={onBackToHome}
-                  className="px-6 py-3 bg-white text-slate-950 text-xs uppercase tracking-widest font-bold hover:bg-slate-200 transition-colors"
+                  className="px-6 py-3 bg-white text-slate-950 text-xs uppercase tracking-widest font-bold hover:bg-slate-200 transition-colors cursor-pointer"
                 >
                   Visit Shop
                 </button>
@@ -472,6 +537,7 @@ export const CheckoutView = ({
                         <input 
                           type="text" 
                           required
+                          autoComplete="off"
                           value={cardNumber}
                           onChange={handleCardNumberChange}
                           placeholder="4122 5678 1234 5678" 
@@ -485,6 +551,7 @@ export const CheckoutView = ({
                           <input 
                             type="text" 
                             required
+                            autoComplete="off"
                             value={cardExpiry}
                             onChange={handleExpiryChange}
                             placeholder="12/28" 
@@ -496,6 +563,7 @@ export const CheckoutView = ({
                           <input 
                             type="password" 
                             required
+                            autoComplete="off"
                             value={cardCvv}
                             onChange={handleCvvChange}
                             placeholder="***" 
@@ -589,7 +657,7 @@ export const CheckoutView = ({
                       className="flex gap-4 items-center"
                     >
                       <div className="w-16 h-16 bg-zinc-950 border border-zinc-900 rounded-sm overflow-hidden flex-shrink-0">
-                        <img src={item.img} className="w-full h-full object-cover" alt={`Cart item thumbnail for ${item.name}`} referrerPolicy="no-referrer" />
+                        <img src={item.img} width={64} height={64} className="w-full h-full object-cover" alt={`Cart item thumbnail for ${item.name}`} title={`${item.name} — Lens & Latitude Travel Shop Order Item`} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                       </div>
 
                       <div className="flex-grow space-y-1">
@@ -601,6 +669,7 @@ export const CheckoutView = ({
                       <div className="flex items-center space-x-1 font-mono border border-zinc-900 bg-black p-1 rounded-sm">
                         <button 
                           type="button"
+                          aria-label={`Decrease quantity of ${item.name}`}
                           onClick={() => {
                             if (item.quantity > 1) {
                               onUpdateQuantity(item.name, item.quantity - 1);
@@ -608,17 +677,19 @@ export const CheckoutView = ({
                               onRemoveFromCart(item.name);
                             }
                           }}
-                          className="p-1 hover:text-white text-zinc-500 rounded-sm hover:bg-zinc-900 transition-colors"
+                          className="p-1 hover:text-white text-zinc-500 rounded-sm hover:bg-zinc-900 transition-colors cursor-pointer"
                         >
                           <Minus size={10} />
                         </button>
                         <span className="text-xs font-bold text-white px-2 text-center min-w-5">{item.quantity}</span>
                         <button 
                           type="button"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          disabled={item.quantity >= 20}
                           onClick={() => {
                             onUpdateQuantity(item.name, item.quantity + 1);
                           }}
-                          className="p-1 hover:text-white text-zinc-500 rounded-sm hover:bg-zinc-900 transition-colors"
+                          className="p-1 hover:text-white text-zinc-500 rounded-sm hover:bg-zinc-900 transition-colors disabled:opacity-40 cursor-pointer"
                         >
                           <Plus size={10} />
                         </button>
@@ -627,8 +698,9 @@ export const CheckoutView = ({
                       {/* Delete */}
                       <button 
                         type="button"
+                        aria-label={`Remove ${item.name} from cart`}
                         onClick={() => onRemoveFromCart(item.name)}
-                        className="p-2 hover:text-red-400 text-zinc-600 transition-colors focus:outline-none"
+                        className="p-2 hover:text-red-400 text-zinc-600 transition-colors focus:outline-none cursor-pointer"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -691,4 +763,6 @@ export const CheckoutView = ({
       </div>
     </div>
   );
-};
+});
+
+CheckoutView.displayName = "CheckoutView";

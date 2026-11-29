@@ -12,6 +12,7 @@ import {
   Luggage 
 } from "lucide-react";
 import { DETAILED_BLOG_POSTS, BlogPost } from "../blogData";
+import { routeToPath } from "../utils/routerSeo";
 
 interface DestinationBlogLinkCardProps {
   blogPostId: string;
@@ -34,7 +35,7 @@ export const DestinationBlogLinkCard = memo(({
     if (onOpenBlog) {
       onOpenBlog(post.id);
     } else {
-      window.location.href = `/blog/${post.id}`;
+      window.location.href = routeToPath("blog-archive", post.id);
     }
   };
 
@@ -127,9 +128,13 @@ export const DestinationBlogLinkCard = memo(({
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-700/60 shadow-xl group-hover:border-amber-400/40 transition-all">
               <img 
                 src={post.img} 
+                width={1600}
+                height={1000}
                 alt={post.title}
+                title={`${post.title} — Lens & Latitude Field Guide`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />

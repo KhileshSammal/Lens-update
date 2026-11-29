@@ -1,29 +1,31 @@
-import React, { useState, useId, memo } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { 
-  Mail, 
-  Send, 
-  MapPin, 
-  Instagram, 
-  Youtube, 
-  CheckCircle2, 
-  Calendar, 
-  Users, 
-  Sparkles, 
-  Compass, 
-  Camera, 
-  ShieldCheck, 
-  ArrowRight, 
-  Clock, 
-  Check, 
-  Star, 
-  MessageSquare,
-  ChevronLeft,
-  ChevronRight,
-  Plane,
-  HeartHandshake
+/**
+ * Contact & Custom Expedition Planning View
+ *
+ * Provides:
+ * 1. Quick Trip Planner bar (top) that pre-fills the main booking form
+ * 2. Three curated planning / brand collaboration tier cards
+ * 3. Explorer testimonials + direct social links
+ * 4. Firestore-backed inquiry submission form with validation & length limits
+ */
+import React, { useState, useId, useEffect, useRef, memo } from "react";
+import { motion } from "motion/react";
+import {
+  Mail,
+  Send,
+  MapPin,
+  Instagram,
+  Youtube,
+  CheckCircle2,
+  Calendar,
+  Users,
+  Sparkles,
+  ArrowRight,
+  Clock,
+  Check,
+  Star,
 } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
+import { submitTravelInquiryInDb } from "../services/database";
 
 interface ContactViewProps {
   onBackToHome?: () => void;
@@ -48,7 +50,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Neha Verma",
     location: "Bangalore, India",
     role: "Solo Traveler & Photographer",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80&fm=webp",
     rating: 5,
     quote: "Khilesh's Thailand & Phuket itinerary saved me countless hours of stress. The hidden scooter routes, sunset viewpoint coordinates, and exact local taxi tips made my solo trip completely seamless. Truly unmatched field intelligence!",
     tag: "Thailand Blueprint",
@@ -59,7 +61,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Sarah Jenkins",
     location: "London, UK",
     role: "Adventure Enthusiast",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80&fm=webp",
     rating: 5,
     quote: "Lens & Latitude turned our spontaneous getaway dreams into reality. From breathtaking secret photo spots in northern Vietnam to unexpected culinary stops in Penang, every single recommendation delivered impeccably.",
     tag: "Custom Vietnam & Malaysia Route",
@@ -70,7 +72,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Neil and Pooja Mehta",
     location: "Mumbai, India",
     role: "Couple Travel",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80&fm=webp",
     rating: 5,
     quote: "The 1-on-1 consultation and Kerala backwaters guide gave us the calmest, most romantic holiday we've ever had. Khilesh knows the exact right time of day to visit without crowds. 10/10 recommended!",
     tag: "Kerala Backwaters & Munnar",
@@ -78,11 +80,13 @@ const TESTIMONIALS: Testimonial[] = [
   }
 ];
 
-export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps) => {
-  const { theme } = useTheme();
+export const ContactView = memo((_props: ContactViewProps) => {
+  const { user } = useAuth();
   const formId = useId();
+  // Prevents re-writing name/email if a logged-in user intentionally clears them
+  const hasPrefilledAuthRef = useRef(false);
 
-  // Form State
+  // Main inquiry form state
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -90,56 +94,91 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
     travelers: "2 Persons",
     travelWindow: "Next 1-3 Months",
     inquiryType: "Custom Itinerary Blueprint",
-    message: ""
+    message: "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
-  // Quick Inquire Bar State
+  // Quick Inquire Bar state (top banner shortcut)
   const [quickDest, setQuickDest] = useState("Phuket, Thailand");
   const [quickDate, setQuickDate] = useState("Upcoming 2026");
   const [quickPeople, setQuickPeople] = useState("2 Travelers");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Auto-fill signed-in user's name and email once so repeat inquiries are faster
+  useEffect(() => {
+    if (!user || hasPrefilledAuthRef.current) return;
+    hasPrefilledAuthRef.current = true;
+    setFormData((prev) => ({
+      ...prev,
+      name: prev.name || user.displayName || "",
+      email: prev.email || user.email || "",
+    }));
+  }, [user]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    try {
+      await submitTravelInquiryInDb({
+        name: formData.name,
+        email: formData.email,
+        destination: formData.destination,
+        travelers: formData.travelers,
+        travelWindow: formData.travelWindow,
+        inquiryType: formData.inquiryType,
+        message: formData.message,
+        userId: user?.emailVerified ? user.uid : null,
+      });
       setIsSubmitted(true);
-    }, 900);
+    } catch (err: unknown) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Unable to send inquiry right now. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  /**
+   * Copies selections from the Quick Trip Planner bar into the full form below,
+   * re-opens the form if a prior note was already sent, and scrolls smoothly down.
+   */
   const handleQuickInquire = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormData(prev => ({
+    setIsSubmitted(false);
+    setSubmitError(null);
+    setFormData((prev) => ({
       ...prev,
       destination: quickDest,
       travelWindow: quickDate,
       travelers: quickPeople,
-      message: `Hi Khilesh, I would like to plan an expedition to ${quickDest} for ${quickPeople} during ${quickDate}. Please share the tailored blueprint options.`
+      message: `Hi Khilesh, I would like to plan an expedition to ${quickDest} for ${quickPeople} during ${quickDate}. Please share the tailored blueprint options.`,
     }));
-    
-    // Scroll down smoothly to the contact form
+
     const formElement = document.getElementById("contact-form-section");
     if (formElement) {
       formElement.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  const nextTestimonial = () => {
-    setActiveTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-  };
-
-  const prevTestimonial = () => {
-    setActiveTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  /**
+   * Selects a pricing tier in the form and resets `isSubmitted` so the user
+   * always sees the editable inquiry form after clicking a plan CTA.
+   */
+  const handleSelectPlanTier = (inquiryType: string) => {
+    setIsSubmitted(false);
+    setSubmitError(null);
+    setFormData((prev) => ({ ...prev, inquiryType }));
   };
 
   return (
     <div className="min-h-screen bg-bg text-text-main pt-24 pb-20 transition-colors duration-300">
       {/* 1. TOP HERO SECTION */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-[92%] mx-auto mb-16 md:mb-24">
+      <section className="relative px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-16 md:mb-24">
         {/* Background Atmospheric Card */}
         <div className="relative rounded-3xl md:rounded-[2.5rem] overflow-hidden border border-border-main bg-card-bg shadow-2xl p-6 sm:p-10 md:p-16">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-500/[0.04] via-transparent to-amber-500/[0.02] pointer-events-none" />
@@ -267,7 +306,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
       </section>
 
       {/* 2. WHY LENS & LATITUDE? (TICKET CARDS SECTION) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] mx-auto mb-20 md:mb-32">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-center">
           {/* Left Column: Heading & Narrative */}
           <div className="lg:col-span-5 space-y-6 text-left">
@@ -289,9 +328,10 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
             <div className="pt-2">
               <a 
                 href="#contact-form-section"
+                title="Jump to custom itinerary and licensing inquiry form"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-black font-ui font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all shadow-md cursor-pointer"
               >
-                <span>Start Your Inquiry</span>
+                <span>Start Your Travel Inquiry</span>
                 <ArrowRight size={14} />
               </a>
             </div>
@@ -366,7 +406,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
       </section>
 
       {/* 3. EXPEDITION & CONSULTATION PACKAGES (3-TIER PRICING CARDS - MATCHING REFERENCE SCREENSHOT 3 & 4) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] mx-auto mb-20 md:mb-32">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <span className="text-accent uppercase tracking-widest text-[10px] font-bold font-ui block mb-3">
             Tailored Blueprint Options
@@ -427,10 +467,11 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
 
             <a 
               href="#contact-form-section"
-              onClick={() => setFormData(prev => ({ ...prev, inquiryType: "Adventure Explorer Blueprint (₹2,499)" }))}
+              onClick={() => handleSelectPlanTier("Custom Itinerary Blueprint")}
+              title="Request the Adventure Explorer Custom Route Blueprint"
               className="w-full py-3.5 rounded-xl border border-border-main hover:border-accent bg-bg/80 text-text-main hover:text-accent text-center font-ui font-bold text-xs uppercase tracking-widest transition-all cursor-pointer block"
             >
-              Request Explorer Plan
+              Request Adventure Explorer Plan
             </a>
           </motion.div>
 
@@ -489,10 +530,11 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
 
             <a 
               href="#contact-form-section"
-              onClick={() => setFormData(prev => ({ ...prev, inquiryType: "Cultural & Visual Discovery (₹4,999)" }))}
+              onClick={() => handleSelectPlanTier("Cultural & Visual Discovery")}
+              title="Request the Cultural & Visual Discovery Custom Odyssey"
               className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-black text-center font-ui font-black text-xs uppercase tracking-widest transition-all shadow-lg hover:scale-105 cursor-pointer block"
             >
-              Start Your Custom Journey
+              Request Cultural &amp; Visual Discovery Plan
             </a>
           </motion.div>
 
@@ -542,17 +584,18 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
 
             <a 
               href="#contact-form-section"
-              onClick={() => setFormData(prev => ({ ...prev, inquiryType: "Creator & Brand Collab (₹9,999)" }))}
+              onClick={() => handleSelectPlanTier("Creator & Brand Collab")}
+              title="Book a 1-on-1 Creator Mentorship or Brand Collaboration Consultation"
               className="w-full py-3.5 rounded-xl border border-border-main hover:border-accent bg-bg/80 text-text-main hover:text-accent text-center font-ui font-bold text-xs uppercase tracking-widest transition-all cursor-pointer block"
             >
-              Book Consultation
+              Book Creator &amp; Brand Consultation
             </a>
           </motion.div>
         </div>
       </section>
 
       {/* 4. STORIES OF EXPLORERS / TESTIMONIALS (MATCHING REFERENCE SCREENSHOT 5) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] mx-auto mb-20 md:mb-32">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
         <div className="bg-card-bg border border-border-main rounded-3xl p-8 sm:p-12 md:p-16 shadow-2xl relative overflow-hidden">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-accent uppercase tracking-widest text-[10px] font-bold font-ui block mb-2">
@@ -581,8 +624,13 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                   <div className="flex items-center gap-3.5 mb-5">
                     <img 
                       src={testimonial.avatar} 
+                      width={48}
+                      height={48}
                       alt={testimonial.name}
+                      title={`${testimonial.name} from ${testimonial.location} — Verified Explorer Review`}
                       className="w-12 h-12 rounded-full object-cover border-2 border-accent/40"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                     <div>
@@ -613,7 +661,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
       </section>
 
       {/* 5. INTERACTIVE CONTACT & INQUIRY FORM SECTION */}
-      <section id="contact-form-section" className="px-4 sm:px-6 lg:px-8 max-w-[92%] mx-auto mb-16">
+      <section id="contact-form-section" className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-16">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-14 items-start">
           {/* Left Column: Direct Studio Contact & Socials */}
           <div className="lg:col-span-5 space-y-8 text-left">
@@ -634,6 +682,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
             <div className="space-y-3.5">
               <a 
                 href="mailto:khileshsammal.business@gmail.com"
+                title="Send direct email to Khilesh Sammal"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card-bg border border-border-main hover:border-accent transition-all group"
               >
                 <div className="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
@@ -653,6 +702,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                 href="https://www.instagram.com/mr.khilesh__" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                title="Message Khilesh Sammal on Instagram @mr.khilesh__"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card-bg border border-border-main hover:border-accent transition-all group"
               >
                 <div className="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
@@ -672,6 +722,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                 href="https://www.youtube.com/c/KhileshSammalVlogs2125" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                title="Watch Khilesh Sammal Vlogs on YouTube"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card-bg border border-border-main hover:border-accent transition-all group"
               >
                 <div className="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
@@ -716,11 +767,13 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                     Thank you, <strong className="text-text-main">{formData.name}</strong>. Khilesh has received your inquiry regarding <strong className="text-accent">{formData.destination}</strong> and will follow up with your custom blueprint shortly.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setIsSubmitted(false);
+                      setSubmitError(null);
                       setFormData({
-                        name: "",
-                        email: "",
+                        name: user?.displayName || "",
+                        email: user?.email || "",
                         destination: "Thailand (Phuket & SE Asia)",
                         travelers: "2 Persons",
                         travelWindow: "Next 1-3 Months",
@@ -748,9 +801,13 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                         id={`${formId}-name`}
                         type="text"
                         required
+                        maxLength={120}
                         placeholder="e.g. Khilesh Sammal"
                         value={formData.name}
-                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                        onChange={(e) => {
+                          setFormData(prev => ({ ...prev, name: e.target.value }));
+                          if (submitError) setSubmitError(null);
+                        }}
                         className="w-full px-4 py-3 bg-bg border border-border-main rounded-xl text-text-main text-sm focus:outline-none focus:border-accent transition-colors"
                       />
                     </div>
@@ -763,9 +820,13 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                         id={`${formId}-email`}
                         type="email"
                         required
+                        maxLength={160}
                         placeholder="you@example.com"
                         value={formData.email}
-                        onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                        onChange={(e) => {
+                          setFormData(prev => ({ ...prev, email: e.target.value }));
+                          if (submitError) setSubmitError(null);
+                        }}
                         className="w-full px-4 py-3 bg-bg border border-border-main rounded-xl text-text-main text-sm focus:outline-none focus:border-accent transition-colors"
                       />
                     </div>
@@ -787,7 +848,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                         <option value="Vietnam (Ha Long, Hanoi & Ninh Binh)">Vietnam (Ha Long, Hanoi & Ninh Binh)</option>
                         <option value="Kerala Backwaters & Munnar">Kerala Backwaters & Munnar</option>
                         <option value="Rishikesh Yoga & Rafting">Rishikesh Yoga & Rafting</option>
-                        <option value="Amritsar Golden Temple">Amritsar Golden Temple</option>
+                        <option value="Amritsar Golden Temple">Amritsar Grace</option>
                         <option value="Patal Bhuvaneshwar Cave">Patal Bhuvaneshwar Cave</option>
                         <option value="Goa & Puri Coastal Trail">Goa & Puri Coastal Trail</option>
                         <option value="Custom Global Expedition">Custom Global Expedition</option>
@@ -820,13 +881,23 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                     <textarea 
                       id={`${formId}-message`}
                       required
+                      maxLength={4000}
                       rows={4}
                       placeholder="Tell us about your expected travel dates, group size, photography interests, or specific questions..."
                       value={formData.message}
-                      onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                      onChange={(e) => {
+                        setFormData(prev => ({ ...prev, message: e.target.value }));
+                        if (submitError) setSubmitError(null);
+                      }}
                       className="w-full px-4 py-3 bg-bg border border-border-main rounded-xl text-text-main text-sm focus:outline-none focus:border-accent transition-colors resize-none"
                     />
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="text-xs text-red-400 font-sans">
+                      {submitError}
+                    </p>
+                  )}
 
                   <button 
                     type="submit"
@@ -835,7 +906,7 @@ export const ContactView = memo(({ onBackToHome, onNavigate }: ContactViewProps)
                     className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-black font-ui font-black text-xs uppercase tracking-[0.18em] transition-all shadow-xl hover:shadow-amber-400/20 hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <span>Sending Message...</span>
+                      <span>Saving &amp; Sending Inquiry...</span>
                     ) : (
                       <>
                         <Send size={15} />

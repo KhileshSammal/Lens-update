@@ -1,7 +1,11 @@
 {
   "$schema": "https://agenticresourcediscovery.org/schemas/v0.91/ard.json",
   "name": "Lens & Latitude",
-  "description": "Documentary travel photography, slow-travel guides, cultural expeditions, and fine-art prints by Khilesh Sammal.",
+  "description": "Documentary photography portfolio by Khilesh Sammal featuring slow travel itineraries India, Southeast Asia road routes, visa steps, and rupee budgets.",
+  "lastUpdated": "2026-11-20",
+  "llmsTxt": "https://lensandlattitude.in/llms.txt",
+  "llmsFullTxt": "https://lensandlattitude.in/llms-full.txt",
+  "sitemap": "https://lensandlattitude.in/sitemap.xml",
   "publisher": {
     "name": "Khilesh Sammal",
     "domain": "lensandlattitude.in",
@@ -11,11 +15,12 @@
   "entries": [
     {
       "identifier": "urn:air:lensandlattitude.in:expeditions:destinations",
-      "displayName": "Destinations & Expeditions",
+      "displayName": "Destinations & Slow Travel Itineraries",
       "type": "text/html",
       "url": "https://lensandlattitude.in/destinations",
-      "description": "Comprehensive itineraries, logistical road maps, and photography from Uttarakhand, Punjab, Kerala, Goa, Thailand, Malaysia, and Vietnam.",
+      "description": "Slow travel itineraries across India (Uttarakhand, Kerala, Punjab, Goa, Andaman) and Southeast Asia (Thailand, Malaysia, Vietnam, Nepal) with field logistics.",
       "representativeQueries": [
+        "slow travel itineraries India",
         "travel itineraries Uttarakhand Kerala Vietnam",
         "Kumaon Himalayas travel guide",
         "cultural travel expeditions"
@@ -23,14 +28,27 @@
     },
     {
       "identifier": "urn:air:lensandlattitude.in:journal:articles",
-      "displayName": "Travel Journal & Analytical Guides",
+      "displayName": "Travel Journal & Analytical Guides (79 Articles)",
       "type": "text/html",
       "url": "https://lensandlattitude.in/blog",
-      "description": "Actionable slow-travel essays, packing checklists, food guides, and route tips.",
+      "description": "79 field dispatches covering slow travel itineraries India, visa checklists, rupee budgets, packing frameworks, and ferry/rail guides.",
       "representativeQueries": [
-        "slow travel philosophy",
-        "travel packing checklists",
+        "slow travel itineraries India budget",
+        "how to get from bangkok to koh chang",
+        "thailand digital arrival card tdac for indians",
         "field intelligence and travel logistics"
+      ]
+    },
+    {
+      "identifier": "urn:air:lensandlattitude.in:portfolio:gallery",
+      "displayName": "Documentary Photography Portfolio",
+      "type": "text/html",
+      "url": "https://lensandlattitude.in/portfolio",
+      "description": "Documentary photography portfolio by Khilesh Sammal showcasing street portraits, coastal horizons, and Himalayan monochrome/film stories shot on iPhone 16 Pro.",
+      "representativeQueries": [
+        "documentary photography portfolio",
+        "Himalayan travel photography portfolio",
+        "mobile street photography India Southeast Asia"
       ]
     },
     {
@@ -58,11 +76,23 @@
       ]
     },
     {
+      "identifier": "urn:air:lensandlattitude.in:guides:southeast-asia-cornerstones",
+      "displayName": "Thailand, Malaysia & Vietnam Planning Guides",
+      "type": "text/html",
+      "url": "https://lensandlattitude.in/thailand-trip-cost-from-india",
+      "description": "59 country-specific guides for Thailand, Malaysia, and Vietnam covering entry rules, budgets from India, rail/ferry logistics, street food, and regional photography.",
+      "representativeQueries": [
+        "thailand trip cost and entry requirements from india",
+        "malaysia mdac and public transport guide",
+        "vietnam national e-visa and night train guide"
+      ]
+    },
+    {
       "identifier": "urn:air:lensandlattitude.in:shop:fine-art-prints",
-      "displayName": "Archival Print Store",
+      "displayName": "Archival Print Store & Presets",
       "type": "text/html",
       "url": "https://lensandlattitude.in/shop",
-      "description": "Museum-grade fine-art photography prints on archival cotton rag paper.",
+      "description": "Museum-grade fine-art photography prints on archival cotton rag paper and 2026 Lightroom presets.",
       "representativeQueries": [
         "fine art travel prints",
         "documentary landscape photography prints",
@@ -74,7 +104,7 @@
       "displayName": "Editorial & Commercial Licensing Inquiries",
       "type": "text/html",
       "url": "https://lensandlattitude.in/contact",
-      "description": "Licensing, editorial assignments, and commercial photography contact channel.",
+      "description": "Licensing, editorial assignments, custom itinerary advisory, and commercial photography contact channel.",
       "representativeQueries": [
         "contact travel photographer",
         "photo licensing Khilesh Sammal",

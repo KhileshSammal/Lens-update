@@ -1,42 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="compassGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#d97706" />
-    </linearGradient>
-    <linearGradient id="needleLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#cbd5e1" />
-    </linearGradient>
-  </defs>
-
-  <!-- High-contrast dark background tile with smooth squircle border -->
-  <rect width="64" height="64" rx="16" fill="#09090b" stroke="#f59e0b" stroke-width="2.5" stroke-opacity="0.3"/>
-  
-  <!-- Outer Latitude & Longitude Navigation Ring -->
-  <circle cx="32" cy="32" r="23" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85" />
-  <circle cx="32" cy="32" r="16" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.3" stroke-dasharray="2 3" />
-
-  <!-- Four Cardinal Pointer Ticks -->
-  <line x1="32" y1="5" x2="32" y2="10" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="32" y1="54" x2="32" y2="59" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="5" y1="32" x2="10" y2="32" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="54" y1="32" x2="59" y2="32" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Minimalist Geometric Compass Needle -->
-  <!-- North Arrow (Vibrant Golden Amber) -->
-  <polygon points="32,10 37,32 32,28" fill="url(#compassGold)" />
-  <polygon points="32,10 27,32 32,28" fill="#f59e0b" />
-
-  <!-- South Arrow (Crisp Explorer Silver) -->
-  <polygon points="32,54 37,32 32,36" fill="url(#needleLight)" opacity="0.95" />
-  <polygon points="32,54 27,32 32,36" fill="#94a3b8" opacity="0.9" />
-
-  <!-- East/West Star Wings -->
-  <polygon points="54,32 32,36 32,32" fill="#fbbf24" opacity="0.75" />
-  <polygon points="10,32 32,36 32,32" fill="#e2e8f0" opacity="0.75" />
-
-  <!-- Center Lens Hub -->
-  <circle cx="32" cy="32" r="4.5" fill="#09090b" stroke="#fbbf24" stroke-width="2" />
-  <circle cx="32" cy="32" r="1.8" fill="#fbbf24" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="24" fill="#ffffff"/>
+  <image href="data:image/png;base64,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" x="4" y="4" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="23" fill="none" stroke="#0c1b33" stroke-opacity="0.14" stroke-width="3"/>
 </svg>

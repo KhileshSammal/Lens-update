@@ -4,5 +4,34 @@ dist/
 coverage/
 .DS_Store
 *.log
+
+# Environment & local secrets
+.env
 .env*
 !.env.example
+
+# Security reports, specs & local audit notes (never commit to GitHub)
+security_spec.md
+walkthrough.md
+*security*.md
+*SECURITY*.md
+*audit*.md
+*audit*.json
+
+# Certificates, private keys & service account credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*service-account*.json
+*serviceAccount*.json
+*-credentials.json
+*secrets*.json
+
+# Firebase & deployment local caches
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+.vercel/

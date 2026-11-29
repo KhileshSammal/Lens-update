@@ -224,7 +224,7 @@ export const VietnamExpeditionView = memo(({ onBackToHome, onOpenBlog }: Vietnam
       {/* Background Film Grain Overlay */}
       <div className="fixed inset-0 pointer-events-none opacity-5 z-50 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Navigation Back Header */}
         <motion.div 
@@ -246,9 +246,13 @@ export const VietnamExpeditionView = memo(({ onBackToHome, onOpenBlog }: Vietnam
         {/* Hero Banner Section */}
         <div className="relative rounded-3xl overflow-hidden mb-16 aspect-[16/9] md:aspect-[21/9] border border-white/10 bg-zinc-950 always-dark">
           <img 
-            src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80&w=2000" 
+            src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80&w=2000&fm=webp" 
+            width={2000}
+            height={900}
             alt="Towering limestone karsts rising over the emerald waters of northern Vietnam" 
+            title="Ha Long Bay & Ninh Binh Limestone Karsts — Vietnam 9-Day Expedition"
             className="w-full h-full object-cover brightness-[0.75]"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
@@ -475,6 +479,7 @@ export const VietnamExpeditionView = memo(({ onBackToHome, onOpenBlog }: Vietnam
                             href={item.url} 
                             target="_blank" 
                             rel="noopener noreferrer" 
+                            title={`${item.name} — ${item.location} Official Profile`}
                             className="inline-flex items-center gap-1.5 hover:text-amber-300 underline decoration-amber-400/40 hover:decoration-amber-400 transition-all"
                           >
                             {item.name} <ExternalLink size={13} className="text-amber-400 flex-shrink-0" />
@@ -495,9 +500,10 @@ export const VietnamExpeditionView = memo(({ onBackToHome, onOpenBlog }: Vietnam
                       href={item.url} 
                       target="_blank" 
                       rel="noopener noreferrer" 
+                      title={`Explore ${item.name} in ${item.location}`}
                       className="text-[11px] text-amber-400 hover:text-amber-300 font-semibold font-ui inline-flex items-center gap-1 hover:underline"
                     >
-                      Visit Profile <ExternalLink size={11} />
+                      Explore {item.name} <ExternalLink size={11} />
                     </a>
                   </div>
                 )}

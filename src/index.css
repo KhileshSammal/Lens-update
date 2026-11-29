@@ -45,11 +45,39 @@
 }
 
 @layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-bg text-text-main font-sans antialiased overflow-x-hidden transition-colors duration-300;
+    @apply bg-bg text-text-main font-sans antialiased overflow-x-clip transition-colors duration-300;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 639px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   
   .serif {
@@ -58,6 +86,12 @@
   
   .ui-font {
     @apply font-ui;
+  }
+
+  /* Keyboard focus rings for desktop navigation accessibility without polluting touch taps */
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
   }
 
   /* Improved reading comfort & typography flow */
@@ -72,27 +106,20 @@
   }
 }
 
-/* Laptop screen font boost (+10%) for blog articles & destination itineraries */
+/* Desktop screen reading scale (+8% without double-compounding nested elements) */
 @media (min-width: 1024px) {
   .blog-article-content,
   .destination-itinerary-section {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
   }
 
   .blog-article-content p,
   .blog-article-content li,
   .blog-article-content blockquote,
-  .blog-article-content h1,
-  .blog-article-content h2,
-  .blog-article-content h3,
-  .blog-article-content h4,
   .destination-itinerary-section p,
-  .destination-itinerary-section li,
-  .destination-itinerary-section h1,
-  .destination-itinerary-section h2,
-  .destination-itinerary-section h3,
-  .destination-itinerary-section h4 {
-    font-size: 110%;
+  .destination-itinerary-section li {
+    font-size: 1em;
+    line-height: 1.85;
   }
 }
 
@@ -109,6 +136,26 @@
   .scrollbar-none {
     -ms-overflow-style: none !important;
     scrollbar-width: none !important;
+  }
+
+  /* Sleek desktop scrollbar for scrollable dropdowns & sidebars */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 204, 0, 0.35) transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 204, 0, 0.3);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 204, 0, 0.55);
   }
 }
 

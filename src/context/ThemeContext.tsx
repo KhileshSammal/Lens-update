@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 
 export type Theme = "dark" | "light";
 
@@ -12,96 +12,89 @@ const STORAGE_KEY = "latitude_theme";
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const initial: Theme = stored === "light" ? "light" : "dark";
-      if (typeof document !== "undefined") {
-        if (initial === "light") {
-          document.documentElement.classList.add("light");
-          document.body?.classList.add("light");
-        } else {
-          document.documentElement.classList.remove("light");
-          document.body?.classList.remove("light");
-        }
-      }
-      return initial;
-    } catch {
-      return "dark";
-    }
-  });
+/**
+ * Helper to read the saved theme safely from localStorage.
+ * Falls back to "dark" if localStorage is unavailable or empty.
+ */
+function readStoredTheme(): Theme {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
 
-  // Function to set theme state & persist to localStorage + custom event
+/**
+ * Applies the CSS class ("light" vs default dark) to the <html> and <body> elements.
+ * Kept separate from React state updaters so side-effects stay clean and predictable.
+ */
+function applyThemeToDocument(theme: Theme): void {
+  if (typeof document === "undefined") return;
+  const isLight = theme === "light";
+  document.documentElement.classList.toggle("light", isLight);
+  document.body?.classList.toggle("light", isLight);
+}
+
+/**
+ * ThemeProvider manages the global dark/light color theme across the app
+ * and keeps preferences synced with localStorage and other open browser tabs.
+ */
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Deterministic initial state so SSR HTML matches first client hydration render cleanly
+  const [theme, setThemeState] = useState<Theme>("dark");
+
+  // Ref always mirrors the latest theme so toggleTheme stays a stable zero-arg callback
+  const themeRef = useRef<Theme>(theme);
+
+  // Hydrate saved theme preference on client mount without breaking SSR hydration
+  useEffect(() => {
+    const stored = readStoredTheme();
+    if (stored !== "dark") {
+      setThemeState(stored);
+    } else {
+      applyThemeToDocument("dark");
+    }
+  }, []);
+
+  // Sync CSS classes on <html>/<body> and keep themeRef current whenever theme changes
+  useEffect(() => {
+    themeRef.current = theme;
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  /**
+   * Updates the active theme, saves it to localStorage, and notifies any listeners.
+   */
   const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
     try {
       localStorage.setItem(STORAGE_KEY, newTheme);
-      if (typeof document !== "undefined") {
-        if (newTheme === "light") {
-          document.documentElement.classList.add("light");
-          document.body?.classList.add("light");
-        } else {
-          document.documentElement.classList.remove("light");
-          document.body?.classList.remove("light");
-        }
-      }
       window.dispatchEvent(new CustomEvent("latitude_theme_change", { detail: newTheme }));
     } catch (e) {
       console.error("Failed to persist theme setting:", e);
     }
   }, []);
 
-  // Function to toggle between dark and light mode
+  /**
+   * Switches between "dark" and "light" mode cleanly outside any state updater.
+   */
   const toggleTheme = useCallback(() => {
-    setThemeState(prev => {
-      const nextTheme: Theme = prev === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem(STORAGE_KEY, nextTheme);
-        if (typeof document !== "undefined") {
-          if (nextTheme === "light") {
-            document.documentElement.classList.add("light");
-            document.body?.classList.add("light");
-          } else {
-            document.documentElement.classList.remove("light");
-            document.body?.classList.remove("light");
-          }
-        }
-        window.dispatchEvent(new CustomEvent("latitude_theme_change", { detail: nextTheme }));
-      } catch (e) {
-        console.error("Failed to persist theme setting:", e);
-      }
-      return nextTheme;
-    });
-  }, []);
+    const nextTheme: Theme = themeRef.current === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+  }, [setTheme]);
 
-  // Sync DOM document root element class whenever theme state changes
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      if (theme === "light") {
-        document.documentElement.classList.add("light");
-        document.body?.classList.add("light");
-      } else {
-        document.documentElement.classList.remove("light");
-        document.body?.classList.remove("light");
-      }
-    }
-  }, [theme]);
-
-  // Synchronize theme across multiple browser windows/tabs or custom events
+  // Listen for theme updates from other browser tabs (storage event) or custom scripts
   useEffect(() => {
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue) {
-        if (e.newValue === "dark" || e.newValue === "light") {
-          setThemeState(e.newValue);
-        }
+      if (e.key === STORAGE_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+        setThemeState(e.newValue);
       }
     };
 
     const handleCustomThemeChange = (e: Event) => {
-      const customEvent = e as CustomEvent<Theme>;
-      if (customEvent.detail && (customEvent.detail === "dark" || customEvent.detail === "light")) {
-        setThemeState(customEvent.detail);
+      const detail = (e as CustomEvent<Theme>).detail;
+      if (detail === "dark" || detail === "light") {
+        setThemeState(detail);
       }
     };
 
@@ -121,6 +114,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
+/**
+ * Custom hook to read or toggle the current dark/light theme anywhere inside <ThemeProvider>.
+ */
 export const useTheme = (): ThemeContextType => {
   const context = useContext(ThemeContext);
   if (!context) {

@@ -1,26 +1,20 @@
-import React, { useState, useMemo, memo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useDeferredValue, memo, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  ArrowLeft, 
-  Search, 
-  ShoppingCart, 
-  Eye, 
-  Check, 
-  Compass, 
-  X, 
-  Star, 
-  MessageSquare, 
-  Send, 
+import {
+  ArrowLeft,
+  Search,
+  Eye,
+  Compass,
+  X,
+  Star,
+  MessageSquare,
+  Send,
   CheckCircle2,
   MapPin,
   Camera,
-  BookOpen,
-  Calendar,
-  ShieldCheck,
   Zap,
-  Globe2,
   RefreshCw,
-  ShoppingBag
+  ShoppingBag,
 } from "lucide-react";
 
 interface Review {
@@ -55,7 +49,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "Sensory logbook & Notion expedition workspace",
     description: "An archival, tactile framework for deliberate explorers. Log light conditions, local cafe coordinates, cultural reflections, sensory observations, and photo metadata. Includes both high-resolution printable PDF spreads and a structured Notion workspace synced for offline mobile use.",
     price: 999,
-    img: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "journals",
     badge: "Notion + Printable PDF",
     dispatchNo: "LOG-01",
@@ -78,7 +72,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "10 documentary Lightroom film profiles",
     description: "Master color grades calibrated over 5 years on mountain trails and tropical islands. Features deep film halation, gentle highlight roll-offs, natural skin tones, and rich organic greens tuned for tropical mist, desert twilight, and high-altitude mountain light.",
     price: 1499,
-    img: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "presets",
     badge: "10 Signature Grades",
     dispatchNo: "COL-02",
@@ -101,7 +95,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "120+ Curated Google Maps Coordinates",
     description: "Bypass tourist congestion. Lifetime overlay access to 120+ verified geographic coordinates—including quiet sunrise ledges, hidden mountain tea shacks, local homestays, vehicle trailheads, and optimal golden-hour photography perches.",
     price: 699,
-    img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "guides",
     badge: "120+ Live Waypoints",
     dispatchNo: "MAP-03",
@@ -123,7 +117,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "Field-tested regional routes & logistics",
     description: "The comprehensive offline field companion. Contains step-by-step route breakdowns, bus & bike rental pick-up logistics, local etiquette warnings, emergency hospital locations, and daily transit schedules for seasoned and first-time adventurers.",
     price: 499,
-    img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "guides",
     badge: "80-Page Field Guide",
     dispatchNo: "GUIDE-04",
@@ -146,7 +140,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "150-page definitive travel handbook",
     description: "My complete philosophy and practical playbook on independent exploration. Chapters cover minimal 7kg one-bag packing blueprints, flight hacking algorithms, negotiating respectful homestays, and documentary smartphone photography masterclasses.",
     price: 799,
-    img: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "guides",
     badge: "Complete Handbook",
     dispatchNo: "BOOK-05",
@@ -168,7 +162,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "Multi-currency Notion & Sheets planner",
     description: "Track multi-country expeditions without math headaches. Features automatic live currency conversions, pre-departure fund targets, cash stash ledgers, daily street-food expense logs, and flight cost forecasting.",
     price: 299,
-    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "journals",
     badge: "Multi-Currency",
     dispatchNo: "LEDG-06",
@@ -191,7 +185,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "Modular packing system for carry-on only",
     description: "Never check a bag again. A clean, modular packing framework designed for 7kg budget airline limits across tropical humidity and mountain chills. Categorized by camera electronics, merino layering, toiletries, and emergency medical kits.",
     price: 199,
-    img: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "journals",
     badge: "Carry-On Blueprint",
     dispatchNo: "PACK-07",
@@ -214,7 +208,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "Tailor-made day-by-day expedition route",
     description: "Avoid cookie-cutter tourist packages. Receive a 100% custom day-by-day expedition blueprint curated specifically for your travel dates, physical pace, photography goals, and culinary interests. Includes exact driver contacts, local stays, and hidden viewpoints.",
     price: 3999,
-    img: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "consultation",
     badge: "Custom Curated",
     dispatchNo: "CONS-08",
@@ -237,7 +231,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "1-on-1 documentation audit & cover letters",
     description: "Apply for complex tourist visas with complete confidence. Get a meticulous line-by-line review of your financial proofs, professionally drafted cover letter templates tailored to your travel history, and verified dummy itinerary structures for embassy review.",
     price: 2499,
-    img: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "consultation",
     badge: "Doc Audit & Review",
     dispatchNo: "VISA-09",
@@ -260,7 +254,7 @@ const SHOP_PRODUCTS: ShopItem[] = [
     subtitle: "30-minute private video consultation",
     description: "A focused, private 30-minute consultation call with Khilesh Sammal. Audit your draft route, explore budget hacks, learn smartphone photography composition tricks, discuss solo travel safety, or refine packing strategies before departure.",
     price: 1999,
-    img: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80&fm=webp",
     category: "consultation",
     badge: "Live Video Call",
     dispatchNo: "CALL-10",
@@ -278,6 +272,88 @@ const SHOP_PRODUCTS: ShopItem[] = [
   }
 ];
 
+// Precompute normalized lowercase search text & JSON-LD once at module load
+const INDEXED_SHOP_PRODUCTS = SHOP_PRODUCTS.map((product) => ({
+  product,
+  searchText: [
+    product.name,
+    product.subtitle,
+    product.description,
+    product.testedAt,
+    ...product.features,
+  ]
+    .join(" ")
+    .toLowerCase(),
+}));
+
+const SHOP_JSON_LD_HTML = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": SHOP_PRODUCTS.map((item) => ({
+    "@type": "Product",
+    "name": item.name,
+    "image": item.img,
+    "description": item.description,
+    "sku": `LL-${item.id.toUpperCase()}`,
+    "mpn": `LLMPN-${item.id.toUpperCase()}`,
+    "brand": {
+      "@type": "Brand",
+      "name": "Lens & Latitude"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.95",
+      "reviewCount": "64",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://lensandlattitude.in/shop",
+      "priceCurrency": "INR",
+      "price": item.price.toString(),
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "INR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "IN"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": item.category === "consultation" ? 1 : 0,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": item.category === "consultation" ? 2 : 0,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "IN",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "merchantReturnLink": "https://lensandlattitude.in/return-policy"
+      }
+    }
+  }))
+}).replace(/</g, "\\u003c");
+
 interface ShopViewProps {
   onBackToHome: () => void;
   onAddToCart: (item: { name: string; price: number; img: string }) => void;
@@ -288,8 +364,21 @@ interface ShopViewProps {
 export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartCount }: ShopViewProps) => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedProduct, setSelectedProduct] = useState<ShopItem | null>(null);
   const [addedItemName, setAddedItemName] = useState<string | null>(null);
+
+  // Close Quick-View Dossier modal on Escape key press for desktop keyboard ergonomics
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProduct(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProduct]);
 
   // Review states
   const [userReviews, setUserReviews] = useState<Record<string, Review[]>>({});
@@ -305,14 +394,32 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
     return [...custom, ...base];
   }, [selectedProduct, userReviews]);
 
+  // Dynamically calculate average explorer rating for the selected product modal
+  const averageRating = useMemo(() => {
+    if (activeProductReviews.length === 0) return "5.0";
+    const sum = activeProductReviews.reduce((acc, rev) => acc + rev.rating, 0);
+    return (sum / activeProductReviews.length).toFixed(1);
+  }, [activeProductReviews]);
+
+  const toastTimerRef = useRef<number | null>(null);
+
+  // Cancel pending toast timer on unmount
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleAddReviewSubmit = () => {
     if (!selectedProduct || !newReviewAuthor.trim() || !newReviewComment.trim()) return;
     const newRev: Review = {
       id: `custom-${Date.now()}`,
-      author: newReviewAuthor.trim(),
+      author: newReviewAuthor.trim().slice(0, 60),
       rating: newReviewRating,
       date: "Just now",
-      comment: newReviewComment.trim(),
+      comment: newReviewComment.trim().slice(0, 600),
       verified: true
     };
     setUserReviews(prev => ({
@@ -325,41 +432,6 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
     setShowAddReviewForm(false);
   };
 
-  // JSON-LD Product Schema for Search Console
-  const shopJsonLd = useMemo(() => {
-    return {
-      "@context": "https://schema.org",
-      "@graph": SHOP_PRODUCTS.map((item) => ({
-        "@type": "Product",
-        "name": item.name,
-        "image": item.img,
-        "description": item.description,
-        "sku": `LL-${item.id.toUpperCase()}`,
-        "mpn": `LLMPN-${item.id.toUpperCase()}`,
-        "brand": {
-          "@type": "Brand",
-          "name": "Lens & Latitude"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.95",
-          "reviewCount": "64",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://lensandlattitude.in/shop",
-          "priceCurrency": "INR",
-          "price": item.price.toString(),
-          "priceValidUntil": "2027-12-31",
-          "itemCondition": "https://schema.org/NewCondition",
-          "availability": "https://schema.org/InStock"
-        }
-      }))
-    };
-  }, []);
-
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
   };
@@ -368,22 +440,19 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
     setSearchQuery(e.target.value);
   };
 
-  // Filter products based on selected tab and search text
+  // Filter products against precomputed lowercase haystacks using deferred query
   const filteredProducts = useMemo(() => {
-    return SHOP_PRODUCTS.filter(product => {
+    const q = deferredSearchQuery.toLowerCase().trim();
+    return INDEXED_SHOP_PRODUCTS.filter(({ product, searchText }) => {
       const matchCategory = selectedCategory === "all" || product.category === selectedCategory;
-      const q = searchQuery.toLowerCase().trim();
       if (!q) return matchCategory;
-      const matchQuery = 
-        product.name.toLowerCase().includes(q) ||
-        product.subtitle.toLowerCase().includes(q) ||
-        product.description.toLowerCase().includes(q) ||
-        product.testedAt.toLowerCase().includes(q) ||
-        product.features.some(f => f.toLowerCase().includes(q));
-      return matchCategory && matchQuery;
-    });
-  }, [selectedCategory, searchQuery]);
+      return matchCategory && searchText.includes(q);
+    }).map(({ product }) => product);
+  }, [selectedCategory, deferredSearchQuery]);
 
+  /**
+   * Adds an item to cart and displays a temporary toast (restarting the timer cleanly on rapid clicks).
+   */
   const handleAddToCartWithFeedback = useCallback((item: ShopItem) => {
     onAddToCart({
       name: item.name,
@@ -391,22 +460,29 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
       img: item.img
     });
     setAddedItemName(item.name);
-    setTimeout(() => setAddedItemName(null), 2500);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setAddedItemName(null);
+      toastTimerRef.current = null;
+    }, 2500);
   }, [onAddToCart]);
 
   return (
     <div className="min-h-screen bg-bg text-text-main pt-24 pb-32">
-      {/* JSON-LD Product Schema for Search Console */}
+      {/* JSON-LD Product Schema for Search Console (pre-serialized once at module load) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: SHOP_JSON_LD_HTML }}
       />
       
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation Bar & Cart Tracker */}
         <div className="flex justify-between items-center mb-10 pb-5 border-b border-border-main">
           <button 
+            type="button"
             onClick={onBackToHome}
             className="inline-flex items-center gap-2 text-text-dim hover:text-accent font-ui font-bold text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer group"
           >
@@ -416,6 +492,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
 
           {cartCount > 0 ? (
             <button 
+              type="button"
               onClick={onOpenCheckout}
               className="inline-flex items-center gap-2.5 px-4 py-2 bg-accent text-black font-extrabold font-ui text-[11px] uppercase tracking-widest hover:bg-white transition-all rounded shadow-md cursor-pointer"
             >
@@ -497,6 +574,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
             ].map(tab => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => handleCategoryChange(tab.id)}
                 className={`px-3.5 py-2 text-[11px] uppercase font-bold tracking-wider rounded transition-all font-ui cursor-pointer ${
                   selectedCategory === tab.id 
@@ -521,6 +599,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
             />
             {searchQuery && (
               <button 
+                type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search query"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-text-dim hover:text-text-main cursor-pointer"
@@ -540,6 +619,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
               No provisions found for "{searchQuery}". Clear your search query or explore another category.
             </p>
             <button
+              type="button"
               onClick={() => { setSelectedCategory("all"); setSearchQuery(""); }}
               className="px-6 py-2.5 bg-accent text-black font-ui text-[10px] uppercase tracking-widest font-bold rounded cursor-pointer hover:bg-white transition-colors"
             >
@@ -561,7 +641,10 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
                 <div className="aspect-[4/3] overflow-hidden relative bg-black/40">
                   <img 
                     src={item.img} 
+                    width={800}
+                    height={600}
                     alt={`Photograph for ${item.name}`} 
+                    title={`${item.name} — ${item.category} Tested in ${item.testedAt}`}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
@@ -631,12 +714,14 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
 
                     <div className="grid grid-cols-2 gap-2">
                       <button
+                        type="button"
                         onClick={() => setSelectedProduct(item)}
                         className="py-2.5 px-3 text-[11px] font-bold font-ui uppercase tracking-wider border border-border-main hover:border-accent text-text-main hover:text-accent transition-all text-center flex items-center justify-center gap-1.5 rounded cursor-pointer"
                       >
                         <Eye size={13} /> Dossier
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleAddToCartWithFeedback(item)}
                         className="py-2.5 px-3 bg-accent text-black font-extrabold font-ui text-[11px] uppercase tracking-wider hover:bg-white transition-all text-center flex items-center justify-center gap-1.5 rounded cursor-pointer shadow-sm"
                       >
@@ -675,6 +760,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
             >
               {/* Close Button */}
               <button 
+                type="button"
                 onClick={() => setSelectedProduct(null)}
                 aria-label="Close dossier modal"
                 className="absolute top-4 right-4 z-20 p-2 bg-card-bg/90 hover:bg-bg border border-border-main rounded-full transition-colors text-text-dim hover:text-text-main cursor-pointer"
@@ -686,8 +772,12 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
               <div className="md:col-span-5 aspect-[16/9] md:aspect-auto relative bg-black/50">
                 <img 
                   src={selectedProduct.img} 
+                  width={800}
+                  height={600}
                   alt={`Detailed product visual of ${selectedProduct.name}`} 
+                  title={`${selectedProduct.name} — ${selectedProduct.durationOrFormat} Outpost Preview`}
                   className="w-full h-full object-cover"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none" />
@@ -750,11 +840,12 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
                             ))}
                           </div>
                           <span className="text-xs font-bold font-mono text-text-main">
-                            5.0 <span className="text-[10px] text-text-dim font-normal font-sans">Verified Explorers</span>
+                            {averageRating} <span className="text-[10px] text-text-dim font-normal font-sans">Verified Explorers</span>
                           </span>
                         </div>
                       </div>
                       <button
+                        type="button"
                         onClick={() => setShowAddReviewForm(!showAddReviewForm)}
                         className="px-2.5 py-1 border border-border-main hover:border-accent text-accent font-ui text-[9px] uppercase font-bold tracking-wider rounded flex items-center gap-1 transition-all cursor-pointer"
                       >
@@ -801,6 +892,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
                           />
                         </div>
                         <button
+                          type="button"
                           onClick={handleAddReviewSubmit}
                           disabled={!newReviewAuthor.trim() || !newReviewComment.trim()}
                           className="w-full py-2 bg-accent text-black font-bold font-ui text-[9px] uppercase tracking-widest disabled:opacity-50 hover:bg-white transition-all flex items-center justify-center gap-1.5 rounded cursor-pointer"
@@ -846,6 +938,7 @@ export const ShopView = memo(({ onBackToHome, onAddToCart, onOpenCheckout, cartC
 
                   <div className="flex gap-2 w-full sm:w-auto">
                     <button
+                      type="button"
                       onClick={() => {
                         handleAddToCartWithFeedback(selectedProduct);
                         setSelectedProduct(null);

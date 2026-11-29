@@ -157,7 +157,7 @@ export const AmritsarExpeditionView = memo(({ onBackToHome, onOpenBlog }: Amrits
       {/* Background Film Grain Overlay */}
       <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Navigation back Header */}
         <motion.div 
@@ -179,9 +179,13 @@ export const AmritsarExpeditionView = memo(({ onBackToHome, onOpenBlog }: Amrits
         {/* Hero Banner Section */}
         <div className="relative rounded-[2.5rem] overflow-hidden mb-24 aspect-[16/8] md:aspect-[21/9] border border-white/5 bg-zinc-950 always-dark">
           <img 
-            src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&q=80&w=2000" 
+            src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&q=80&w=2000&fm=webp" 
+            width={2000}
+            height={900}
             alt="Sri Harmandir Sahib (The Golden Temple) illuminated against the twilight sky in Amritsar, Punjab" 
+            title="Sri Harmandir Sahib (Golden Temple) at Twilight — Amritsar Travel Guide"
             className="w-full h-full object-cover brightness-[0.75]"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#090b0e] via-[#090b0e]/40 to-transparent pointer-events-none" />
@@ -530,6 +534,7 @@ export const AmritsarExpeditionView = memo(({ onBackToHome, onOpenBlog }: Amrits
                   href="https://www.instagram.com/mr.khilesh__/" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  title="Follow Khilesh Sammal Amritsar travel reels on Instagram @mr.khilesh__"
                   className="bg-white/[0.02] border border-white/5 p-4 rounded-2xl flex items-center gap-3 hover:border-amber-400/30 transition-all group"
                 >
                   <div className="bg-gradient-to-tr from-amber-400 to-amber-200 p-2.5 rounded-xl text-black">
@@ -545,6 +550,7 @@ export const AmritsarExpeditionView = memo(({ onBackToHome, onOpenBlog }: Amrits
                   href="https://www.youtube.com/c/KhileshSammalVlogs2125" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  title="Watch Khilesh Sammal Amritsar travel vlogs on YouTube"
                   className="bg-white/[0.02] border border-white/5 p-4 rounded-2xl flex items-center gap-3 hover:border-amber-400/30 transition-all group"
                 >
                   <div className="bg-gradient-to-tr from-red-500 to-red-400 p-2.5 rounded-xl text-white">

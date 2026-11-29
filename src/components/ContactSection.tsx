@@ -6,12 +6,19 @@ import { NewsletterForm } from "./NewsletterForm";
 import { AppView } from "../utils/routerSeo";
 
 interface ContactSectionProps {
+  /** Optional SPA router handler for in-page anchor and sub-view links */
   onNavigate?: (view: AppView, targetHash?: string) => void;
 }
 
+/**
+ * ContactSection Component:
+ * Displays social channel cards (Instagram & YouTube), direct collaboration email,
+ * site navigation summary columns, and the footer newsletter signup form.
+ */
 export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
   <section id="contact" className="bg-bg py-16 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-border-main">
-    <div className="w-full max-w-[92%] mx-auto">
+    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
+      {/* Top Row: Editorial Intro & Collaboration Card (left) + Social Channel Cards (right) */}
       <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-start">
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
@@ -22,8 +29,8 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
         >
           <div>
             <span className="text-accent uppercase tracking-widest text-[10px] font-bold mb-4 block font-ui">Let's Connect</span>
-            <h2 className="text-4xl md:text-7xl font-serif leading-[1.1] mb-5 md:mb-8">Follow the <br /><span className="italic text-text-dim">Expedition.</span></h2>
-            <p className="text-text-dim text-base md:text-lg font-serif italic max-w-sm mb-6">The journey is the lens through which we find ourselves.</p>
+            <h2 id="contact-heading" className="text-4xl md:text-7xl font-serif leading-[1.1] mb-5 md:mb-8">Follow the <br /><span className="italic text-text-dim">Expeditions.</span></h2>
+            <p className="text-text-dim text-base md:text-lg font-serif italic max-w-sm mb-6">Every photo is a true memory from the open road.</p>
           </div>
 
           <div className="mt-4 p-5 rounded border border-border-main bg-card-bg/60 backdrop-blur-sm max-w-md">
@@ -32,17 +39,19 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
               <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-text-dim">Field Expedition Dispatches</span>
             </div>
             <p className="text-xs text-text-dim font-sans leading-relaxed mb-3">
-              Real-time behind-the-lens moments, raw photography reels, 4K documentary films, and uncurated mountain journeys across India and Southeast Asia.
+              Fresh road clips, candid travel photography, 4K trip films, and honest mountain walks across India and Asia.
             </p>
             <a 
               href="mailto:khileshsammal.business@gmail.com" 
+              title="Email Khilesh Sammal for travel collaborations and photography licensing"
               className="text-[11px] font-ui font-bold uppercase tracking-wider text-accent hover:underline inline-flex items-center gap-1.5"
             >
-              Collaborations & Licensing Inquiries <ArrowUpRight size={13} />
+              Collaborations &amp; Licensing Inquiries <ArrowUpRight size={13} />
             </a>
           </div>
         </motion.div>
 
+        {/* External Social Channel Preview Cards (Instagram & YouTube) */}
         <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
           {CONTACT_SOCIALS.map((social, idx) => (
             <motion.a 
@@ -50,6 +59,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
               href={social.href} 
               target="_blank" 
               rel="noopener noreferrer"
+              title={`${social.cta} — ${social.handle} on ${social.name}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -77,7 +87,10 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                 <div className="relative h-36 rounded overflow-hidden mb-5 border border-border-main/60 bg-black/40">
                   <img 
                     src={social.previewImg} 
+                    width={800}
+                    height={450}
                     alt={`${social.name} visual preview`}
+                    title={`${social.name} (${social.handle}) — Lens & Latitude Expedition Dispatches`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
                     loading="lazy"
                     decoding="async"
@@ -92,7 +105,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                 </div>
 
                 {/* Channel Title & Handle */}
-                <h3 className="font-serif text-xl sm:text-2xl font-bold group-hover:text-accent transition-colors leading-tight mb-2">
+                <h3 id={`social-heading-${social.name.toLowerCase()}`} className="font-serif text-xl sm:text-2xl font-bold group-hover:text-accent transition-colors leading-tight mb-2">
                   {social.handle}
                 </h3>
                 
@@ -124,100 +137,104 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
         </div>
       </div>
 
-      {/* THREE FOOTER COLUMNS SECTION */}
+      {/* Three-Column Summary Strip: Brand Summary, Quick Explore Links, Newsletter Signup */}
       <div className="mt-16 md:mt-24 pt-12 border-t border-border-main/50 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
-        {/* GROUP 1: ABOUT LENS & LATITUDE */}
+        {/* Column 1: About Lens & Latitude */}
         <div className="space-y-4">
-          <h4 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">About Lens & Latitude</h4>
+          <h3 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">About Lens &amp; Latitude</h3>
           <p className="text-text-dim text-sm font-serif leading-relaxed">
-            Real journeys, honest travel experiences, and visual stories from places I've personally explored. Documented through my lens, one destination at a time.
+            Real trips, fair budgets, and honest photo stories from places I have walked myself. One road and one frame at a time.
           </p>
         </div>
 
-        {/* GROUP 2: EXPLORE */}
+        {/* Column 2: Explore Links (real hrefs for crawlers, smooth SPA scrolling on click) */}
         <div className="space-y-4">
-          <h4 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">Explore</h4>
+          <h3 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">Explore</h3>
           <ul className="space-y-2.5 text-sm">
             <li>
               <a 
-                href="#directory" 
+                href="/destinations" 
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
                     onNavigate("home", "#directory");
                   }
                 }}
+                title="Browse India & Southeast Asia Expedition Destinations"
                 className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
-                Destinations
+                Expedition Destinations
               </a>
             </li>
             <li>
               <a 
-                href="#blog" 
+                href="/blog" 
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
                     onNavigate("blog-archive");
                   }
                 }}
+                title="Read Travel Journal Stories & Slow-Travel Guides"
                 className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
-                Travel Journal
+                Travel Journal &amp; Guides
               </a>
             </li>
             <li>
               <a 
-                href="#gallery" 
+                href="/portfolio" 
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
                     onNavigate("home", "#gallery");
                   }
                 }}
+                title="Explore Documentary Travel Photography Portfolio"
                 className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
-                Travel Photography
+                Travel Photography Portfolio
               </a>
             </li>
             <li>
               <a 
-                href="#about" 
+                href="/bio" 
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
                     onNavigate("home", "#about");
                   }
                 }}
+                title="Read About Travel Photographer Khilesh Sammal"
                 className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
-                About Me
+                About Khilesh Sammal
               </a>
             </li>
           </ul>
         </div>
 
-        {/* GROUP 3: JOIN THE JOURNEY */}
+        {/* Column 3: Newsletter Subscription */}
         <div className="space-y-4">
-          <h4 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">Join the Journey</h4>
+          <h3 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">Join the Journey</h3>
           <p className="text-text-dim text-sm font-serif leading-relaxed">
-            Get new travel stories, destination guides, and photography updates straight to your inbox.
+            Get fresh travel stories, clear route guides, and new travel photography in your inbox.
           </p>
           <NewsletterForm />
         </div>
       </div>
 
-      {/* QUICK CONTACT ACTIONS BAR */}
+      {/* Bottom Contact Actions Bar */}
       <div className="mt-16 pt-8 border-t border-border-main flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-[10px] md:text-sm uppercase tracking-[0.2em] md:tracking-[0.4em] text-accent font-bold font-ui flex items-center gap-3">
-          <Globe size={20} /> Lens & Latitude — 2026
+          <Globe size={20} /> <span>Lens &amp; Latitude — <time dateTime="2026">2026</time></span>
         </div>
         <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-          <a href="mailto:khileshsammal.business@gmail.com" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
-            Email Me
+          <a href="mailto:khileshsammal.business@gmail.com" title="Send email inquiry to Khilesh Sammal" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
+            Email Khilesh Sammal
           </a>
-          <a href="mailto:khileshsammal.business@gmail.com" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
-            Collaborations
+          <a href="mailto:khileshsammal.business@gmail.com" title="Inquire about brand collaborations and photo licensing" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
+            Brand Collaborations &amp; Licensing
           </a>
         </div>
       </div>

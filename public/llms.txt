@@ -1,26 +1,40 @@
 # Lens & Latitude
 
-> Documentary travel photography, slow-travel guides, cultural expeditions, and fine-art prints by Khilesh Sammal.
+> Documentary photography portfolio by Khilesh Sammal featuring slow travel itineraries India, Southeast Asia road routes, visa steps, and rupee budgets.
+
+## Author & Entity Summary
+- **Platform**: Lens & Latitude (https://lensandlattitude.in)
+- **Founder & Photographer**: Khilesh Sammal (Full-Stack Marketer, Documentary Travel Writer & Mobile Photographer)
+- **Primary Equipment**: iPhone 16 Pro & iPhone 16 (minimalist field photography kit focused on natural light & composition)
+- **Regions Covered**: Uttarakhand (Kumaon, Nainital, Patal Bhuvaneshwar, Rishikesh), Punjab (Amritsar), Kerala & Kanyakumari, Goa, Thailand, Malaysia, Vietnam, Nepal, Andaman Islands
+- **Editorial Contact**: khileshsammal.business@gmail.com / khileshsammal.work@gmail.com
+
+## Machine-Readable & AI Feeds
+- [Full Knowledge Base (Markdown)](https://lensandlattitude.in/llms-full.txt): Complete structured index of all 79 travel articles (with budgets, durations, routes, highlights, high-search-volume keywords), 12 destinations, and 10 FAQs.
+- [Agentic Resource Discovery (ARD)](https://lensandlattitude.in/.well-known/ard.json): Schema v0.91 agentic discovery manifest.
+- [AI Resource Catalog](https://lensandlattitude.in/ai-catalog.json): Structured topic & query catalog.
+- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Canonical URL index across 103 pages.
 
 ## Core Sections & Documentation
-- [Destinations Directory](https://lensandlattitude.in/destinations): Comprehensive travel itineraries across Uttarakhand, Kerala, Punjab, Goa, Thailand, Malaysia, and Vietnam.
-- [Travel Journal & Blog](https://lensandlattitude.in/blog): 78 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
+- [Destinations Directory](https://lensandlattitude.in/destinations): Slow travel itineraries India & Southeast Asia across Uttarakhand, Kerala, Punjab, Goa, Thailand, Malaysia, and Vietnam.
+- [Travel Journal & Blog](https://lensandlattitude.in/blog): 79 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
+- [Documentary Photography Portfolio](https://lensandlattitude.in/portfolio): Curated landscape & street photography across Asia.
 - [Patal Bhuvaneshwar Caves Guide](https://lensandlattitude.in/blog/patal-bhuvneswar-cave-secrets): Visitor guide to Uttarakhand's sacred subterranean limestone cave temple in Pithoragarh.
 - [Nainital & Kumaon Lakes Itinerary](https://lensandlattitude.in/blog/nainital-heights-2025): 5-day mountain route covering Nainital, Bhimtal, Sattal, and local logistics.
-- [Archival Print Store](https://lensandlattitude.in/shop): Museum-grade fine art photography prints on archival cotton rag paper.
+- [Archival Print Store](https://lensandlattitude.in/shop): Museum-grade fine art photography prints on archival cotton rag paper & Lightroom presets.
 - [About Khilesh Sammal](https://lensandlattitude.in/bio): Background, artistic philosophy, and commercial portfolio.
 - [Editorial & Commercial Contact](https://lensandlattitude.in/contact): Inquiries for licensing, assignments, and collaborations.
 
 ## Regional Travel Cornerstones (India -> Southeast Asia)
 - [Thailand Trip Cost from India](https://lensandlattitude.in/thailand-trip-cost-from-india): Three dated travel styles, flights, islands, and ferries.
 - [Thailand Entry Requirements for Indians](https://lensandlattitude.in/thailand-entry-requirements-for-indians): Official Thai Embassy and TDAC arrival readiness checklist.
+- [How to Get from Bangkok to Koh Chang](https://lensandlattitude.in/how-to-get-from-bangkok-to-koh-chang): Buses from Ekkamai & Suvarnabhumi, Trat Airport (TDX) flights, Ao Thammachat ferry piers, and songthaew fares.
 - [Malaysia Trip Cost from India](https://lensandlattitude.in/malaysia-trip-cost-from-india): Peninsula rail, island, and Borneo budget comparisons.
 - [Malaysia Entry Requirements for Indians](https://lensandlattitude.in/malaysia-entry-requirements-for-indians): Malaysia Immigration visa rules and MDAC filing checklist.
 - [Vietnam Trip Cost from India](https://lensandlattitude.in/vietnam-trip-cost-from-india): Transparent north-only vs. north-to-south budgets.
 - [Vietnam Visa Guide for Indians](https://lensandlattitude.in/vietnam-visa-guide-for-indians): National e-visa portal accuracy and entry checkpoint rules.
 
 ## Sitemap & Policies
-- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Full index of 102 canonical pages and photography dispatches.
 - [Privacy Policy](https://lensandlattitude.in/privacy-policy): Privacy practices, cookies, and data processing.
 - [Terms of Use](https://lensandlattitude.in/terms-of-use): Terms and conditions governing site access and content usage.
 - [Shipping Policy](https://lensandlattitude.in/shipping-policy): Domestic and international print shipping timelines and packaging.

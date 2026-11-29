@@ -7,7 +7,7 @@ const AUTHOR_BIO =
   "Khilesh Sammal is a travel photographer and full-stack marketer who documents slow-travel guides, verified route logistics, and field photography across India and Southeast Asia.";
 
 const MY_VISA = "[Malaysia Immigration — visa requirements](https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/)";
-const MY_MDAC = "[Malaysia Immigration — MDAC](https://www.imi.gov.my/index.php/en/pengumuman/malaysia-digital-arrival-card-mdac/)";
+const MY_MDAC = "[Malaysia Immigration — MDAC Portal](https://imigresen-online.imi.gov.my/mdac/main)";
 const TOURISM_MY = "[Tourism Malaysia](https://www.malaysia.travel/)";
 
 export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
@@ -20,7 +20,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Practical Malaysia trip cost breakdown from India across flights, stays, transit, and street food—comparing Kuala Lumpur, islands, and Borneo.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -52,19 +52,19 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         badge: `Examples (${CHECKED_DATE})`,
         items: [
           "Budget Peninsula Route (~₹38,000–₹50,000): Early-bird flights, private hostel rooms or basic hotels, hawker food courts (12–25 MYR/meal), LRT/KTM trains, and free heritage walks.",
-          "Comfortable Route (~₹62,000–₹86,000): Flights with checked luggage, centrally located 3–4 star hotels near KL Sentral or George Town, ETS Business/Standard rail, Grab rides, cafés, and paid viewpoints.",
+          "Comfortable Route (~₹62,000–₹86,000): Flights with checked luggage, centrally located 3–4 star hotels near KL Sentral or George Town, [KTM ETS](https://www.ktmb.com.my) Business/Standard rail, [Grab](https://www.grab.com) rides, cafés, and paid viewpoints.",
           "Borneo & Island Add-On (+₹20,000–₹45,000+): Internal flights to Kota Kinabalu or Sandakan, guided wildlife boat safaris, or beachfront stays on Langkawi."
         ]
       },
       {
         type: "callout",
         calloutType: "tip",
-        title: "OFFICIAL ENTRY & DESTINATION CHECK",
-        body: `Confirm current Indian passport entry rules directly at ${MY_VISA} and explore regional transport or event calendars on ${TOURISM_MY}.`
+        title: "LIVE VISA & TAX CHECK BEFORE PAYING",
+        body: `Before locking non-refundable flights, confirm whether any visa fee or exemption notice applies to your passport at ${MY_VISA}, and factor Malaysia's Tourism Tax (TTx) collected at hotel check-in.`
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Penang and Malacca deliver rich street-food lunches and heritage walks at very modest daily spend."
       },
       {
@@ -80,7 +80,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "6 to 8 Days",
       bestMonths: "March – September (West coast & Borneo) | Check seasonal rains",
       routeAccess: "Direct flights from Indian hubs to Kuala Lumpur (KUL) & Penang (PEN)",
-      keyGear: "Touch 'n Go card, multi-currency forex card, small MYR notes"
+      keyGear: "[Touch 'n Go](https://www.touchngo.com.my/) card, multi-currency forex card, small MYR notes"
     },
     closingQuestion: "Would you spend more on a luxury Kuala Lumpur skyline hotel or extend your budget for Sabah wildlife safaris?"
   },
@@ -94,7 +94,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Klia_express_1.jpg/960px-Klia_express_1.jpg",
     excerpt: "Check Malaysia visa rules, MDAC digital arrival card submission, passport validity, return tickets, and arrival readiness for Indian passport holders.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -102,8 +102,8 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Visa Rules vs. Arrival Card Formalities",
     introHook: "Understanding the difference between visa eligibility and mandatory arrival registration prevents airport counter surprises. Even when short-term visa exemptions apply, travellers must still satisfy MDAC digital arrival filing and standard border checks.",
     highlights: [
-      "Verify live Indian passport visa or exemption terms directly through the Malaysia Immigration Department.",
-      "Submit your Malaysia Digital Arrival Card (MDAC) within the official pre-arrival window.",
+      `Verify live Indian passport visa or exemption terms directly through the [Malaysia Immigration Department](https://www.imi.gov.my).`,
+      `Submit your [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) within the official pre-arrival window.`,
       "Carry return tickets, hotel confirmations, passport validity (6+ months), and proof of funds—final entry rests with immigration officers."
     ],
     tableOfContents: [
@@ -127,7 +127,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         badge: `Checked ${CHECKED_DATE}`,
         items: [
           "Passport Validity: Minimum 6 months remaining validity from entry date with clean undamaged bio pages.",
-          "MDAC Confirmation Slip: Saved offline as PDF and printed copy after registering on the official portal (watch closely for spoofed paid scam sites—official MDAC filing is on imi.gov.my).",
+          "MDAC Confirmation Slip: Saved offline as PDF and printed copy after registering on the [official MDAC portal](https://imigresen-online.imi.gov.my/mdac/main) (watch closely for spoofed paid scam sites—official MDAC filing is free on [imi.gov.my](https://www.imi.gov.my)).",
           "Confirmed Onward/Return Ticket: Airline ticket departing Malaysia within your allowed stay window.",
           "Accommodation & Sufficient Funds: Full hotel booking prints and accessible cards/cash to cover your stay."
         ]
@@ -140,7 +140,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Smooth immigration clearance at KLIA lets you step straight onto the KLIA Ekspres train into the city center."
       },
       {
@@ -148,11 +148,11 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "official-links",
         title: "Re-Verify Prior to Flying",
         subtitle: "Avoid Unofficial Intermediaries",
-        body: "Rules and exemption extension dates can shift without broad airline warning—check Malaysia Immigration pages 7 days before flight check-in and again 72 hours prior when submitting MDAC."
+        body: `Rules and exemption extension dates can shift without broad airline warning—check [Malaysia Immigration (imi.gov.my)](https://www.imi.gov.my) pages 7 days before flight check-in and again 72 hours prior when submitting ${MY_MDAC}.`
       }
     ],
     quickStats: {
-      estimatedBudget: "Official MDAC filing is free on imi.gov.my; verify current visa fees if required",
+      estimatedBudget: "Official [MDAC](https://imigresen-online.imi.gov.my/mdac/main) filing is free on [imi.gov.my](https://www.imi.gov.my); verify current visa fees if required",
       idealDuration: "File MDAC within 3 days before landing (confirm live window)",
       bestMonths: "Year-round entry via KLIA, Penang, Johor & Kota Kinabalu",
       routeAccess: "International terminals KUL, PEN, LGK, BKI",
@@ -170,17 +170,17 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg",
     excerpt: "Compare Malaysia airport SIM booths, local carrier stores, and travel eSIMs—covering coverage, tethering, passport registration, and banking OTP access.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
     introSectionTitle: "Choosing Connectivity Across Peninsula & Borneo",
-    introHook: "From ordering Grab rides at KLIA to downloading train QR codes at KL Sentral, reliable mobile data keeps Malaysia moving effortlessly. Picking between an eSIM and a physical counter SIM hinges on hotspot needs, Borneo coverage, and keeping Indian bank OTPs alive.",
+    introHook: "From ordering [Grab](https://www.grab.com) rides at KLIA to downloading train QR codes at KL Sentral, reliable mobile data keeps Malaysia moving effortlessly. Picking between an [Airalo](https://www.airalo.com) eSIM and a physical counter SIM from [Maxis](https://www.maxis.com.my) or [CelcomDigi](https://www.celcomdigi.com) hinges on hotspot needs, Borneo coverage, and keeping Indian bank OTPs alive.",
     highlights: [
-      "Compare KLIA arrival counters, city carrier flagship stores, and pre-installed travel eSIMs before landing.",
+      "Compare KLIA arrival counters ([Maxis](https://www.maxis.com.my), [CelcomDigi](https://www.celcomdigi.com)), city carrier flagship stores, and pre-installed travel eSIMs ([Airalo](https://www.airalo.com)) before landing.",
       "Keep your home Indian SIM accessible for banking 2FA/OTP messages without roaming surprises.",
-      "Download offline city maps and hotel confirmations ahead of departure—verify current dated carrier packs."
+      "Download offline city maps on [Google Maps](https://maps.google.com) and hotel confirmations ahead of departure—verify current dated carrier packs."
     ],
     tableOfContents: [
       { id: "comparison-matrix", title: "Airport Booths vs. Retail Shops vs. eSIMs" },
@@ -194,7 +194,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "comparison-matrix",
         title: "Airport Booths vs. Retail Shops vs. eSIMs",
         subtitle: "Convenience & Verification Basics",
-        body: `Major telco counters greet international arrivals right past customs at KLIA Terminal 1 & 2, as noted in practical planning tips alongside ${TOURISM_MY}. Pre-paid travel eSIMs activate automatically upon landing, while city mall stores offer local tourist bundles during shopping hours.`
+        body: "Major telco counters such as [Maxis (Hotlink)](https://www.maxis.com.my) and [CelcomDigi](https://www.celcomdigi.com) greet international arrivals right past customs at KLIA Terminal 1 & 2. Pre-paid travel eSIMs like [Airalo](https://www.airalo.com) activate automatically upon landing, while city mall stores offer local tourist bundles during shopping hours."
       },
       {
         type: "bullet-list",
@@ -205,26 +205,26 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
           "Check Phone Compatibility: Confirm your handset is carrier-unlocked and supports eSIM profiles before purchasing digital data.",
           "Protect Bank OTPs: Use dual-SIM / eSIM for Malaysian data while keeping your Indian physical SIM on SMS-receive only (switch off mobile data roaming on the home line).",
           "Tethering & Coverage: Verify whether unlimited plans cap hotspot sharing, and expect gentler speeds inside Cameron Highlands valleys or remote Sabah rivers compared to KL/Penang.",
-          "Registration Rules: Physical Malaysian SIMs require official passport registration at authorized booths; review dated package validity in a current carrier comparison table before buying."
+          "Registration Rules: Physical Malaysian SIMs require official passport registration at authorized booths ([Maxis](https://www.maxis.com.my) or [CelcomDigi](https://www.celcomdigi.com)); review dated package validity before buying."
         ]
       },
       {
         type: "callout",
         calloutType: "tip",
         title: "OFFLINE BACKUP BEFORE FLIGHT",
-        body: "Before boarding in India, save offline Google Maps regions for Kuala Lumpur, Penang, and Langkawi, plus screenshots of your hotel address, MDAC slip, and airport train instructions."
+        body: "Before boarding in India, save offline [Google Maps](https://maps.google.com) regions for Kuala Lumpur, Penang, and Langkawi, plus screenshots of your hotel address, [MDAC](https://imigresen-online.imi.gov.my/mdac/main) slip, and airport train instructions."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Consistent data coverage makes navigating KL's elevated transit connections and Grab pickup points effortless."
       }
     ],
     quickStats: {
-      estimatedBudget: "Compare dated 7-to-30 day prepaid & eSIM tariffs prior to arrival",
+      estimatedBudget: "Compare dated [Maxis](https://www.maxis.com.my), [CelcomDigi](https://www.celcomdigi.com) & [Airalo](https://www.airalo.com) prepaid tariffs prior to arrival",
       idealDuration: "Pick data pack valid through final airport departure hour",
       bestMonths: "Year-round arrival desk availability at KLIA & Penang Airport",
-      routeAccess: "Official carrier kiosks in KLIA arrivals & city malls",
+      routeAccess: "Official [Maxis](https://www.maxis.com.my) & [CelcomDigi](https://www.celcomdigi.com) kiosks in KLIA arrivals & city malls",
       keyGear: "Unlocked eSIM smartphone or SIM pin + home SIM keeper"
     },
     closingQuestion: "Have you run into any banking OTP headaches while swapping physical SIM cards abroad?"
@@ -239,16 +239,16 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kuala_Lumpur_Malaysia_Kuala-Lumpur-Monorail-04.jpg/960px-Kuala_Lumpur_Malaysia_Kuala-Lumpur-Monorail-04.jpg",
     excerpt: "How to navigate Malaysia using KLIA Ekspres, MRT/LRT trains, ETS intercity rail, ferries, coaches, and Grab—plus luggage and payment tips.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
     introSectionTitle: "Simple Decision Tree for Moving Around Malaysia",
-    introHook: "Peninsular Malaysia boasts one of Southeast Asia's cleanest, most affordable rail and coach networks. Knowing when to ride MRT rails versus intercity ETS trains or Grab keeps daily commutes crisp and stress-free.",
+    introHook: "Peninsular Malaysia boasts one of Southeast Asia's cleanest, most affordable rail and coach networks. Knowing when to ride MRT rails versus intercity ETS trains or [Grab](https://www.grab.com) keeps daily commutes crisp and stress-free.",
     highlights: [
-      "Follow a quick route rule: Airport express rail, urban MRT/LRT, ETS intercity trains, coaches for highlands, and ferries to islands.",
-      "Load a Touch 'n Go card or verify contactless payment support at stations—fares and schedules change periodically.",
+      "Follow a quick route rule: Airport express rail ([KLIA Ekspres](https://www.kliaekspres.com)), urban MRT/LRT ([RapidKL](https://myrapid.com.my)), [KTM ETS](https://www.ktmb.com.my) intercity trains, coaches for highlands, and ferries to islands.",
+      "Load a [Touch 'n Go](https://www.touchngo.com.my/) card or verify contactless payment support at stations—fares and schedules change periodically.",
       "Factor in escalator stairs, peak-hour rush trains, and luggage space before choosing coaches versus rail."
     ],
     tableOfContents: [
@@ -263,7 +263,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "decision-tree",
         title: "Transport Decision Tree by Route Type",
         subtitle: "Pick the Right Mode for Each Leg",
-        body: `Planning tools referenced alongside ${TOURISM_MY} make transit intuitive once grouped by distance. Airport arrival (KLIA to KL Sentral) shines via KLIA Ekspres train or express coach; downtown KL favors MRT/LRT/Monorail; KL–Ipoh–Butterworth (Penang) runs cleanly on KTM ETS fast electric trains; and Cameron Highlands requires mountain express coaches.`
+        body: "Malaysia's public transit is simple once grouped by distance. Airport arrival (KLIA to KL Sentral) runs smoothly via the [KLIA Ekspres](https://www.kliaekspres.com) train or express coach; downtown KL favors [RapidKL MRT/LRT/Monorail](https://myrapid.com.my); KL–Ipoh–Butterworth (Penang) runs cleanly on [KTM ETS](https://www.ktmb.com.my) fast electric trains; and Cameron Highlands requires mountain express coaches."
       },
       {
         type: "bullet-list",
@@ -271,9 +271,9 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         title: "Five Ways to Move Smoothly Across Malaysia",
         badge: "Transit Matrix",
         items: [
-          "Airport Link: KLIA Ekspres reaches KL Sentral reliably avoiding highway jams; airport buses cost less if traveling solo on flexible hours.",
-          "City Center & Last Mile: Combine Rapid KL MRT/LRT lines with Grab rides for humid afternoons or carrying heavy camera packs.",
-          "Intercity Rail (ETS): Book KTM ETS seats online ahead of weekends and Malaysian public holidays; compact carry-on luggage fits overhead racks cleanly.",
+          "Airport Link: [KLIA Ekspres](https://www.kliaekspres.com) reaches KL Sentral reliably avoiding highway jams; airport buses cost less if traveling solo on flexible hours.",
+          "City Center & Last Mile: Combine [RapidKL](https://myrapid.com.my) MRT/LRT lines with [Grab](https://www.grab.com) rides for humid afternoons or carrying heavy camera packs.",
+          "Intercity Rail (ETS): Book [KTM ETS](https://www.ktmb.com.my) seats online ahead of weekends and Malaysian public holidays; compact carry-on luggage fits overhead racks cleanly.",
           "Island Crossings: Butterworth–Penang ferry or Kuala Kedah/Kuala Perlis boats into Langkawi—always verify sea timetable changes.",
           "Accessibility & Stairs: Newer MRT stations feature smooth elevators, whereas older street sidewalks and some bus bays require lifting suitcases over curbs."
         ]
@@ -282,11 +282,11 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "VERIFY CURRENT FARES & OPERATING HOURS",
-        body: "Train frequencies, feeder-bus routes, and holiday schedules adjust throughout the year. Always confirm departure platforms and last-train cutoffs directly via the official KTM, Rapid KL, or ferry operator portal."
+        body: "Train frequencies, feeder-bus routes, and holiday schedules adjust throughout the year. Always confirm departure platforms and last-train cutoffs directly via [KTMB](https://www.ktmb.com.my), [RapidKL](https://myrapid.com.my), or the ferry operator portal."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Reaching Butterworth by ETS train lets you glide straight onto the scenic Penang harbour ferry with zero highway traffic."
       }
     ],
@@ -295,7 +295,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "Allow 30–45 min transfer buffers at KL Sentral & TBS bus terminal",
       bestMonths: "Year-round rail; book extra early for Hari Raya & Chinese New Year holidays",
       routeAccess: "KL Sentral Rail Hub, Terminal Bersepadu Selatan (TBS), Butterworth Ferry Terminal",
-      keyGear: "Touch 'n Go card, Grab app, light wheeled carry-on or travel backpack"
+      keyGear: "[Touch 'n Go](https://www.touchngo.com.my/) card, [Grab](https://www.grab.com) app, light wheeled carry-on or travel backpack"
     },
     closingQuestion: "Do you love taking intercity trains like Malaysia's ETS over domestic short-haul flights?"
   },
@@ -309,7 +309,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bandar_Putra_Hawker_Food_Court.JPG/960px-Bandar_Putra_Hawker_Food_Court.JPG",
     excerpt: "Learn how Malaysian hawker centers and air-conditioned food courts work: table numbering, drink runners, halal/allergen checks, and payment customs.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -333,7 +333,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "how-ordering-works",
         title: "Step-by-Step: Seating, Food Stalls & Drink Runners",
         subtitle: "Open-Air Hawkers vs. Mall Food Courts",
-        body: `Dining spaces showcased across ${TOURISM_MY} fall into two main rhythms. In mall food courts, you order at individual counters, pay immediately (cash/card/e-wallet), collect a buzzer, and clear or leave trays per local signs. In open-air hawker complexes or kopitiams, claim a numbered table first, tell each food stall your table number, and pay cash when dishes arrive—while an independent drink runner takes beverage orders separately at your table.`
+        body: "Malaysian dining spaces fall into two main rhythms. In mall food courts, you order at individual counters, pay immediately (cash, card, or e-wallet), collect a buzzer, and clear or leave trays per local signs. In open-air hawker complexes or kopitiams, claim a numbered table first, tell each food stall your table number, and pay cash when dishes arrive—while an independent drink runner takes beverage orders separately at your table."
       },
       {
         type: "bullet-list",
@@ -354,7 +354,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Sharing tables beside bustling open-air hawker stalls lets everyone pick their favorite regional specialty."
       }
     ],
@@ -377,7 +377,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nasi_lemak_joh.jpg/960px-Nasi_lemak_joh.jpg",
     excerpt: "Experience-led first-timer tasting route through Malaysian street food—nasi lemak, roti canai, laksa, char kway teow, spice cues, and stall timing.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -401,7 +401,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "tasting-route",
         title: "Morning-to-Night Street Tasting Route",
         subtitle: "Follow the Meal Rhythm",
-        body: `Guided by regional culinary culture on ${TOURISM_MY}, start early before tropical sun peaks with coconut-rich nasi lemak wrapped in banana leaf or crisp griddle-flipped roti canai alongside pulled teh tarik tea. Save fiery wok dishes and chilled coconut desserts for shaded afternoons and dusk night markets.`
+        body: "Malaysian street food follows the meal rhythm of the day: start early before tropical sun peaks with coconut-rich nasi lemak wrapped in banana leaf or crisp griddle-flipped roti canai alongside pulled teh tarik tea. Save fiery wok dishes and chilled coconut desserts for shaded afternoons and dusk night markets."
       },
       {
         type: "bullet-list",
@@ -425,7 +425,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Neighborhood food streets blend aroma, heritage architecture, and community gathering after sunset."
       }
     ],
@@ -448,7 +448,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Batu_Caves._Kuala_Lumpur%2C_Malaysia._%2817721587095%29.jpg/960px-Batu_Caves._Kuala_Lumpur%2C_Malaysia._%2817721587095%29.jpg",
     excerpt: "Realistic zero-ticket Kuala Lumpur day plan linking public parks, heritage squares, Petaling Street walks, and fountain shows with heat & rain notes.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -494,7 +494,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "KLCC Park's open lawns and reflective pools offer iconic free evening compositions of the Petronas Towers."
       }
     ],
@@ -517,7 +517,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kuala_Lumpur%2C_Malaysia%2C_Petronas_Towers_at_night.jpg/960px-Kuala_Lumpur%2C_Malaysia%2C_Petronas_Towers_at_night.jpg",
     excerpt: "Safe evening Kuala Lumpur night photography route covering KLCC, Saloma Link, River of Life, tripod etiquette, transit, and blue-hour exposure.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -541,7 +541,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "evening-route",
         title: "Blue-Hour Public Route & Starting Point",
         subtitle: "MRT-Connected & Well-Lit Promenades",
-        body: `Begin around 6:45 PM near Masjid Jamek LRT station where the River of Life blue illumination meets heritage domes featured by ${TOURISM_MY}. From there, ride the Kelana Jaya LRT straight to Kampung Baru for sweeping architectural frames across Saloma Link Pedestrian Bridge, then walk calmly into KLCC Park before final fountain runs.`
+        body: "Begin around 6:45 PM near Masjid Jamek LRT station ([RapidKL](https://myrapid.com.my)) where the River of Life blue illumination meets heritage domes. From there, ride the Kelana Jaya LRT straight to Kampung Baru for sweeping architectural frames across Saloma Link Pedestrian Bridge, then walk calmly into KLCC Park before final fountain runs."
       },
       {
         type: "bullet-list",
@@ -549,7 +549,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         title: "Practical Night Technique & Location Etiquette",
         badge: "Photographer Notes",
         items: [
-          "Public Access Only: Never claim restricted apartment rooftops or private office decks are open for public photography—KL's public parks and bridges deliver world-class compositions legally.",
+          "Public Access & Drone Compliance: Never enter restricted apartment rooftops or fly a drone over central Kuala Lumpur, monuments, or heliports without prior CAAM permit approval—public parks and bridges deliver world-class views legally.",
           "Tripod Courtesy: Some private mall plazas (such as immediate KLCC forecourt edges) restrict large tripods—respect security staff requests promptly and switch to a fast f/1.8 prime or stabilized handheld burst.",
           "Crowd Awareness & Consent: Keep camera bags zipped against your body along crowded crosswalks and ask clearly before framing close-up street portraits.",
           "Honest Editing Disclosure: Share original raw night captures and note clearly whenever long-exposure stacks or blue-hour composite blends were applied."
@@ -563,7 +563,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Balancing fast shutter bursts or clean tripod placements along public park paths yields crisp skyline reflections."
       },
       {
@@ -571,7 +571,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "return-plan",
         title: "Plan Your Return Before Midnight",
         subtitle: "LRT Closing Windows",
-        body: "Rapid KL trains typically wrap up around 11:30 PM–midnight depending on station direction—verify last train schedules beforehand or book a direct Grab car from well-lit mall main entrances back to your hotel."
+        body: "[RapidKL](https://myrapid.com.my) trains typically wrap up around 11:30 PM–midnight depending on station direction—verify last train schedules beforehand or book a direct [Grab](https://www.grab.com) car from well-lit mall main entrances back to your hotel."
       }
     ],
     quickStats: {
@@ -593,7 +593,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ipoh_Kek_Lok_Dong_%288366421659%29.jpg/960px-Ipoh_Kek_Lok_Dong_%288366421659%29.jpg",
     excerpt: "Balanced Ipoh travel guide pairing heritage Old Town white-coffee streets with respectful Perak Tong and Kek Lok Tong limestone cave temple visits.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -638,15 +638,15 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Morning mist lingers across Perak's lush limestone hills and quiet heritage streets."
       }
     ],
     quickStats: {
-      estimatedBudget: "Moderate ETS rail ticket + Grab hops between cave temples + gentle food prices",
-      idealDuration: "1 Night / 2 Days (or easy early morning–evening day trip from KL)",
-      bestMonths: "Year-round mornings; drier Dec–Feb & Jun–Aug skies",
-      routeAccess: "2 hours via KTM ETS electric train from KL Sentral to Ipoh Railway Station",
+      "estimatedBudget": "Moderate [KTM ETS](https://www.ktmb.com.my) rail ticket + [Grab](https://www.grab.com) hops between cave temples + gentle food prices",
+      "idealDuration": "1 Night / 2 Days (or easy early morning–evening day trip from KL)",
+      "bestMonths": "Year-round mornings; drier Dec–Feb & Jun–Aug skies",
+      "routeAccess": "2 hours via [KTM ETS](https://www.ktmb.com.my) electric train from KL Sentral to Ipoh Railway Station",
       keyGear: "Grippy closed walking shoes, modest linen layer, fast prime lens for dim caverns"
     },
     closingQuestion: "Would you visit Ipoh primarily for its quiet limestone cave shrines or its legendary white coffee and hawker lanes?"
@@ -661,7 +661,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Malacca_River_Walk_2012.JPG/960px-Malacca_River_Walk_2012.JPG",
     excerpt: "Paced half-day Malacca UNESCO heritage walking loop from Dutch Square to Jonker Street and Harmony Street with rest stops, rain backups, and etiquette.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -706,7 +706,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Morning light along quiet Peranakan shophouse corridors highlights carved timber shutters and pastel tiles."
       }
     ],
@@ -729,7 +729,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Jalan_Tanjung_Rhu%2C_07000_Langkawi%2C_Kedah%2C_Malaysia_-_panoramio.jpg/960px-Jalan_Tanjung_Rhu%2C_07000_Langkawi%2C_Kedah%2C_Malaysia_-_panoramio.jpg",
     excerpt: "Compare Langkawi southern island-hopping boat tours vs. Kilim Karst Geopark mangrove cruises—what to pack, ethical wildlife conduct, and tide rules.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -775,7 +775,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Quiet Geopark mangrove channels reveal ancient karst cliffs far removed from crowded tourist beach piers."
       }
     ],
@@ -798,7 +798,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Langkawi_cablecar_bridge.jpg/960px-Langkawi_cablecar_bridge.jpg",
     excerpt: "Transparent 3-day Langkawi island budget covering flights or ferry arrival, car vs. Grab mobility, stays by beach area, and dated cost factors.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -831,7 +831,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         badge: "Example Ledger",
         items: [
           "Accommodation (2 Nights): Simple Pantai Cenang or Kuah boutique rooms cost dramatically less than private beachfront villas along Pantai Tengah or Datai Bay.",
-          "Mobility (Car Rental vs. Grab): Renting an economy car (check IDP validity and insurance excess) splits cleanly among 2–4 travellers compared to repeated cross-island Grab fares to SkyCab.",
+          "Mobility (Car Rental vs. App Rides): Renting an economy car (verify IDP validity, local rental contract, and insurance excess) splits cleanly among 2–4 travellers compared to repeated cross-island [Grab](https://www.grab.com) fares to SkyCab.",
           "Dining Mix: Local night markets (rotating village pasar malam) & roadside nasi campur stretch budgets much further than tourist beachfront bistros.",
           "Activities & Insurance: Factor SkyCab/SkyBridge combo passes, Geopark boat shares, and valid medical/travel insurance into trip totals upfront."
         ]
@@ -844,7 +844,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Sharing sunset drives and local village night markets keeps a 3-day Langkawi escape remarkably balanced."
       }
     ],
@@ -867,7 +867,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Chew_Jetty%2C_Georgetown%2C_Penang%2C_Malaysia_%285257132429%29.jpg/960px-Chew_Jetty%2C_Georgetown%2C_Penang%2C_Malaysia_%285257132429%29.jpg",
     excerpt: "Compact morning photography walking route through George Town, Penang—blending Straits heritage shophouses, Clan Jetties, murals, food, and street ethics.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -912,7 +912,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Early morning warmth brings out ornate pastel plasterwork and shuttered balconies across George Town."
       }
     ],
@@ -935,7 +935,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg/960px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg",
     excerpt: "Estimate a Cameron Highlands trip by express coach vs. car, Tanah Rata stays, tea estate tours, and weekend/school-holiday demand notes.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -969,7 +969,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         items: [
           "Weekends & School Holidays: Friday–Sunday brings heavy domestic road traffic up single-lane hill roads, inflating room rates and stalling farm-to-farm movement—visit Tuesday–Thursday if possible.",
           "Rain & Footwear: Expect misty drizzles and 14–22°C chills; carry a packable fleece, rain shell, and mud-friendly hiking shoes for mossy boardwalks.",
-          "Verify Admission & Hours: Check current Mossy Forest boardwalk maintenance rules and tea plantation viewing days (Boh estates often close Mondays) directly on publication/travel dates."
+          "Verify Admission & Hours: Check current Mossy Forest boardwalk maintenance rules and tea plantation viewing days ([BOH estates](https://bohtea.com/) often close Mondays) directly before traveling."
         ]
       },
       {
@@ -980,7 +980,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Mid-week mornings over highland tea terraces stay calm, cool, and crystal clear before valley mist rises."
       }
     ],
@@ -1003,7 +1003,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Expeditions",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/St._John%27s_Peak%2C_Mount_Kinabalu_Kinabalu_Sabah_Borneo.jpg/960px-St._John%27s_Peak%2C_Mount_Kinabalu_Kinabalu_Sabah_Borneo.jpg",
     excerpt: "First-timer guide to planning Malaysian Borneo (Sabah)—comparing Kota Kinabalu, offshore islands, Mount Kinabalu, and Kinabatangan wildlife guides.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1013,7 +1013,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     highlights: [
       "Decide between Kota Kinabalu + Tunku Abdul Rahman islands, Kinabalu Park highlands, or east-coast Sandakan/Kinabatangan wildlife.",
       "Plan domestic flight buffers, advance park permits, and weather margins rather than tight same-day overland hops.",
-      "Partner with responsible local guides and check Sabah Parks/Tourism Malaysia advisories—never expect guaranteed wild sightings."
+      "Partner with responsible local guides and check [Sabah Parks](https://reservation.sabahparks.org.my/)/[Tourism Malaysia](https://www.malaysia.travel/) advisories—never expect guaranteed wild sightings."
     ],
     tableOfContents: [
       { id: "choosing-regions", title: "Kota Kinabalu vs. Highlands vs. Wildlife Rivers" },
@@ -1049,7 +1049,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Dawn river cruises along lush Borneo tributaries blend misty silence with extraordinary biodiversity."
       }
     ],
@@ -1072,7 +1072,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Penang_Malaysia_The-George-Town-Dispensary-01.jpg/960px-Penang_Malaysia_The-George-Town-Dispensary-01.jpg",
     excerpt: "Practical Malaysia solo travel safety guide covering licensed transport, arrival prep, split cards, street awareness, emergency checks, and solo camera safety.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1096,16 +1096,17 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "arrival-and-transit",
         title: "Arrival Planning, Transport & Accommodations",
         subtitle: "First-Night Confidence",
-        body: `For late landings into KLIA, rely on KLIA Ekspres rail into KL Sentral or pre-booked Grab/official airport taxi coupons rather than unmarked street drivers. Cross-reference destination safety resources via ${TOURISM_MY} and reserve central stays with 24-hour reception and strong guest reviews.`
+        body: "For late landings into KLIA, rely on [KLIA Ekspres](https://www.kliaekspres.com) rail into KL Sentral or pre-booked [Grab](https://www.grab.com)/official airport taxi coupons rather than unmarked street drivers. Reserve central stays with 24-hour reception and strong guest reviews."
       },
       {
         type: "bullet-list",
         id: "everyday-awareness",
-        title: "Practical Solo Checklists (Non-Alarmist)",
+        title: "Practical Solo Checklists & Local Law Basics",
         badge: "Solo Habits",
         items: [
           "Split Funds: Carry one day card plus moderate MYR bills; lock backup card and reserve currency separately inside your hotel room.",
           "Bag & Curb Awareness: Hold phones and cross-body straps on your building-facing shoulder away from street curbs to prevent opportunistic snatch-thefts by passing riders.",
+          "Respect Zero-Tolerance Laws: Never carry unverified items for strangers and remember Malaysia enforces strict narcotics laws with severe penalties.",
           "Check-In Rhythm & Heat: Share hotel confirmations with a trusted contact back home, hydrate steadily in tropical humidity, and verify active local emergency contacts (e.g., 999) via official government channels."
         ]
       },
@@ -1117,7 +1118,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm morning walks in well-lit heritage districts like George Town are ideal for unhurried solo exploration."
       }
     ],
@@ -1125,7 +1126,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       estimatedBudget: "Solo costs stay accessible via MRT rails & hawker dining",
       idealDuration: "6 to 12 Days",
       bestMonths: "Year-round city travel; dry coastal seasons for island ferries",
-      routeAccess: "KLIA Ekspres, Rapid KL MRT/LRT & Grab pickup bays",
+      routeAccess: "[KLIA Ekspres](https://www.kliaekspres.com), [RapidKL](https://myrapid.com.my) MRT/LRT & [Grab](https://www.grab.com) pickup bays",
       keyGear: "Cross-body anti-slash/zippered sling, split debit cards, offline maps"
     },
     closingQuestion: "What neighborhood quality do you check first when picking a hotel for a solo city stay?"
@@ -1140,7 +1141,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Rain%2C_Kuala_Lumpur_%28Unsplash%29.jpg/960px-Rain%2C_Kuala_Lumpur_%28Unsplash%29.jpg",
     excerpt: "Understand Malaysia's split monsoon calendars across the west coast, east coast islands, and Borneo—with flexible buffers, gear prep, and weather warnings.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1164,7 +1165,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "three-zones",
         title: "West Coast vs. East Coast vs. Borneo",
         subtitle: "Never Generalize One Month Nationally",
-        body: `Regional guides referenced alongside ${TOURISM_MY} clarify the split: East Coast peninsula islands (Perhentian, Redang, Tioman) experience rough northeast monsoons and wide resort closures roughly November–February, while West Coast hubs (Langkawi, Penang) sit comfortably drier then. Conversely, May–September brings sunny east-coast diving while brief southwest afternoon showers sweep KL and parts of the west.`
+        body: "East Coast peninsula islands (Perhentian, Redang, Tioman) experience rough northeast monsoons and wide resort closures roughly November–February, while West Coast hubs (Langkawi, Penang) sit comfortably drier then. Conversely, May–September brings sunny east-coast diving while brief southwest afternoon showers sweep KL and parts of the west."
       },
       {
         type: "bullet-list",
@@ -1174,7 +1175,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         items: [
           "Build Morning-Heavy Schedules: Short, intense late-afternoon thunderstorms are common in KL and Borneo—plan outdoor walks early and save museums or kopitiams for 3:00–5:00 PM.",
           "Waterproof Electronics: Store camera kits inside dry sacks with silica packs and wear breathable quick-dry clothing and sandals.",
-          "Monitor Official Alerts: Check the Malaysian Meteorological Department (MetMalaysia) before highland drives or river safaris when prolonged heavy rain triggers flood advisories."
+          "Monitor Official Alerts: Check the [Malaysian Meteorological Department (MetMalaysia)](https://www.met.gov.my) before highland drives or river safaris when prolonged heavy rain triggers flood advisories."
         ]
       },
       {
@@ -1185,7 +1186,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Rainforest canopies across highlands and Borneo turn vividly green between brief tropical showers."
       }
     ],
@@ -1208,7 +1209,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Petaling_Street_Green_Dragon.jpg/960px-Petaling_Street_Green_Dragon.jpg",
     excerpt: "Clear planning sequence for first-time visitors to Malaysia: visa/MDAC checks, selecting KL + Penang vs. islands, rail transit, food, cash, and etiquette.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1254,7 +1255,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Pairing modern KL with walkable heritage George Town shows two unforgettable sides of Malaysia in one easy week."
       },
       {
@@ -1270,7 +1271,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "7 Days (2–3 stops maximum)",
       bestMonths: "Year-round peninsula; match islands to monsoon coast",
       routeAccess: "Fly into KUL, ride ETS rail north or coaches south, exit PEN or KUL",
-      keyGear: "Printed MDAC confirmation, Touch 'n Go card, modest scarf, umbrella"
+      keyGear: "Printed MDAC confirmation, [Touch 'n Go](https://www.touchngo.com.my/) card, modest scarf, umbrella"
     },
     closingQuestion: "On a first trip to Malaysia, would you pair Kuala Lumpur with historic Penang or head straight for beaches?"
   },
@@ -1284,7 +1285,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Putrajaya_Malaysia_Putra-Mosque-06.jpg/960px-Putrajaya_Malaysia_Putra-Mosque-06.jpg",
     excerpt: "Photographer's guide to Malaysia's top sunrise landscapes—coast, highlands, city reflections, and islands—with access rules, safety, and light direction.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1308,7 +1309,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         id: "landscape-spots",
         title: "Sunrise Locations by Terrain & Access",
         subtitle: "Verified Public Viewpoints",
-        body: `Scenic overlooks featured across ${TOURISM_MY} span east-facing ocean bays, rolling tea valleys, and calm urban reflection basins. Pick viewpoints that align cleanly with your morning footing and legal gate hours rather than squeezing into perilous road shoulders.`
+        body: "Malaysia's top sunrise vantage points span east-facing ocean bays, highland tea ridges, and calm urban reflection lakes. Pick viewpoints that align cleanly with safe morning footing and legal public gate hours rather than squeezing onto narrow mountain road shoulders."
       },
       {
         type: "bullet-list",
@@ -1318,8 +1319,8 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
         items: [
           "Heritage Coast — Chew & Tan Jetty (Penang): Flat timber walkways facing east over the Penang Strait toward mainland silhouettes; keep steps quiet while families wake inside jetty homes.",
           "City Architecture — Putra Mosque / Putrajaya Lakefront: Wide public lakeside promenades offer unobstructed eastern golden light reflecting pink granite domes onto calm water.",
-          "Highland Mist — Cameron Highlands Roads & Public Hillsides: Confirm plantation/viewpoint opening gates beforehand—note that private estates like Boh Sungai Palas gate entry until morning opening hours, so never climb fences before daylight.",
-          "East Coast & Sabah Shores — Tanjung Aru / Redang / Perhentian Bays: Check east- vs west-facing shores carefully (eastern island coves catch sunrise directly over water; Kota Kinabalu's west shores shine brighter for dusk)."
+          "Highland Mist — Cameron Highlands Roads & Public Hillsides: Confirm plantation gates beforehand—private estates like [BOH Sungai Palas](https://bohtea.com/) open only during posted morning hours, so never climb fences before daylight.",
+          "East Coast & Sabah Shores — Tanjung Aru / Redang / Perhentian Bays: Eastern island coves catch sunrise directly over water (Kota Kinabalu faces west for dusk). Check CAAM Malaysia rules before flying any camera drone."
         ]
       },
       {
@@ -1330,7 +1331,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm glassy water before early boat wakes turns simple shoreline silhouettes into luminous morning compositions."
       }
     ],
@@ -1338,7 +1339,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       estimatedBudget: "Zero cost at public lakes, boardwalks & eastern beaches",
       idealDuration: "Arrive 30 minutes before civil sunrise for pastel pre-dawn light",
       bestMonths: "Dry clear mornings per regional coast calendar",
-      routeAccess: "Pre-book early Grab rides the night before or stay within walking distance",
+      routeAccess: "Pre-book early [Grab](https://www.grab.com) rides the night before or stay within walking distance",
       keyGear: "Headlamp for pre-dawn trails, graduated ND/CPL filter, tripod, mosquito spray"
     },
     closingQuestion: "Do you prefer shooting misty highland sunrises or calm eastern sea reflections?"

@@ -1,5 +1,14 @@
+/**
+ * Footer Newsletter Subscription Form
+ *
+ * Writes confirmed emails to both Firestore and `/api/subscribe`, remembers
+ * the subscription in `localStorage`, and shows clear inline feedback.
+ */
 import React, { useState, useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { subscribeNewsletterInDb } from "../services/database";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const NewsletterForm = () => {
   const [email, setEmail] = useState("");
@@ -8,6 +17,7 @@ export const NewsletterForm = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // Restore previous subscription state if this browser already subscribed
   useEffect(() => {
     try {
       const existing = localStorage.getItem("newsletter_subscriber");
@@ -23,36 +33,46 @@ export const NewsletterForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanEmail = email.trim();
-    if (!cleanEmail || !cleanEmail.includes("@")) return;
+    if (!cleanEmail || !EMAIL_REGEX.test(cleanEmail)) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
 
     setLoading(true);
     setErrorMsg(null);
 
     try {
-      const response = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Accept": "application/json" 
-        },
-        body: JSON.stringify({ email: cleanEmail }),
-      });
+      const [dbEmail, response] = await Promise.all([
+        subscribeNewsletterInDb(cleanEmail, "footer").catch((err) => {
+          console.warn("Firestore newsletter write deferred:", err);
+          return cleanEmail;
+        }),
+        fetch("/api/subscribe", {
+          method: "POST",
+          headers: { 
+            "Content-Type": "application/json",
+            "Accept": "application/json" 
+          },
+          body: JSON.stringify({ email: cleanEmail }),
+        }).catch(() => null),
+      ]);
 
       let data: any = {};
-      const responseText = await response.text();
-      if (responseText) {
-        try {
-          data = JSON.parse(responseText);
-        } catch {
-          // Non-JSON response text
+      if (response) {
+        const responseText = await response.text();
+        if (responseText) {
+          try {
+            data = JSON.parse(responseText);
+          } catch {
+            // Non-JSON response text
+          }
+        }
+        if (!response.ok && data.error) {
+          throw new Error(data.error);
         }
       }
 
-      if (!response.ok && data.error) {
-        throw new Error(data.error);
-      }
-
-      const confirmedEmail = data.email || cleanEmail;
+      const confirmedEmail = dbEmail || data.email || cleanEmail;
       try {
         localStorage.setItem("newsletter_subscriber", confirmedEmail);
       } catch {}
@@ -88,11 +108,15 @@ export const NewsletterForm = () => {
           Subscribed with <strong className="text-white">{savedEmail}</strong>. You will receive travel dispatches directly in your inbox.
         </p>
         <button
+          type="button"
           onClick={() => {
             try {
               localStorage.removeItem("newsletter_subscriber");
-            } catch {}
+            } catch {
+              // Ignore storage cleanup errors
+            }
             setSubscribed(false);
+            setErrorMsg(null);
           }}
           className="mt-2 text-[10px] uppercase font-bold text-amber-400 hover:underline cursor-pointer"
         >
@@ -103,29 +127,43 @@ export const NewsletterForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-      <div className="flex gap-2">
+    <form
+      id="newsletter-subscribe-form"
+      name="newsletterSubscribe"
+      toolname="subscribeNewsletterFooter"
+      tooldescription="Subscribe to the Lens & Latitude newsletter for travel stories, destination guides, and slow-travel blueprints."
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-2"
+    >
+      <div className="flex flex-col sm:flex-row gap-2">
         <input 
           type="email" 
+          id="newsletter-subscribe-email"
+          name="email"
           required
           disabled={loading}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errorMsg) setErrorMsg(null);
+          }}
           placeholder="Your email address" 
           aria-label="Email address for travel newsletter"
-          className="bg-card-bg border border-border-main rounded-sm px-3.5 py-2.5 text-xs text-white placeholder-text-dim/50 focus:outline-none focus:border-accent w-full font-sans transition-colors disabled:opacity-50"
+          toolparamdescription="Subscriber email address for Lens & Latitude travel dispatches"
+          className="min-h-[44px] bg-card-bg border border-border-main rounded-sm px-3.5 py-2.5 text-sm sm:text-xs text-text-main placeholder-text-dim/50 focus:outline-none focus:border-accent w-full font-sans transition-colors disabled:opacity-50"
         />
         <button 
           type="submit" 
           disabled={loading}
           aria-label="Subscribe to newsletter"
-          className="bg-accent hover:bg-accent/90 text-black px-5 py-2.5 rounded-sm text-xs uppercase tracking-widest font-bold font-ui cursor-pointer transition-colors whitespace-nowrap disabled:opacity-50 flex items-center gap-2"
+          className="min-h-[44px] bg-accent hover:bg-accent/90 text-black px-5 py-2.5 rounded-sm text-xs uppercase tracking-widest font-bold font-ui cursor-pointer transition-colors whitespace-nowrap disabled:opacity-50 flex items-center justify-center gap-2 shrink-0"
         >
           {loading ? "Joining..." : "Join"}
         </button>
       </div>
       {errorMsg && (
-        <p className="text-[11px] text-red-400 font-sans mt-1">{errorMsg}</p>
+        <p role="alert" className="text-[11px] text-red-400 font-sans mt-1">{errorMsg}</p>
       )}
     </form>
   );

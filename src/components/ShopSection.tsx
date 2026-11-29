@@ -9,7 +9,7 @@ interface ShopSectionProps {
 
 export const ShopSection = memo(({ onAddToCart }: ShopSectionProps) => (
   <section id="shop" className="py-16 md:py-32 bg-bg px-4 sm:px-6 lg:px-8">
-    <div className="w-full max-w-[92%] mx-auto">
+    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -36,8 +36,11 @@ export const ShopSection = memo(({ onAddToCart }: ShopSectionProps) => (
             <div className="aspect-square mb-6 overflow-hidden bg-bg border border-border-main/50 flex items-center justify-center p-3 rounded-sm">
               <img 
                 src={item.img} 
+                width={600}
+                height={600}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-sm" 
                 alt={`Curated travel gear item: ${item.name}`} 
+                title={`${item.name} — Lens & Latitude Curated Travel Outpost`}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

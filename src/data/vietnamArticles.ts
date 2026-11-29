@@ -6,7 +6,7 @@ const AUTHOR_ROLE = "Travel Photographer & Full-Stack Marketer";
 const AUTHOR_BIO =
   "Khilesh Sammal is a travel photographer and full-stack marketer who documents slow-travel guides, verified route logistics, and field photography across India and Southeast Asia.";
 
-const VN_EVISA = "[Vietnam Immigration — national e-visa portal](https://evisa.xuatnhapcanh.gov.vn/)";
+const VN_EVISA = "[Vietnam Immigration — national e-visa portal](https://evisa.gov.vn/)";
 const VN_TOURISM = "[Vietnam Tourism — official tourism website](https://vietnam.travel/)";
 const VN_TRANSPORT = "[Vietnam Tourism — transport within Vietnam](https://vietnam.travel/plan-your-trip/transport-within-vietnam/)";
 const VN_SAFETY = "[Vietnam Tourism — health and safety](https://vietnam.travel/plan-your-trip/health-safety/)";
@@ -21,7 +21,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Transparent Vietnam trip cost from India covering flights, e-visa, stays, domestic trains or flights, street meals, insurance, and regional route contrasts.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -60,12 +60,12 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       {
         type: "callout",
         calloutType: "tip",
-        title: "OFFICIAL ENTRY & PLANNING CHECK",
-        body: `Verify current official e-visa charges directly at ${VN_EVISA} (never pay inflated third-party broker fees) and review destination updates via ${VN_TOURISM}.`
+        title: "OFFICIAL E-VISA & FARE CHECK",
+        body: `Verify current official e-visa charges directly at ${VN_EVISA} (never pay inflated third-party broker fees) and compare domestic airline baggage add-ons before locking non-refundable tickets.`
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Stretching from Hanoi's lakefronts down to Hoi An and Ho Chi Minh City requires factoring internal flights or overnight rail into every budget."
       },
       {
@@ -99,7 +99,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Noi_Bai_1.jpg/960px-Noi_Bai_1.jpg",
     excerpt: "Step-by-step Vietnam e-visa guide for Indian travellers explaining official portal checks, passport accuracy, entry/exit ports, and avoiding lookalike sites.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -107,7 +107,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Using Only Official E-Visa Channels",
     introHook: "Most Indian leisure travellers apply online before departure, making accuracy on the official government portal your single most important pre-trip task. A typo in your passport number or mismatched entry port can stop you at airline check-in before you ever board.",
     highlights: [
-      "Apply strictly through the official Vietnam Immigration national e-visa portal rather than paid lookalike agencies.",
+      "Apply strictly through the [official Vietnam Immigration national e-visa portal (evisa.gov.vn)](https://evisa.gov.vn) rather than paid lookalike agencies.",
       "Per official guidance checked Nov 13, 2026, e-visas can be issued for up to 90 days with single or multiple entry subject to current rules.",
       "Double-check exact full name order, passport number, validity dates, and listed international ports of entry and exit."
     ],
@@ -141,7 +141,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "warning",
         title: "AVOID UNOFFICIAL LOOKALIKE PORTALS",
-        body: "Search ads frequently promote private visa brokers with official-sounding domains charging hefty markups. Bookmark and submit applications solely on the government domain finishing in `.gov.vn`."
+        body: "Search ads frequently promote private visa brokers with official-sounding domains charging hefty markups. Bookmark and submit applications solely on the official government domains finishing in `.gov.vn`: [evisa.gov.vn](https://evisa.gov.vn) or [thithucdientu.gov.vn](https://thithucdientu.gov.vn)."
       },
       {
         type: "text",
@@ -170,7 +170,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg",
     excerpt: "Compare Vietnam airport SIM counters, city carrier stores, and travel eSIMs by coverage, hotspot use, registration rules, and Indian bank OTP access.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -178,9 +178,9 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Choosing Reliable Data Without Losing OTPs",
     introHook: "Reliable mobile data in Vietnam keeps ride-hailing apps, map pins, and translation tools running smoothly across busy intersections and mountain passes. Planning whether to use an airport SIM, city store, or travel eSIM protects your Indian bank SMS alerts too.",
     highlights: [
-      "Compare official airport booths, downtown authorized carrier outlets, and instant pre-installed travel eSIMs.",
+      "Compare official airport booths ([Viettel](https://vietteltelecom.vn), [Vinaphone](https://www.vinaphone.com.vn), [MobiFone](https://www.mobifone.vn)), downtown carrier outlets, and instant pre-installed travel eSIMs ([Airalo](https://www.airalo.com)).",
       "Verify carrier-unlock status and eSIM compatibility on your smartphone settings before flying out.",
-      "Download offline Google Maps and Vietnamese translation packs as backups in Ha Long caves or Sapa valleys."
+      "Download offline [Google Maps](https://maps.google.com) and Vietnamese translation packs as backups in Ha Long or mountain valleys."
     ],
     tableOfContents: [
       { id: "sim-vs-esim", title: "Airport SIM vs. City Shop vs. Travel eSIM" },
@@ -194,7 +194,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         id: "sim-vs-esim",
         title: "Airport SIM vs. City Shop vs. Travel eSIM",
         subtitle: "Convenience vs. Mountain Coverage",
-        body: `National carriers such as Viettel, Vinaphone, and MobiFone operate authorised desks at Hanoi (HAN), Ho Chi Minh City (SGN), and Da Nang (DAD) terminals, as well as city branches. Airport kiosks save time right after customs; city flagship branches handle full ID registration calmly; eSIMs let you activate data immediately upon landing.`
+        body: "National carriers [Viettel](https://vietteltelecom.vn), [Vinaphone](https://www.vinaphone.com.vn), and [MobiFone](https://www.mobifone.vn) operate authorised desks at Hanoi (HAN), Ho Chi Minh City (SGN), and Da Nang (DAD) terminals, as well as city branches. Airport kiosks save time right after customs; city flagship branches handle full ID registration calmly; pre-loaded eSIMs like [Airalo](https://www.airalo.com) activate data immediately upon landing."
       },
       {
         type: "bullet-list",
@@ -203,31 +203,31 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         badge: "Comparison Matrix",
         items: [
           "Data Allowance & Validity: Check whether packages provide generous daily caps (e.g., 4–6GB/day) or a pooled allowance over 15–30 days.",
-          "Hotspot & Tethering: Verify laptop or tablet tethering rules if backing up raw photos on road transfers.",
-          "Local Voice Calls: Physical tourist SIMs often include local minutes useful for contacting cruise drivers or homestay hosts.",
-          "Registration Rules: Vietnamese regulations require valid passport registration for local SIM cards—deal strictly with official or authorised counters."
+          "Hotspot & Tethering: Verify laptop or tablet tethering rules if you need mobile hotspot data on bus or train transfers.",
+          "Local Voice Calls: Physical tourist SIMs often include local minutes useful for contacting drivers or homestay hosts.",
+          "Registration Rules: Vietnamese regulations require valid passport registration for local SIM cards—deal strictly with official [Viettel](https://vietteltelecom.vn), [Vinaphone](https://www.vinaphone.com.vn), or [MobiFone](https://www.mobifone.vn) counters."
         ]
       },
       {
         type: "callout",
         calloutType: "warning",
         title: "BANKING OTP & LOCKED PHONE CHECK",
-        body: `Before departing India, ensure your handset is carrier-unlocked. Keep your Indian primary SIM active in dual-SIM/eSIM standby (with data roaming off) so bank transaction OTP SMS still arrive—never discard your home SIM in transit. Consult ${VN_TOURISM} for general arrival planning tips.`
+        body: "Before departing India, ensure your handset is carrier-unlocked. Keep your Indian primary SIM active in dual-SIM/eSIM standby (with data roaming off) so bank transaction OTP SMS still arrive—never discard your home SIM in transit."
       },
       {
         type: "text",
         id: "otp-safety",
         title: "Offline Readiness Before You Land",
         subtitle: "Maps, Translation & Saved Addresses",
-        body: "Even top networks fade briefly behind limestone karsts in Ha Long Bay or deep valleys near Sapa. Download offline area maps, save hotel names and Vietnamese street addresses in notes, and install an offline Vietnamese language dictionary ahead of departure."
+        body: "Even top networks fade briefly behind limestone karsts or rural valleys. Download offline [Google Maps](https://maps.google.com) regions, save hotel names and Vietnamese street addresses in notes, and install an offline Vietnamese language dictionary ahead of departure."
       }
     ],
     quickStats: {
-      estimatedBudget: "Check current dated tourist data plans at authorised desks (Checked Nov 2026)",
+      estimatedBudget: "Compare [Viettel](https://vietteltelecom.vn), [Vinaphone](https://www.vinaphone.com.vn), [MobiFone](https://www.mobifone.vn) & [Airalo](https://www.airalo.com) plans (Checked Nov 2026)",
       idealDuration: "7 to 30-day validity tiers match standard tourist stays",
       bestMonths: "Same connectivity rules apply year-round",
-      routeAccess: `Arrival terminals & authorised carrier branches; arrival overview via ${VN_TOURISM}`,
-      keyGear: "Unlocked eSIM smartphone, SIM ejector pin + pouch, offline Google Maps"
+      routeAccess: "Official carrier kiosks at HAN, SGN & DAD arrivals, or pre-installed [Airalo](https://www.airalo.com) eSIM",
+      keyGear: "Unlocked eSIM smartphone, SIM ejector pin + pouch, offline [Google Maps](https://maps.google.com)"
     },
     closingQuestion: "Do you prefer paying a little more for an eSIM ready before landing, or picking up a local physical SIM at the airport?"
   },
@@ -241,7 +241,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Master Vietnamese dong (VND) denominations, card vs. cash habits, ATM conversion choices, note-checking etiquette, and safe money separation.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -249,9 +249,9 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Managing Vietnamese Dong Smoothly",
     introHook: "Vietnamese dong bills carry multiple zeros that can easily confuse tired travellers on arrival night. Knowing where cards work seamlessly and when crisp local cash is mandatory keeps every street meal and taxi transaction stress-free.",
     highlights: [
-      "Expect card acceptance at modern hotels, malls, and Grab bookings, while street food, markets, and rural buses rely primarily on cash.",
-      "Decline Dynamic Currency Conversion (DCC) at card machines and ATMs, and check your issuing bank's foreign fee schedule ahead of travel.",
-      "Separate backup cards across different bags and verify bill zeros discreetly—similar colours can resemble each other in dim lighting."
+      "Expect card acceptance at modern hotels, malls, and [Grab](https://www.grab.com) bookings, while street food, markets, and rural buses rely primarily on cash.",
+      "Decline Dynamic Currency Conversion (DCC) at card machines and ATMs, and use zero-forex cards like [Scapia](https://www.scapia.cards/) or [Niyo](https://goniyo.com/) (not sponsored) after checking fee schedules.",
+      "Exchange initial VND or emergency USD in India via [Orient Exchange](https://www.orientexchange.in) rather than airports, and check bill zeros discreetly—similar colours look alike in dim lighting."
     ],
     tableOfContents: [
       { id: "vnd-denomination-tips", title: "Understanding Vietnamese Dong & Cash Habits" },
@@ -265,7 +265,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         id: "vnd-denomination-tips",
         title: "Understanding Vietnamese Dong & Cash Habits",
         subtitle: "Why Zeros Matter at Night Markets",
-        body: "Notes circulate commonly in 10,000, 20,000, 50,000, 100,000, 200,000, and 500,000 VND denominations. Because several polymer notes share cool blue or greenish hues (such as 20,000 and 500,000 VND), fold large denominations in a separate wallet compartment from small street-food bills."
+        body: "Notes circulate commonly in 10,000, 20,000, 50,000, 100,000, 200,000, and 500,000 VND denominations. Because several polymer notes share cool blue or greenish hues (such as 20,000 and 500,000 VND), fold large denominations in a separate wallet compartment from small bills (see our [Money Exchange Guide](/money-exchange-guide-for-indian-travellers) for pre-flight VND ordering via [Orient Exchange](https://www.orientexchange.in))."
       },
       {
         type: "bullet-list",
@@ -276,28 +276,28 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
           "Decline Screen Conversion: Whenever an ATM or point-of-sale terminal offers to charge in INR or USD instead of VND, reject the screen conversion (Dynamic Currency Conversion).",
           "Expect Varying ATM Caps: Individual bank machines enforce differing withdrawal limits and operator charges; review current screen disclosures before confirming.",
           "Pre-Check Bank Rules: Verify your own bank's international markup, ATM fee, and overseas usage toggles in your banking app prior to flying.",
-          "Carry Two Separate Cards: Keep your primary debit/forex card in your daily sling and a secondary emergency card locked inside hotel luggage."
+          "Carry Two Separate Cards: Keep your primary zero-forex card ([Scapia](https://www.scapia.cards/) or [Niyo](https://goniyo.com/)—not sponsored) in your daily sling and a secondary emergency card locked inside hotel luggage."
         ]
       },
       {
         type: "callout",
         calloutType: "tip",
         title: "CHECK NOTES CALMLY & DISCREETLY",
-        body: `Hold banknotes up quietly to check polymer watermarks and crisp printing when changing large bills at street stalls. Count change out of crowded walkways, and consult ${VN_TOURISM} for current practical visitor guidance.`
+        body: "Hold banknotes up quietly to check polymer watermarks and crisp printing when changing large bills at street stalls. Count your change carefully away from crowded walkways before stepping off."
       },
       {
         type: "text",
         id: "safe-handling",
-        title: "Tipping, Small Bills & Digital Apps",
+        title: "Small Bills & Digital Ride-Hailing Payments",
         subtitle: "Smooth Everyday Transactions",
-        body: "Linking an international card directly inside ride-hailing apps avoids cash change hiccups at dawn airport runs. Still, break 500,000 VND notes at reputable cafés or convenience stores before hopping into rural buses or visiting small market vendors who may lack change."
+        body: "Linking an international zero-forex card directly inside [Grab](https://www.grab.com) avoids cash change hiccups during early airport runs. Still, break 500,000 VND notes at supermarkets or cafés before hopping onto local buses or paying small vendors who may lack change."
       }
     ],
     quickStats: {
-      estimatedBudget: "Check live INR-VND bank rates & ATM terms before departure",
+      estimatedBudget: "Pre-exchange VND via [Orient Exchange](https://www.orientexchange.in) & pair with [Scapia](https://www.scapia.cards/) / [Niyo](https://goniyo.com/)",
       idealDuration: "Carry 2–3 days of cash reserves when visiting highlands or islands",
       bestMonths: "Year-round card/cash guidance",
-      routeAccess: `ATMs widely available in Hanoi, HCMC & Da Nang; visitor tips at ${VN_TOURISM}`,
+      routeAccess: "Major bank ATMs in Hanoi, HCMC & Da Nang (always decline DCC conversion)",
       keyGear: "Two-compartment slim wallet, backup international card, crisp USD emergency reserve"
     },
     closingQuestion: "Have you ever nearly handed over a 500,000 VND note instead of 20,000 VND in dim market lighting?"
@@ -312,7 +312,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Street_vendors_in_old_quarter%2C_Hanoi%2C_Vietnam.jpg/960px-Street_vendors_in_old_quarter%2C_Hanoi%2C_Vietnam.jpg",
     excerpt: "Self-paced Hanoi Old Quarter walking route linking Hoan Kiem Lake, heritage guild streets, café breaks, and safe traffic-crossing tips.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -352,7 +352,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Early morning reveals quiet facades and shopkeepers setting up street stools long before peak congestion."
       },
       {
@@ -381,7 +381,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "First-time Ho Chi Minh City planning guide covering choosing a base, first-day sightseeing, metered rides, street-bag safety, and Saigon café culture.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -419,9 +419,9 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         title: "Reputable City Transit & Arrival Tips",
         badge: "Transit Basics",
         items: [
-          "Airport Arrival (SGN): Walk strictly to official metered taxi queues (such as Vinasun or Mai Linh) or pre-book via reputable ride-hailing apps inside pickup bays.",
+          "Airport Arrival (SGN): Walk strictly to official metered taxi queues (such as [Vinasun](https://vinasun.vn) or [Mai Linh](https://mailinh.vn)) or pre-book via [Grab](https://www.grab.com) inside official pickup bays.",
           "Short Cross-District Hops: App-hailed cars keep fares transparent ahead of departure and shelter you from sudden tropical downpours.",
-          "Verify Timings: Confirm live museum opening hours and holiday closures directly with venue counters or via official tourism listings."
+          "Verify Timings: Confirm live museum opening hours and holiday closures directly with venue counters before crossing town."
         ]
       },
       {
@@ -451,7 +451,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Lanterns_in_Hoi_An_2.jpg/960px-Lanterns_in_Hoi_An_2.jpg",
     excerpt: "Capture Hoi An's Ancient Town lanterns respectfully—covering blue-hour timing, rain puddle reflections, ethical shopfront permissions, and crowd flow.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -486,12 +486,12 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
           "Request Permission First: Several bespoke lantern stalls charge modest display fees or politely decline intrusive photographers if no purchase is intended—always ask kindly first.",
           "Never Trespass: Do not step onto private merchant balconies, closed docks, or heritage temple roofs seeking elevated angles.",
           "Tripod & Crowd Courtesy: Side streets pack quickly after dark; lean gently against walls or stabilise a wide f/1.8 prime instead of blocking footbridges with tripod legs.",
-          "Confirm Heritage Rules & Festival Dates: Verify monthly full-moon lantern nights and Ancient Town ticket checkpoints via official listings on " + VN_TOURISM + "."
+          "Heritage Tickets & Drone Rules: Check current Ancient Town heritage ticket checkpoints and full-moon lantern schedules locally—and never fly a drone over crowded heritage lanes without official prior aviation clearance."
         ]
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Damp cobblestones after light showers double lantern warmth without crowding narrow footbridges."
       },
       {
@@ -520,7 +520,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Da_Nang_Dragon_Bridge_2020_IMG_3909.jpg/960px-Da_Nang_Dragon_Bridge_2020_IMG_3909.jpg",
     excerpt: "Balanced Da Nang beach and city guide covering My Khe beachfront vs. Han River stays, seasonal surf safety, coastal photography, and local seafood.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -568,8 +568,8 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         type: "text",
         id: "coastal-safety",
         title: "Photography & Coastal Transit Tips",
-        subtitle: "Getting Around Without Scooter Risk",
-        body: "While riders frequently loop Son Tra Peninsula, multi-lane coastal boulevards move swiftly—app-hailing cars or licensed hired drivers offer relaxed air-conditioned point-to-point hops with zero parking or licensing headaches."
+        subtitle: "Getting Around Safely Without Scooter Risk",
+        body: "While riders frequently loop Son Tra Peninsula, multi-lane coastal boulevards move swiftly and Vietnam enforces strict 1968-Convention licensing rules that make most foreign tourist licenses invalid for motorbikes. Using [Grab](https://www.grab.com) cars or licensed hired drivers offers relaxed point-to-point hops with zero licensing or insurance risk."
       }
     ],
     quickStats: {
@@ -591,7 +591,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/960px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg",
     excerpt: "Compare independent trains and hired cars vs. early day tours from Hanoi to Ninh Binh—covering boat timings, footwear, rain plans, and avoiding rushed itineraries.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -661,7 +661,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Asia_cruise_in_Halong_bay_Vietnam.JPG/960px-Asia_cruise_in_Halong_bay_Vietnam.JPG",
     excerpt: "Learn how to vet Ha Long and Lan Ha Bay cruise operators for vessel safety, clear inclusions, cancellation policies, weather risk, and respectful bay travel.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -707,7 +707,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm morning fog drifting through karst bays rewards overnight boats anchoring slightly away from day-tour piers."
       }
     ],
@@ -716,7 +716,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "2 Days / 1 Night (Better pace than rushed Hanoi 1-day buses)",
       bestMonths: "March – May | September – November (Check local port weather notices)",
       routeAccess: `2.5–3h expressway from Hanoi to Tuan Chau or Got Pier; advisories on ${VN_TOURISM}`,
-      keyGear: "Motion sickness meds, dry bag for kayaks, soft cabin slippers, light windbreaker"
+      keyGear: "Doctor-advised motion-sickness remedies, dry bag for kayaks, soft cabin slippers, light windbreaker"
     },
     closingQuestion: "Would you pick classic central Ha Long caves or quieter kayaking channels around Bai Tu Long or Lan Ha Bay?"
   },
@@ -730,7 +730,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Expeditions",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ru%E1%BB%99ng_b%E1%BA%ADc_thang_Sapa.jpg/960px-Ru%E1%BB%99ng_b%E1%BA%ADc_thang_Sapa.jpg",
     excerpt: "Plan ethical Sapa mountain treks by trail distance, elevation gain, muddy weather backup, licensed local guides, and respectful village photography.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -801,7 +801,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City%2C_Vietnam.jpg/960px-Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City%2C_Vietnam.jpg",
     excerpt: "Taste Vietnam safely and thoughtfully—exploring pho, banh mi, bun cha, cao lau, regional broths, allergy phrases, and clean stall habits.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -843,11 +843,11 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "WATER & HYGIENE PRECAUTIONS",
-        body: `Stick to sealed bottled water for drinking, use caution with raw unpeeled garnishes if you carry sensitive digestion, and review current traveller advice directly on ${VN_SAFETY} alongside cultural insights on ${VN_TOURISM}. Avoid declaring any single shop "best"—explore busy neighbourhood stalls first-hand.`
+        body: `Stick to sealed bottled water for drinking, use caution with raw unpeeled garnishes if you carry sensitive digestion, and review current traveller advice directly on ${VN_SAFETY}. Avoid declaring any single shop "best"—explore busy neighbourhood stalls first-hand.`
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Single-dish street stalls busy with office workers and locals provide the quickest signal of fresh daily turnover."
       }
     ],
@@ -870,17 +870,17 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vietnam_Train_1.jpg/960px-Vietnam_Train_1.jpg",
     excerpt: "What to expect on Vietnam overnight trains—comparing soft vs. hard berths, seats, luggage space, holiday sellouts, and official railway booking channels.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
     introSectionTitle: "Slow Steel Across Vietnam's Spine",
-    introHook: "Official Vietnam Tourism highlights the sheer north-to-south distance across the country, where overnight rail turns tedious transfers into moving hotel cabins. Picking the right carriage class determines whether you step off rested or sleepless.",
+    introHook: "Stretching over 1,650 km from north to south, Vietnam turns long overland transfers into moving hotel cabins via overnight rail. Picking the right carriage class determines whether you step off rested or sleepless.",
     highlights: [
       "Understand key comfort gaps between soft 4-berth sleeper cabins, firmer 6-berth compartments, and upright seats.",
       "Plan luggage stowage smartly under lower bunks and book early around national Tet or summer holiday peaks.",
-      "Verify live departure times and ticket policies solely through official Vietnam Railways channels noted by Vietnam Tourism."
+      "Verify live departure times and ticket policies solely through official [Vietnam Railways (dsvn.vn)](https://dsvn.vn) channels noted by [Vietnam Tourism](https://vietnam.travel/plan-your-trip/transport-within-vietnam/)."
     ],
     tableOfContents: [
       { id: "cabin-types", title: "Seats vs. Hard Berths vs. 4-Berth Soft Sleepers" },
@@ -905,7 +905,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
           "Popular Overnight Segments: Hanoi–Hue, Hanoi–Da Nang, or Hanoi–Lao Cai (gateway toward Sapa).",
           "Station Timing: Arrive 30–40 minutes before departure with matching passport ID ready at platform gates.",
           "Holiday Surge Warnings: Seats sell out fast before Vietnamese public holidays and Tet Lunar New Year—reserve well ahead once travel dates lock.",
-          "Official Schedule Checks: Never guess old timetable printouts; verify live trains via official links referenced on " + VN_TRANSPORT + "."
+          "Official Schedule Checks: Never guess old timetable printouts; verify live trains via [Vietnam Railways (dsvn.vn)](https://dsvn.vn) and official links referenced on " + VN_TRANSPORT + "."
         ]
       },
       {
@@ -919,14 +919,14 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         id: "sleeper-packing",
         title: "Shared Cabins vs. Private Tourist Carriages",
         subtitle: "Setting Realistic Expectations",
-        body: "Standard Vietnam Railways soft sleepers are practical, clean, and lively with domestic travellers, whereas private tourist carriages (like Livitrans or Chapa on certain corridors) add slightly softer linens. Either way, expect gentle track sway and corridor announcements."
+        body: "Standard [Vietnam Railways](https://dsvn.vn) soft sleepers are practical, clean, and lively with domestic travellers, whereas private tourist carriages (like Livitrans or Chapa on certain corridors) add slightly softer linens. Either way, expect gentle track sway and corridor announcements."
       }
     ],
     quickStats: {
-      estimatedBudget: "Check current official Vietnam Railways soft-berth tariffs (Nov 2026)",
+      estimatedBudget: "Check current official [Vietnam Railways](https://dsvn.vn) soft-berth tariffs (Nov 2026)",
       idealDuration: "7 to 16 Hours overnight depending on leg",
       bestMonths: "Year-round rail network; book early around Dec–Feb holidays",
-      routeAccess: `Official transit overview: ${VN_TRANSPORT}`,
+      routeAccess: `Official transit overview: ${VN_TRANSPORT} | [dsvn.vn](https://dsvn.vn)`,
       keyGear: "Earplugs, eye mask, light fleece layer (strong cabin AC), cable lock for bags"
     },
     closingQuestion: "Do you love falling asleep to overnight train rhythms, or prefer quick short-haul domestic flights?"
@@ -941,7 +941,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Before_the_rain_-_Hoang_Quoc_Viet_Str%2C_Hanoi_July_17_2017.jpg/960px-Before_the_rain_-_Hoang_Quoc_Viet_Str%2C_Hanoi_July_17_2017.jpg",
     excerpt: "Understand Vietnam's three distinct climate zones—north, central, and south—so monsoon showers never derail cruises, treks, or beaches.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1012,7 +1012,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hoan_Kiem_Lake_-_Hanoi%2C_Vietnam_-_DSC03687.JPG/960px-Hoan_Kiem_Lake_-_Hanoi%2C_Vietnam_-_DSC03687.JPG",
     excerpt: "Calm, practical solo travel safety guide for Vietnam covering airport transfers, ride-hailing apps, bag security, medical readiness, and checking emergency contacts.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1036,7 +1036,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         id: "arrivals-rides",
         title: "Safe Arrivals, Taxis & Night Transfers",
         subtitle: "First-Hour & Late-Night Habits",
-        body: `Arrive into Hanoi or Ho Chi Minh City during daylight when practical, activate data before stepping curbside, and confirm license plates carefully before entering app-hailing vehicles. Official ${VN_SAFETY} and ${VN_TRANSPORT} resources specifically note petty-theft risks and unlicensed taxi overcharging—use reputable fleets (such as Vinasun or Mai Linh) or tracked ride apps whenever unsure.`
+        body: `Arrive into Hanoi or Ho Chi Minh City during daylight when practical, activate data before stepping curbside, and confirm license plates carefully before entering [Grab](https://www.grab.com) vehicles. Official ${VN_SAFETY} and ${VN_TRANSPORT} resources highlight petty-theft risks and unlicensed taxi overcharging—stick strictly to reputable fleets (such as [Vinasun](https://vinasun.vn) or [Mai Linh](https://mailinh.vn)) or tracked ride apps whenever unsure.`
       },
       {
         type: "bullet-list",
@@ -1083,7 +1083,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tam_Coc%2C_Ninh_Binh_%2CVietnam.jpg/960px-Tam_Coc%2C_Ninh_Binh_%2CVietnam.jpg",
     excerpt: "Complete first-timer framework for Vietnam: picking one region vs. full north-to-south, verifying e-visas, choosing planes vs. trains, and cash/weather reality.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1154,7 +1154,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hoi_An_Full_Moon_Festival.jpg/960px-Hoi_An_Full_Moon_Festival.jpg",
     excerpt: "Light-led Vietnam photography itinerary pairing Hanoi, Ninh Binh, and Central Hoi An/Da Nang with rain backup plans, gear safety, and human portrait consent.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1199,7 +1199,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Staying overnight near Ninh Binh limestone valleys trades crowded noon boat queues for tranquil dawn reflections."
       }
     ],
@@ -1222,7 +1222,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Sand_dune_Mui_N%C3%A9_2003.jpg/960px-Sand_dune_Mui_N%C3%A9_2003.jpg",
     excerpt: "Organised Vietnam sunrise guide by coast, city, valley, and highland terrain—covering access safety, light direction, effort level, and checking live sunrise hours.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1268,7 +1268,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Eastward beaches along central Vietnam catch clean horizon colour cleanly on calm mornings without mountain climbs."
       }
     ],
@@ -1291,7 +1291,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ca_Phe_Sua_Da.jpg/960px-Ca_Phe_Sua_Da.jpg",
     excerpt: "Compare Vietnam's standout coffee cities—Hanoi egg coffee, Saigon iced milk roasts, Da Nang coastal cafés, and Central Highlands heritage—by style and atmosphere.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1333,7 +1333,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "CHECK HOURS & CAFFEINE STRENGTH",
-        body: `Traditional Vietnamese Robusta carries noticeably stronger punch than lighter Arabica drips—pace yourself to one or two cups daily. Always check café opening days directly locally or through current listings on ${VN_TOURISM} before crossing town.`
+        body: "Traditional Vietnamese Robusta carries noticeably stronger punch than lighter Arabica drips—pace yourself to one or two cups daily, and verify current neighbourhood café hours locally before crossing town."
       },
       {
         type: "text",
@@ -1347,7 +1347,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       estimatedBudget: "Sidewalk phin cups remain ultra-affordable; specialty roasteries slightly higher (Nov 2026)",
       idealDuration: "Daily half-hour rituals across every stop",
       bestMonths: "Year-round café ritual; hot mugs cozy during Hanoi winter",
-      routeAccess: `Destination & culinary background: ${VN_TOURISM}`,
+      routeAccess: "Walkable neighbourhood coffee lanes in Hanoi Old Quarter, District 1/3 (HCMC) & Hai Chau (Da Nang)",
       keyGear: "Reusable travel tumbler (if taking away), small VND notes for pavement stools"
     },
     closingQuestion: "Are you loyal to rich hot Hanoi egg coffee, or does tall iced Saigon milk coffee win every hot afternoon?"
@@ -1362,7 +1362,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Train_Street%2C_Hanoi_%2850004299243%29.jpg/960px-Train_Street%2C_Hanoi_%2850004299243%29.jpg",
     excerpt: "Avoid common Vietnam trip mistakes: using unofficial visa sites, underestimating distances, skipping cruise vetting, unlicensed riding, and poor rain/safety habits.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1370,7 +1370,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Ten Avoidable Mistakes Before and During Your Trip",
     introHook: "Most frustration on a first Vietnam journey stems from avoidable logistics errors—from paying lookalike e-visa middlemen to misjudging 1,600 km overland travel times. Reviewing these common traps once protects both your budget and your schedule.",
     highlights: [
-      "Verify visas strictly through the official `.gov.vn` portal and respect Vietnam's multi-region size when planning itineraries.",
+      "Verify visas strictly through the official [evisa.gov.vn](https://evisa.gov.vn) portal and respect Vietnam's multi-region size when planning itineraries.",
       "Compare Ha Long cruise operators transparently and never ride motorbikes without valid local licensing, helmet, and insurance.",
       "Protect phones/cameras in busy streets, hydrate steadily, and verify transport classes rather than booking the cheapest bus seat."
     ],
@@ -1394,18 +1394,18 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
         title: "Practical Checklist of Traps to Avoid",
         badge: "Actionable Prevention",
         items: [
-          "Underestimating Geography: Hanoi to Ho Chi Minh City takes 30+ rail hours—match flights, night trains, or single-region focus honestly via " + VN_TRANSPORT + ".",
-          "Assuming Every Sleeper Bus Is Equal: Legroom and suspension vary sharply between budget overnight coaches and daytime VIP vans or soft-berth trains.",
-          "Riding Scooters Without Valid Documents: Never hop on rentals without legal licence compliance, insurance validation, and sturdy full helmets.",
-          "Careless Curbside Phones: Keep valuables secured inward along bustling sidewalks as advised by " + VN_SAFETY + ".",
-          "Skipping Travel Insurance & Sun/Heat Hydration: Tropical humidity exhausts fast, and medical bills without overseas evacuation coverage add up sharply."
+          "Bringing Vapes or E-Cigarettes: Vietnam enforces a national ban on e-cigarettes, heated tobacco products, and vaping accessories—do not pack or import them into the country.",
+          "Riding Scooters Without Valid Licensing: Standard foreign driver licenses and 1949-Convention IDPs (including Indian IDPs) are generally not valid for Vietnamese motorbikes without an accepted 1968-Convention motorcycle IDP or local license—use [Grab](https://www.grab.com) or licensed drivers so medical insurance remains valid.",
+          "Underestimating Geography & Sleeper Buses: Hanoi to Ho Chi Minh City takes 30+ rail hours—match flights, soft-berth trains, or single-region focus honestly via " + VN_TRANSPORT + ".",
+          "Careless Curbside Phones & Unpermitted Drones: Secure phones inward away from passing riders as advised by " + VN_SAFETY + ", and never launch drones near urban crowds, monuments, or restricted zones without official aviation clearance.",
+          "Skipping Travel Insurance & Hydration: Medical emergencies without valid overseas evacuation cover cost far more than an upfront policy."
         ]
       },
       {
         type: "callout",
         calloutType: "warning",
-        title: "OFFICIAL PRE-FLIGHT VERIFICATION",
-        body: `Bookmark ${VN_EVISA}, ${VN_TRANSPORT}, and ${VN_SAFETY} ahead of departure (Guide checked ${CHECKED_DATE}). Confirm live rules cleanly rather than relying on stale forum comments.`
+        title: "VAPE BAN, TRAFFIC LAWS & OFFICIAL VERIFICATION",
+        body: `Leave vapes/e-cigarettes at home, carry prescriptions in original medicine strips, and bookmark ${VN_EVISA}, ${VN_TRANSPORT}, and ${VN_SAFETY} ahead of departure (Guide checked ${CHECKED_DATE}).`
       },
       {
         type: "text",

@@ -20,7 +20,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Strategy",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Realistic Thailand trip cost from India across budget, comfortable, and photography styles with dated sample expenses for flights, stays, ferries, and food.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -52,19 +52,19 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         badge: "Dated Examples",
         items: [
           "Budget Slow-Traveler (₹42,000–₹55,000 / ~$500–$650 USD): Advance promo flights, clean private hostel rooms or guesthouses, street food stalls, public ferries/trains, and 1–2 national park excursions.",
-          "Comfortable Mid-Range (₹68,000–₹92,000 / ~$800–$1,100 USD): Direct flights with checked baggage, boutique 3–4 star stays, Grab/Bolt airport transfers, café stops, and one curated island day charter.",
+          "Comfortable Mid-Range (₹68,000–₹92,000 / ~$800–$1,100 USD): Direct flights with checked baggage, boutique 3–4 star stays, [Grab](https://www.grab.com) or [Bolt](https://bolt.eu) airport transfers, café stops, and one curated island day charter.",
           "Photography-Focused Expedition (₹95,000–₹130,000+ / ~$1,120–$1,550+ USD): Flexible morning-light stays near piers or old towns, private longtail boats before tour hours, domestic flights with extra camera luggage, and weather buffer nights."
         ]
       },
       {
         type: "callout",
         calloutType: "tip",
-        title: "OFFICIAL SOURCE CHECK",
-        body: `Confirm current entry fee exemptions or visa rules directly through ${THAI_EMBASSY_VISA} and verify seasonal destination updates via ${TAT_OFFICIAL} before locking non-refundable flights.`
+        title: "LIVE FLIGHT, ENTRY FEE & TAX CHECK",
+        body: `Before locking non-refundable bookings, check whether visa fees or exemption rules currently apply via ${THAI_EMBASSY_VISA} and verify seasonal airport/hotel tariffs—airline baggage and island boat transfers move your total far more than street meals.`
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Andaman coast longtail boats — morning private charters cost more upfront than group tours but double photographic light quality."
       },
       {
@@ -106,7 +106,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg/960px-Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg",
     excerpt: "Essential pre-flight checklist for Indian travellers entering Thailand, covering passport rules, visa or exemption verification, and TDAC digital arrival steps.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -114,9 +114,9 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Verify Rules Before Every Departure",
     introHook: "Thailand updates entry policies, permitted stay durations, and digital arrival formalities periodically—never rely on outdated social media reels or assume any exemption is permanent. Checking official government portals 72 hours before boarding protects your trip.",
     highlights: [
-      "Verify current visa or exemption eligibility for Indian ordinary passport holders through the Thai Embassy New Delhi.",
-      "Review Thailand Digital Arrival Card (TDAC) instructions with the Thailand Immigration Bureau ahead of check-in.",
-      "Carry offline copies of onward flights, accommodation bookings, proof of funds, and medical travel insurance."
+      `Verify current visa or exemption eligibility for Indian ordinary passport holders through the ${THAI_EMBASSY_VISA}.`,
+      `Review Thailand Digital Arrival Card (TDAC) instructions with the ${THAI_TDAC} ahead of check-in.`,
+      "Carry offline copies of onward flights, accommodation bookings, proof of funds, and [travel medical insurance](/thailand-travel-insurance-guide)."
     ],
     tableOfContents: [
       { id: "official-verification", title: "Visa vs. Exemption: Check Official Sources" },
@@ -147,7 +147,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Keep printed and offline PDF copies of your passport bio page, onward itinerary, and hotel confirmations handy at border counters."
       },
       {
@@ -166,9 +166,9 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     ],
     quickStats: {
       estimatedBudget: "Varies by visa type or exemption notice (check official fee table)",
-      idealDuration: "Confirm permitted days on Thai Embassy New Delhi portal before booking",
+      idealDuration: `Confirm permitted days on ${THAI_EMBASSY_VISA} before booking`,
       bestMonths: "Year-round entry; check 7–14 days prior to flight",
-      routeAccess: "Major international airports (BKK, DMK, HKT, CNX) & authorized borders",
+      routeAccess: `Official [TDAC Portal](https://tdac.immigration.go.th) & international airports (BKK, DMK, HKT, CNX)`,
       keyGear: "Passport pouch, printed backup folder, offline cloud/phone PDFs"
     },
     closingQuestion: "Do you prefer keeping printed paper folders for border control or relying purely on offline phone PDFs?"
@@ -183,71 +183,108 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
-    excerpt: "How Indian travellers should evaluate Thailand travel insurance policies: medical evacuation, scooter exclusions, baggage rules, and camera gear coverage.",
+    img: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+    excerpt: "Practical Thailand travel insurance guide from India: ~₹800 quotes for 7–10 days (Bajaj, Tata AIG, HDFC), deductibles, inclusions, exclusions, and policy T&Cs.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
-    introSectionTitle: "Reading Policy Fine Print Before You Fly",
-    introHook: "Hospital bills for tropical dehydration, coral cuts, or road accidents in Thailand can quickly surpass your entire trip budget. Rather than chasing the cheapest premium, focus on matching medical limits and activity exclusions to your real itinerary.",
+    introSectionTitle: "How to Choose the Right Thailand Travel Insurance Policy",
+    introHook: "A single emergency hospital visit in Thailand can easily cost far more than your flights and hotels combined. You do not need an overpriced plan—just pick a reliable policy from an established Indian insurer, check the deductible, read what is included and excluded, and keep your soft copy ready before you board.",
     highlights: [
-      "Prioritize high overseas emergency medical cover, cashless hospitalization support, and medical evacuation.",
-      "Inspect exclusions carefully: two-wheeler riding without an IDP, water sports, and pre-existing medical conditions.",
-      "Document camera bodies, lenses, and laptops with serial numbers and purchase invoices before leaving India."
+      "A 7–10 day Thailand policy from [Bajaj Allianz](https://www.bajajallianz.com), [Tata AIG](https://www.tataaig.com), or [HDFC ERGO](https://www.hdfcergo.com) typically costs around ₹800 INR when compared on [Policybazaar](https://www.policybazaar.com) (not sponsored — just what I mostly use).",
+      "Buy your policy at least 24 hours before your flight, check the deductible amount carefully, and read the full Terms & Conditions PDF before paying.",
+      "Review every inclusion and exclusion line by line and save an offline soft copy of the policy certificate and emergency helpline numbers on your phone."
     ],
     tableOfContents: [
-      { id: "core-coverage", title: "What a Useful Policy Should Cover" },
-      { id: "exclusions-watch", title: "Common Exclusions That Void Claims" },
-      { id: "camera-gear-cover", title: "Protecting Photography & Electronics Gear" },
+      { id: "approximate-cost-insurers", title: "Approx Quote (₹800) & Trusted Insurers" },
+      { id: "buy-24-hours-before", title: "Buy at Least 24 Hours Before Your Flight" },
+      { id: "check-deductible", title: "Check the Deductible Before Picking a Plan" },
+      { id: "policy-includes", title: "What Your Travel Insurance Includes" },
+      { id: "policy-excludes", title: "What Your Travel Insurance Excludes" },
+      { id: "terms-and-soft-copy", title: "Read Terms & Conditions & Keep a Soft Copy" },
       { id: "logistics-stats", title: "Insurance Prep Quick Stats" }
     ],
     sections: [
       {
         type: "text",
-        id: "core-coverage",
-        title: "What a Useful Policy Should Cover",
-        subtitle: "Medical, Evacuation & Trip Disruption",
-        body: `While ${TAT_OFFICIAL} provides destination guidance and visitor safety advisories, policy terms must always be verified directly with your licensed insurer. Look for robust inpatient and outpatient medical coverage, emergency medical evacuation/repatriation, trip delay or curtailment, and checked baggage delay.`
+        id: "approximate-cost-insurers",
+        title: "Approx Quote (~₹800 INR for 7–10 Days) & Trusted Insurers",
+        subtitle: "Comparing Bajaj Allianz, Tata AIG & HDFC ERGO via Policybazaar",
+        body: "For a standard 7 to 10 day Thailand trip from India, a solid travel insurance policy typically costs approximately ₹800 INR per traveller, depending on your age and medical sum insured. Reputed Indian insurers such as [Bajaj Allianz](https://www.bajajallianz.com), [Tata AIG](https://www.tataaig.com), and [HDFC ERGO](https://www.hdfcergo.com) all offer reliable Thailand plans in this price bracket. I mostly use [Policybazaar](https://www.policybazaar.com) to compare medical limits, deductibles, and policy wordings side by side before buying (not sponsored—just the platform I personally use for quick comparisons)."
+      },
+      {
+        type: "callout",
+        calloutType: "tip",
+        title: "TRANSPARENCY & QUOTE NOTE (NOT SPONSORED)",
+        body: "Mentioning [Policybazaar](https://www.policybazaar.com), [Bajaj Allianz](https://www.bajajallianz.com), [Tata AIG](https://www.tataaig.com), and [HDFC ERGO](https://www.hdfcergo.com) is not sponsored. Always verify the live quote for your exact travel dates, age, and coverage limit ($50,000 to $100,000+ USD medical cover) directly on the insurer or aggregator checkout page."
+      },
+      {
+        type: "text",
+        id: "buy-24-hours-before",
+        title: "Buy Your Policy at Least 24 Hours Before Your Flight",
+        subtitle: "Avoid Last-Minute Airport Purchases & Coverage Gaps",
+        body: "Do not wait until you reach the airport boarding gate to buy travel insurance. Purchase and download your policy at least 24 hours before your scheduled flight departure from India. Many insurers do not allow policy issuance once you have already departed India, and buying early ensures your trip delay, missed connection, and baggage delay coverage starts cleanly from departure day."
+      },
+      {
+        type: "text",
+        id: "check-deductible",
+        title: "Check the Deductible Before Selecting a Plan",
+        subtitle: "Why the Cheapest Premium Can Cost More During a Claim",
+        body: "Before you click pay, check the deductible (also called policy excess) shown in the policy schedule. A deductible is the fixed initial amount you must pay out of pocket on each claim before the insurer pays the remaining balance. For example, a plan with a $100 USD deductible means you pay the first $100 of a medical bill yourself. Comparing the deductible alongside the premium helps you avoid surprises if you ever file a claim."
       },
       {
         type: "bullet-list",
-        id: "exclusions-watch",
-        title: "Critical Exclusions to Compare Across Insurers",
-        badge: "Policy Audit",
+        id: "policy-includes",
+        title: "What Travel Insurance Typically Includes",
+        badge: "Core Inclusions",
         items: [
-          "Two-Wheeler & Scooter Clauses: Most standard policies void claims if the rider lacks a valid motorcycle licence plus an International Driving Permit (IDP) or wasn't wearing a helmet.",
-          "Adventure & Marine Activities: Snorkeling, scuba diving below certain depths, kayaking, or zip-lining often require an explicit adventure-sports rider.",
-          "Pre-Existing Conditions: Verify waiting periods and acute emergency sub-limits rather than assuming full coverage.",
-          "Alcohol or Reckless Conduct: Injuries involving alcohol or unapproved cliff/trail entry are universally excluded."
+          "Emergency Hospitalization & Medical Expenses: Inpatient hospital stays, doctor consultations, diagnostics, and prescribed medicines for sudden illness or injury in Thailand.",
+          "Cashless Hospital Support & 24/7 Assistance: Direct hospital billing coordination through the insurer's international assistance network when pre-authorized.",
+          "Medical Evacuation & Repatriation: Emergency medical transport to an appropriate facility or back to India if medically necessary.",
+          "Flight Delay & Trip Cancellation: Reimbursement or fixed allowance if your flight is delayed beyond the policy's qualifying hour threshold or cancelled for a covered reason.",
+          "Checked Baggage Delay, Loss & Passport Loss: Compensation for essential purchases on delayed checked bags or emergency passport replacement expenses."
+        ]
+      },
+      {
+        type: "bullet-list",
+        id: "policy-excludes",
+        title: "What Travel Insurance Usually Excludes",
+        badge: "Key Exclusions",
+        items: [
+          "Two-Wheeler Accidents Without Proper Permits: Injuries from riding a scooter or motorbike without a valid Indian motorcycle license plus an International Driving Permit (IDP) or without wearing a helmet are commonly rejected.",
+          "Adventure & Water Sports: Activities like scuba diving, parasailing, jet-skiing, or rock climbing are normally excluded unless you specifically purchase an adventure-sports add-on.",
+          "Pre-Existing Medical Conditions: Ongoing illnesses or conditions existing before your trip are generally excluded except under strict life-threatening emergency clauses—check exact policy wording.",
+          "Alcohol or Reckless Behaviour: Any medical claim resulting from intoxication, substance use, or unlawful acts is strictly excluded.",
+          "Missing Documentation: Claims without itemized hospital bills, medical reports, or airline/police reports (such as a Property Irregularity Report for lost baggage) can be declined."
         ]
       },
       {
         type: "callout",
-        calloutType: "gear",
-        title: "PHOTOGRAPHER'S EQUIPMENT NOTE",
-        body: "Standard baggage limits cap single-item payouts low and often exclude electronics left unattended on beaches or buses. Keep original GST invoices, serial number photos, and check whether high-value camera kits need dedicated gadget coverage."
+        calloutType: "warning",
+        title: "ALWAYS READ THE TERMS & CONDITIONS WORDING",
+        body: "Never rely only on a summary table. Open the full Policy Terms & Conditions PDF before buying to check sub-limits (such as room rent caps, per-ailment medical caps, and claim intimation deadlines—many insurers require notification within 24–48 hours of hospitalization)."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&h=900&q=80",
-        imageCaption: "Recording lens and body serial numbers in an offline cloud note saves crucial hours if you ever file a police or baggage report."
+        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+        imageCaption: "Verify your policy dates, passport number, deductible, and emergency helpline offline before heading to the airport."
       },
       {
         type: "text",
-        id: "camera-gear-cover",
-        title: "Offline Emergency Access",
-        subtitle: "Always Accessible Without Roaming",
-        body: "Save your policy certificate PDF, 24/7 international assistance phone number, and claim helpline offline on your phone and share a copy with a family member back home. Obtain official hospital receipts and itemized discharge notes before leaving any clinic."
+        id: "terms-and-soft-copy",
+        title: "Read Terms & Conditions and Keep an Offline Soft Copy",
+        subtitle: "Instant Access When You Need to File a Claim",
+        body: "Once issued, check that your full name, passport number, date of birth, and trip start/end dates match your passport and flight tickets exactly. Read the Terms & Conditions section on claim procedure so you know when to call the international helpline. Save a soft copy (PDF) of your insurance certificate offline on your phone, keep a copy in email or cloud storage, and send one soft copy to a family member at home so anyone can reach your insurer immediately in an emergency."
       }
     ],
     quickStats: {
-      estimatedBudget: "₹800–₹2,500+ per week depending on age, limits & add-ons (Example)",
-      idealDuration: "Cover full door-to-door window including transit days",
-      bestMonths: "Purchase immediately after booking flights/stays",
-      routeAccess: "Carry digital & printed policy copies alongside passport",
-      keyGear: "Invoice folder, serial number log, waterproof document pouch"
+      estimatedBudget: "~₹800 INR approx. for 7–10 days ([Bajaj Allianz](https://www.bajajallianz.com), [Tata AIG](https://www.tataaig.com), or [HDFC ERGO](https://www.hdfcergo.com))",
+      idealDuration: "Cover full departure-to-return travel dates from India",
+      bestMonths: "Buy at least 24 hours before your international flight",
+      routeAccess: "Compare on [Policybazaar](https://www.policybazaar.com) (not sponsored) & read full T&C PDF",
+      keyGear: "Offline policy soft copy PDF, 24/7 helpline number & family backup"
     },
-    closingQuestion: "Have you checked whether your current travel policy explicitly covers marine activities or scooter riding?"
+    closingQuestion: "Do you always check the deductible and full Terms & Conditions PDF before locking in your ~₹800 Thailand travel insurance policy?"
   },
 
   // 4
@@ -259,17 +296,17 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg",
     excerpt: "Compare Thailand airport SIM counters, city carrier stores, and travel eSIMs by hotspot support, registration rules, and privacy protection.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
     introSectionTitle: "Staying Connected Without Surrendering Your Privacy",
-    introHook: "Reliable mobile data simplifies Grab rides, Google Maps navigation, and digital ticket retrieval across Thailand. Choosing between a physical airport SIM, a city shop, and a pre-installed eSIM comes down to phone compatibility, dual-SIM bank OTPs, and setup convenience.",
+    introHook: "Reliable mobile data simplifies [Grab](https://www.grab.com) rides, [Google Maps](https://maps.google.com) navigation, and digital ticket retrieval across Thailand. Choosing between a physical airport SIM from carriers like [AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), or [TrueMove H](https://www.true.th) and a pre-installed [Airalo](https://www.airalo.com) eSIM comes down to phone compatibility, dual-SIM bank OTPs, and setup convenience.",
     highlights: [
       "Verify that your smartphone is carrier-unlocked and eSIM-compatible before paying for any data plan.",
       "Keep your home Indian SIM active on minimal roaming or safe storage so you don't miss banking OTPs.",
-      "Only register SIM cards at official carrier counters and never surrender your passport to unverified street resellers."
+      "Only register SIM cards at official carrier counters ([AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), [TrueMove H](https://www.true.th)) and never surrender your passport to unverified street resellers."
     ],
     tableOfContents: [
       { id: "sim-vs-esim", title: "Airport Counters vs. City Shops vs. eSIMs" },
@@ -283,7 +320,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "sim-vs-esim",
         title: "Airport Counters vs. City Shops vs. eSIMs",
         subtitle: "Convenience vs. Rate Flexibility",
-        body: `All three options work reliably across major cities covered by ${TAT_OFFICIAL}. Pre-loading an eSIM lets you step off the plane connected, airport carrier booths handle physical installation in minutes for a small convenience premium, and official city mall stores often offer standard local tourist packs with lower overhead.`
+        body: "All three options work reliably across Bangkok, Phuket, Chiang Mai, and major hubs. Pre-loading an [Airalo travel eSIM](https://www.airalo.com) lets you step off the plane connected, airport carrier booths handle physical installation in minutes for a small convenience premium, and official city mall stores from [AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), and [TrueMove H](https://www.true.th) offer standard local tourist packs with clear validity."
       },
       {
         type: "bullet-list",
@@ -291,8 +328,8 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         title: "Choosing the Right Option for Your Workflow",
         badge: "Connectivity Matrix",
         items: [
-          "Travel eSIM: Instant arrival data without swapping tiny plastic trays; double-check if your specific eSIM plan allows tethering/hotspot to a laptop.",
-          "Official Airport Carrier Booths: Ideal if your phone lacks eSIM support; staff configure APN settings immediately and hand back your passport.",
+          "[Travel eSIM (e.g. Airalo)](https://www.airalo.com): Instant arrival data without swapping tiny plastic trays; double-check if your specific eSIM plan allows tethering/hotspot to a laptop.",
+          "Official Airport Carrier Booths: Ideal if your phone lacks eSIM support; staff at [AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), or [TrueMove H](https://www.true.th) configure APN settings immediately and hand back your passport.",
           "Coverage Reality: Avoid expecting uniform 5G everywhere—signal strength fluctuates inside concrete cafés, mountain valleys, and remote Andaman islands."
         ]
       },
@@ -300,11 +337,11 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "warning",
         title: "PRIVACY & SECURITY REMINDER",
-        body: "Thai telecom regulations require ID verification (passport scan) for local physical SIM activation. Complete registration only inside official carrier kiosks or retail flagship stores—never hand your passport over to unverified street kiosks."
+        body: "Thai telecom regulations require ID verification (passport scan) for local physical SIM activation. Complete registration only inside official carrier kiosks or retail flagship stores ([AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), [TrueMove H](https://www.true.th))—never hand your passport over to unverified street kiosks."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Download offline city maps and save your hotel address in both English and Thai script before leaving airport Wi-Fi."
       },
       {
@@ -316,11 +353,11 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       }
     ],
     quickStats: {
-      estimatedBudget: "Varies by data cap & validity (compare dated plans before departure)",
+      estimatedBudget: "Compare dated [AIS](https://www.ais.th), [dtac](https://www.dtac.co.th), [TrueMove H](https://www.true.th) & [Airalo](https://www.airalo.com) plans prior to departure",
       idealDuration: "Match pack validity (7, 15, or 30 days) with return flight",
       bestMonths: "Year-round availability at BKK, DMK, HKT, CNX & city malls",
-      routeAccess: "Verify device unlock status in phone settings prior to travel",
-      keyGear: "SIM ejector pin, labeled zip pouch for home SIM, offline Google Maps"
+      routeAccess: "Official carrier kiosks in arrivals, city malls, or pre-installed [Airalo](https://www.airalo.com) eSIM",
+      keyGear: "SIM ejector pin, labeled zip pouch for home SIM, offline [Google Maps](https://maps.google.com)"
     },
     closingQuestion: "Do you prefer setting up a travel eSIM before flying or picking up a local physical SIM at the airport?"
   },
@@ -334,7 +371,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg/960px-SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg",
     excerpt: "Manage Thai baht, ATM withdrawals, dynamic currency conversion traps, card acceptance, and emergency cash backups smoothly across Thailand.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -358,7 +395,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "cash-vs-cards",
         title: "Where You Need Cash vs. Cards",
         subtitle: "Thai Baht (THB) Day-to-Day Reality",
-        body: `Across regions featured by ${TAT_OFFICIAL}, convenience stores, hotels, and major restaurants take Visa/Mastercard, often with minimum-spend rules. However, island piers, national park counters, tuk-tuks, laundry shops, and hawker stalls expect physical THB notes.`
+        body: "Across Thailand's cities and islands, convenience stores, hotels, and major restaurants take cards—often with minimum-spend thresholds. However, island piers, national park counters, tuk-tuks, laundry shops, and night-market hawker stalls expect physical THB notes (for pre-flight THB cash exchange tips, see our [Money Exchange Guide](/money-exchange-guide-for-indian-travellers))."
       },
       {
         type: "bullet-list",
@@ -379,7 +416,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Small island shops and boat piers operate smoothly when you carry neatly folded 20, 50, and 100 THB notes."
       },
       {
@@ -387,14 +424,14 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "backup-money",
         title: "Carrying Split Funds Safely",
         subtitle: "Redundancy Prevents Ruined Trip Days",
-        body: "Never keep your entire cash stash and both bank cards in a single pocket. Carry one primary card plus day-cash in your sling bag, and store your backup zero-forex card and reserve currency locked securely in your hotel room safe."
+        body: "Never keep your entire cash stash and both bank cards in a single pocket. Carry one primary card plus day-cash exchanged via [Orient Exchange](https://www.orientexchange.in) or licensed Bangkok city booths like [SuperRich Thailand](https://www.superrichthailand.com), and store your backup zero-forex card ([Scapia](https://www.scapia.cards/) / [Niyo](https://goniyo.com/)) locked securely in your hotel room safe."
       }
     ],
     quickStats: {
       estimatedBudget: "Confirm live ATM & forex markups with your issuer before travel",
       idealDuration: "Carry 2–3 days of small THB cash reserve at all times",
       bestMonths: "Year-round; confirm holiday bank hours during Songkran",
-      routeAccess: "Major bank ATMs & licensed airport/city forex counters",
+      routeAccess: "Major bank ATMs & licensed changers like [SuperRich Thailand](https://www.superrichthailand.com) or [Orient Exchange](https://www.orientexchange.in)",
       keyGear: "Two separate debit/forex cards, flat money belt or inner pouch"
     },
     closingQuestion: "Have you ever accidentally clicked 'Charge in Home Currency' at an overseas ATM and noticed the spread afterward?"
@@ -409,7 +446,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bangkok%2C_Chao_Phraya_Express_Boat_%286223565866%29.jpg/960px-Bangkok%2C_Chao_Phraya_Express_Boat_%286223565866%29.jpg",
     excerpt: "Plan Thailand ferry connections reliably around pier check-ins, weather delays, luggage rules, and direct vs. combined bus-ferry tickets.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -433,7 +470,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "ticket-types",
         title: "Direct Ferry vs. Combined Van-and-Ferry Tickets",
         subtitle: "Understand Every Leg Before Checkout",
-        body: `For islands featured by ${TAT_OFFICIAL}, operators sell either pier-only crossings (you arrange your own Grab/taxi to Rassada, Ao Nang, or Ao Thammachat pier) or joint van-plus-ferry packages. Joint tickets simplify solo logistics, while direct pier tickets offer tighter control over departure timing.`
+        body: "Across Thailand's Andaman and Gulf piers, operators sell either pier-only crossings (where you arrange your own [Grab](https://www.grab.com), [Bolt](https://bolt.eu), or taxi to Rassada, Ao Nang, or Ao Thammachat pier) or joint van-plus-ferry packages. Joint tickets simplify solo logistics, while direct pier tickets offer tighter control over departure timing."
       },
       {
         type: "bullet-list",
@@ -443,7 +480,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         items: [
           "Phuket (Rassada Pier) – Koh Phi Phi (Tonsai Pier): Typically ~2 hours by large passenger ferry or ~60 mins by speedboat; seasonal frequencies shift between dry and monsoon months.",
           "Trat Mainland (Ao Thammachat Pier) – Koh Chang: Roll-on car/passenger ferries run frequent daytime crossings (~30–45 mins), stopping around early evening.",
-          "Cancellation Policy Check: Book directly through established ferry operators or reputable booking portals and confirm refund/rebooking terms for rough-sea cancellations."
+          "Cancellation Policy Check: Book directly through established ferry operators or platforms like [12Go Asia](https://12go.asia) and confirm refund/rebooking terms for rough-sea cancellations."
         ]
       },
       {
@@ -454,7 +491,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm morning waters make early boat crossings noticeably smoother than windy mid-afternoon departures."
       },
       {
@@ -470,7 +507,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "Check in 45–60 minutes before scheduled sailing",
       bestMonths: "Nov–Apr (Andaman calm) | Check monsoon timetables May–Oct",
       routeAccess: "Rassada Pier (Phuket), Ao Nang/Klong Jilad (Krabi), Ao Thammachat (Trat)",
-      keyGear: "Waterproof backpack cover, motion-sickness tablets, offline ticket QR"
+      keyGear: "Waterproof backpack cover, doctor-advised motion-sickness remedies, offline ticket QR"
     },
     closingQuestion: "Do you prefer larger stable passenger ferries or faster speedboats when crossing between islands?"
   },
@@ -484,7 +521,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "7 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Isla_Phi_Phi_Lay%2C_Tailandia%2C_2013-08-19%2C_DD_04.JPG/960px-Isla_Phi_Phi_Lay%2C_Tailandia%2C_2013-08-19%2C_DD_04.JPG",
     excerpt: "Design a balanced 7-day Thailand island-hopping itinerary by comparing Andaman vs. Gulf seasons, rest days, weather backups, and reef etiquette.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -530,7 +567,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Limestone karsts sheltered by emerald bays reward patient morning boat departures."
       },
       {
@@ -560,7 +597,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Respectful Thailand temple etiquette and photography guidance covering modest clothing, footwear signs, silent zones, and local staff rules.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -605,7 +642,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Morning courtyard light at Thai wats offers serene architectural framing before mid-day tour groups arrive."
       },
       {
@@ -635,7 +672,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yaowarat_at_night_%2832455695783%29.jpg/960px-Yaowarat_at_night_%2832455695783%29.jpg",
     excerpt: "Practical guide to Thailand night markets covering opening-day checks, cash bills, street food turnover, polite bargaining, and crowd-aware photography.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -659,7 +696,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "timing-and-cash",
         title: "Arrival Timing, Transport & Small Cash",
         subtitle: "First-Hour Calm vs. Peak Crowds",
-        body: `Before heading out to markets highlighted by ${TAT_OFFICIAL}, verify the specific opening days—some famous walking streets run strictly on Fridays, Saturdays, or Sundays rather than every night. Arriving right around dusk (5:30–6:30 PM) lets you eat comfortably and scout layouts before lanes pack tight.`
+        body: "Before heading out to evening walking streets or night markets, verify the specific opening days—some famous markets operate strictly on Fridays, Saturdays, or Sundays rather than every night. Arriving right around dusk (5:30–6:30 PM) lets you eat comfortably and scout layouts before lanes pack tight."
       },
       {
         type: "bullet-list",
@@ -676,11 +713,11 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         type: "callout",
         calloutType: "tip",
         title: "CROWD & BAG AWARENESS",
-        body: "Keep your cross-body sling or camera bag zipped in front of your torso in dense weekend walking streets, and step to the side of lanes when pausing to check Google Maps or swap lenses."
+        body: "Keep your cross-body sling or camera bag zipped in front of your torso in dense weekend walking streets, and step to the side of lanes when pausing to check [Google Maps](https://maps.google.com) or swap lenses."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Warm vendor lanterns and colorful market canopies shine brightest during blue hour shortly after sunset."
       },
       {
@@ -710,7 +747,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Pad_Thai_with_Pork_-_Unithai.jpg/960px-Pad_Thai_with_Pork_-_Unithai.jpg",
     excerpt: "Explore essential Thai dishes for first-time travellers—from pad thai and som tam to regional southern curries—plus spice levels and allergy phrases.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -734,7 +771,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "essential-dishes",
         title: "Six Landmark Dishes in Context",
         subtitle: "Flavors Across Thailand's Regions",
-        body: `Food traditions documented by ${TAT_OFFICIAL} shift dramatically by geography. Bangkok street carts champion wok-tossed balance, Chiang Mai leans toward savory turmeric broths, and southern beaches fire up bold herbal curries.`
+        body: "Thai cooking shifts dramatically by geography—Bangkok street carts champion wok-tossed sweet-sour-spicy balance, Chiang Mai leans toward savory turmeric and herbal broths, and southern beaches fire up punchy coastal coconut curries."
       },
       {
         type: "bullet-list",
@@ -757,7 +794,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Inspect wok cleanliness and opt for stalls cooking fresh batches directly in front of waiting diners."
       },
       {
@@ -794,7 +831,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Railay.jpg/960px-Railay.jpg",
     excerpt: "Balanced Krabi travel guide comparing Krabi Town, Ao Nang, and Railay Beach with sunrise/sunset photo spots, day plans, and rainy-day backups.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -840,7 +877,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Wooden longtail prows framed against Krabi's steep karst walls create classic Andaman compositions at golden hour."
       },
       {
@@ -870,7 +907,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
     excerpt: "Compare Krabi's Four-Island and Hong Islands boat routes, national park fees, seasickness prep, and responsible reef practices without rigid schedules.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -915,7 +952,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm morning lagoons inside the Hong Islands reward travellers who book early longtail crossings."
       },
       {
@@ -945,7 +982,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg",
     excerpt: "Slow Koh Samui travel guide covering how to choose the right beach neighborhood, morning light viewpoints, dining, and rainy-day alternatives.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -990,7 +1027,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Quiet palm-fringed bays along Koh Samui's less-crowded shores offer tranquil early morning walks."
       },
       {
@@ -1020,7 +1057,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ko_Chang%2C_Ko_Chang_District%2C_Trat%2C_Thailand_-_panoramio_%2822%29.jpg/960px-Ko_Chang%2C_Ko_Chang_District%2C_Trat%2C_Thailand_-_panoramio_%2822%29.jpg",
     excerpt: "Slow-paced Koh Chang travel guide covering mainland-to-Trat ferry transfers, beach zones, waterfall hikes, and mountain road safety.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1065,7 +1102,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Calm western coves along Klong Prao and Kai Bae stay peaceful well into late morning."
       },
       {
@@ -1095,7 +1132,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Itineraries",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Templo_Mahathat%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_06.jpg/960px-Templo_Mahathat%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_06.jpg",
     excerpt: "Plan an unhurried Ayutthaya day trip from Bangkok by train or private transfer, with pacing tips, modest temple attire, and official heritage context.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1141,7 +1178,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Arriving shortly after temple opening lets brick silhouettes catch low morning sun without tour bus crowds."
       },
       {
@@ -1171,7 +1208,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "5 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg/960px-Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg",
     excerpt: "Slow walkable Chiang Mai Old City route linking quiet morning temples, shady specialty coffee stops, evening food courts, and respectful photography.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1217,7 +1254,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Carved teak eaves and golden Lanna stupas glow warmly during Chiang Mai's crisp morning hours."
       },
       {
@@ -1247,7 +1284,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_16.jpg/960px-Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_16.jpg",
     excerpt: "Actionable Thailand travel mistakes to avoid—from outdated visa assumptions and forgotten TDAC steps to tight ferry transfers and illegal scooter rides.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1255,7 +1292,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     introSectionTitle: "Distinguishing Costly Mistakes From Personal Preferences",
     introHook: "Choosing Bangkok over Phuket is a travel preference; forgetting arrival forms, underestimating island pier buffers, or riding a scooter uninsured is a preventable mistake. Tightening nine practical habits keeps your trip effortless.",
     highlights: [
-      "Verify live entry notices on the Thai Embassy and TDAC Immigration portals before every flight.",
+      "Verify live entry notices on the [Thai Embassy](https://newdelhi.thaiembassy.org/en/page/visa) and [TDAC Immigration](https://tdac.immigration.go.th) portals before every flight.",
       "Leave flexible room nights and generous boat-to-airport buffers instead of locking rigid back-to-back chains.",
       "Never ride scooters without an International Driving Permit (motorcycle class), helmet, and matching insurance."
     ],
@@ -1271,34 +1308,33 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "entry-and-transit-errors",
         title: "Entry, TDAC & Transit Timing Mistakes",
         subtitle: "Check Official Rules Before Leaving Home",
-        body: `Assuming rules stay static leads to denied boarding or border stress. Always confirm current visa or exemption conditions at ${THAI_EMBASSY_VISA} and complete digital arrival steps per ${THAI_TDAC}, while verifying regional updates through ${TAT_OFFICIAL}.`
+        body: `Assuming rules stay static leads to denied boarding, border stress, or unexpected legal fines. Confirm current visa conditions via ${THAI_EMBASSY_VISA}, submit your free pre-arrival declaration on the [Official TDAC Portal](https://tdac.immigration.go.th) (manual at ${THAI_TDAC}), and verify official advisories via ${TAT_OFFICIAL}.`
       },
       {
         type: "bullet-list",
         id: "money-and-safety-errors",
-        title: "Nine Preventable Mistakes to Cross Off Your List",
+        title: "Key Travel & Legal Pitfalls to Cross Off Your List",
         badge: "Action Checklist",
         items: [
-          "1. Assuming entry rules never change: Re-check embassy & TDAC guidance 72 hours pre-flight.",
-          "2. Underestimating transfer time: Phuket cross-island traffic and boat piers add 1–2 hours fast.",
-          "3. Over-booking every night upfront: Leave wiggle room for weather or finding a beach you love.",
-          "4. Carrying zero THB cash: Street stalls, piers, and national park booths regularly reject cards.",
-          "5. Ignoring mid-day tropical heat: Hydrate steadily and schedule climbs early.",
-          "6. Riding scooters illegally: No valid motorcycle IDP + helmet voids insurance and invites police fines.",
-          "7. Trusting unverified pier touts: Book tours/ferries through established platforms or official counters.",
-          "8. Disrespecting temple dress or quiet zones: Carry a light modest layer in your daypack.",
-          "9. Stacking same-day ferry-to-international-flight connections: Always sleep near the airport pre-flight."
+          "1. Assuming entry rules never change: Re-check [Thai Embassy](https://newdelhi.thaiembassy.org/en/page/visa) & [TDAC](https://tdac.immigration.go.th) guidance 72 hours pre-flight.",
+          "2. Bringing e-cigarettes or vapes into Thailand: Vaping devices, e-liquids, and possession or import of e-cigarettes are illegal in Thailand and risk steep fines or detention—leave them at home.",
+          "3. Carrying cannabis across borders or breaking local rules: Thailand tightly regulates cannabis to medical rules and strictly bans importing/exporting any cannabis or narcotic products across borders—severe penalties apply.",
+          "4. Disrespecting royal symbols or sacred images: Under Thai law, show deep respect toward depictions of the Thai Royal Family (even on Thai banknotes) and Buddhist relics.",
+          "5. Riding scooters illegally: A car-only license is invalid; riding without a valid home motorcycle license, matching Class-A IDP, and helmet voids [travel insurance](/thailand-travel-insurance-guide) and invites heavy police fines.",
+          "6. Underestimating transfers & ferry-to-flight risks: Leave generous piers-to-airport buffers and never catch an international flight the same morning as a coastal boat crossing.",
+          "7. Trusting unverified pier or jet-ski touts: Book tours and ferries through established platforms like [12Go Asia](https://12go.asia) or [Klook](https://www.klook.com) and inspect rental equipment thoroughly on video.",
+          "8. Carrying zero THB cash & ignoring heat: Street stalls, piers, and national park gates require physical THB notes—hydrating steadily keeps daytime outings safe."
         ]
       },
       {
         type: "callout",
         calloutType: "warning",
-        title: "CHECK TOUR CREDENTIALS",
-        body: "If a street booth offers half-price speedboat or National Park trips with vague pier instructions, walk away. Reputable operators publish clear departure piers, safety gear, and whether park fees are included."
+        title: "LOCAL LAWS, VAPE BAN & TOUR CREDENTIALS",
+        body: "Do not pack vapes/e-cigarettes in checked or cabin luggage, never carry restricted medications without original prescriptions, and walk away from street booths offering cut-rate speedboat or National Park trips with vague pier terms."
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Leaving an open afternoon in your coastal itinerary turns sudden weather shifts into effortless café or beach walks."
       },
       {
@@ -1328,13 +1364,13 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wat_Phra_That_Doi_Suthep%2C_Golden_Buddha%2C_Doi_Suthep%2C_Thailand.jpg/960px-Wat_Phra_That_Doi_Suthep%2C_Golden_Buddha%2C_Doi_Suthep%2C_Thailand.jpg",
     excerpt: "Practical Thailand solo travel guide covering first-night arrival planning, safe transport, split funds, social stays, and solo camera gear safety.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
     authorBio: AUTHOR_BIO,
     introSectionTitle: "Confident, Practical Solo Travel Across Thailand",
-    introHook: "Thailand's warm hospitality, reliable Grab/rail networks, and lively café culture make it one of Asia's most welcoming solo destinations. Good arrival habits and quiet situational awareness keep solo logistics calm rather than stressful.",
+    introHook: "Thailand's warm hospitality, reliable [Grab](https://www.grab.com)/rail networks, and lively café culture make it one of Asia's most welcoming solo destinations. Good arrival habits and quiet situational awareness keep solo logistics calm rather than stressful.",
     highlights: [
       "Pre-book your first 2 nights near well-lit transit hubs and arrange verified airport pickup for late landings.",
       "Protect camera gear during solo shoots by using low-key cross-body bags and staying clear of isolated dusk alleys.",
@@ -1352,7 +1388,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "first-night-plan",
         title: "Manageable Routes & Arrival-Night Prep",
         subtitle: "Start Smooth on Day One",
-        body: `Pick a clean, straightforward solo corridor—such as Bangkok + Chiang Mai, or Phuket + Krabi—using destination resources from ${TAT_OFFICIAL}. Reserve your first two nights ahead of arrival, read recent guest reviews focusing on lighting and front-desk hours, and keep your phone charged for airport navigation.`
+        body: `Pick a clean, straightforward solo corridor—such as Bangkok + Chiang Mai, or Phuket + Krabi—using destination resources from ${TAT_OFFICIAL}. Reserve your first two nights ahead on [Booking.com](https://www.booking.com) or [Agoda](https://www.agoda.com), read recent guest reviews focusing on lighting and front-desk hours, and keep your phone charged for airport navigation.`
       },
       {
         type: "bullet-list",
@@ -1360,7 +1396,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         title: "Practical Solo Travel Framework",
         badge: "Solo Checklist",
         items: [
-          "Reputable Transport: Prefer Airport Rail Link, BTS/MRT trains, Grab, or Bolt where license plates and fares stay logged in-app.",
+          "Reputable Transport: Prefer Airport Rail Link, [BTS Skytrain](https://www.bts.co.th/eng/index.html)/MRT trains, [Grab](https://www.grab.com), or [Bolt](https://bolt.eu) where license plates and fares stay logged in-app.",
           "Social Yet Restful Stays: Choose boutique guesthouses or private rooms inside social hostels so you can meet travellers at breakfast while sleeping securely.",
           "Split Money & Share Plans: Store a backup bank card and emergency cash separate from your day wallet, and share accommodation check-ins with family back home.",
           "Verify Emergency Contacts: Confirm official Tourist Police (e.g., 1155) and embassy helplines on current government pages prior to departure."
@@ -1374,7 +1410,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Solo mornings offer complete creative freedom to linger for sunrise light without rushing travel companions."
       },
       {
@@ -1389,7 +1425,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       estimatedBudget: "Moderate solo budgets; single private rooms add slight stay cost vs split twins",
       idealDuration: "7 to 14 Days",
       bestMonths: "November – March for effortless outdoor transit",
-      routeAccess: "Major airports into BTS/MRT/Grab-connected city hubs",
+      routeAccess: "Major airports into [BTS Skytrain](https://www.bts.co.th/eng/index.html) / MRT / [Grab](https://www.grab.com)-connected city hubs",
       keyGear: "Cross-body camera sling, 10,000mAh power bank, doorstop/lock check, split cards"
     },
     closingQuestion: "What is your number-one comfort habit when touching down alone in a new country?"
@@ -1404,7 +1440,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Travel Tips",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Monsoon_%2836877269620%29.jpg/960px-Monsoon_%2836877269620%29.jpg",
     excerpt: "Realistic Thailand green-season guide explaining regional monsoon timing, brief tropical downpours vs. dry mornings, gear waterproofing, and lush landscapes.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1414,7 +1450,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     highlights: [
       "Separate regional patterns: Andaman storms peak differently than lower Gulf islands like Koh Samui or Koh Tao.",
       "Embrace flexible bookings, lush emerald rice fields, lower hotel tariffs, and dramatic post-rain skies.",
-      "Waterproof camera gear properly and keep ferry-disruption buffer days before checking regional meteorological updates."
+      "Waterproof camera gear properly and keep ferry-disruption buffer days after checking [Thai Meteorological Department](https://www.tmd.go.th) forecasts."
     ],
     tableOfContents: [
       { id: "regional-patterns", title: "Why Rainy Season Differs by Coast & Region" },
@@ -1428,7 +1464,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "regional-patterns",
         title: "Why Rainy Season Differs by Coast & Region",
         subtitle: "Check Official Meteorological Forecasts by Province",
-        body: `Don't treat Thailand under one single calendar block. Regional guidance via ${TAT_OFFICIAL} notes that southwest monsoons bring heavier afternoon showers to Phuket, Krabi, and Bangkok roughly May–October, while the lower Gulf (Samui, Phangan, Tao) peaks noticeably later around October–December. Always verify current provincial forecasts via Thailand's meteorological office before departing.`
+        body: "Don't treat Thailand under one single calendar block. Southwest monsoons bring heavier afternoon showers to Phuket, Krabi, and Bangkok roughly May–October, while the lower Gulf (Samui, Phangan, Tao) peaks noticeably later around October–December. Always verify live provincial forecasts via the [Thai Meteorological Department (tmd.go.th)](https://www.tmd.go.th) before departing."
       },
       {
         type: "bullet-list",
@@ -1450,7 +1486,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Moody monsoon skies and misty limestone ridges transform popular coastal viewpoints into serene scenes."
       },
       {
@@ -1480,7 +1516,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
     tag: "Photography",
     read: "6 Min Read",
     date: CHECKED_DATE,
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sunset_at_Promthep_cape%2C_Phuket_island%2C_Thailand_%2833471076460%29.jpg/960px-Sunset_at_Promthep_cape%2C_Phuket_island%2C_Thailand_%2833471076460%29.jpg",
     excerpt: "Field workflow for Thailand beach photography: shielding lenses from salt spray, exposing bright surf, foreground framing, consent, and sensor care.",
     author: AUTHOR,
     authorRole: AUTHOR_ROLE,
@@ -1504,7 +1540,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
         id: "salt-and-sand-care",
         title: "Protecting Cameras & Phones from Salt & Sand",
         subtitle: "Compact Field Workflow",
-        body: `Across pristine beaches promoted by ${TAT_OFFICIAL}, humidity and salt mist coat glass within minutes of sunrise walks. Fit a protective clear/circular polarizer filter before stepping onto the sand, avoid swapping lenses on windy shorelines, and pack gear inside zip-sealed dry bags during wet boat hops.`
+        body: "Across Thailand's tropical coastlines, humidity and salt mist coat lenses within minutes of sunrise walks. Fit a protective clear/circular polarizer filter before stepping onto the sand, avoid swapping lenses on windy shorelines, and pack gear inside zip-sealed dry bags during wet boat hops."
       },
       {
         type: "bullet-list",
@@ -1515,6 +1551,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
           "Soft Golden Windows: Arrive 25 minutes before sunrise or 45 minutes before sunset; harsh 1:00 PM light washes out turquoise water unless framed straight down from cliffs.",
           "Protect Highlights: Dial -0.3 to -0.7 EV exposure compensation (or tap down highlights on smartphones) to hold texture inside breaking white surf.",
           "Coastal Foregrounds: Anchor wide angles with wet tidal reflections, curving coconut palm trunks, or resting longtail boat prows.",
+          "Drone & National Park Rules: Never fly a drone over Thai National Parks without specific park approval or anywhere in Thailand without mandatory CAAT and NBTC registration.",
           "Ethical Portraits: Include identifiable people in your frame only after smiling and obtaining clear consent; avoid intrusive telephoto candids of sunbathers."
         ]
       },
@@ -1526,7 +1563,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       },
       {
         type: "image",
-        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80",
+        imageUrl: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
         imageCaption: "Dialing exposure down slightly preserves deep emerald shadows beneath sunlit tropical cliff faces."
       },
       {
@@ -1545,5 +1582,107 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       keyGear: "CPL filter, rocket blower, dry bag, sealed spare battery pouch, lens cloth"
     },
     closingQuestion: "Do you prefer shooting shoreline panoramas with a wide 24mm lens or framing close coastal details?"
+  },
+
+  // 21
+  {
+    id: "how-to-get-from-bangkok-to-koh-chang",
+    rootSlug: true,
+    title: "How to Get from Bangkok to Koh Chang: Buses, Flights, Ferries & Costs",
+    seoTitle: "How to Get from Bangkok to Koh Chang: Bus, Flight & Ferry",
+    tag: "Itineraries",
+    read: "6 Min Read",
+    date: "Nov 16, 2026",
+    img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ferry_to_Koh_Chang_%283693074459%29.jpg/960px-Ferry_to_Koh_Chang_%283693074459%29.jpg",
+    excerpt: "Step-by-step guide on how to get from Bangkok to Koh Chang by bus, minivan, Suvarnabhumi transfer, Trat flight (TDX), and Ao Thammachat ferry with real fares.",
+    author: AUTHOR,
+    authorRole: AUTHOR_ROLE,
+    authorBio: AUTHOR_BIO,
+    introSectionTitle: "Comparing Every Route from Bangkok to Koh Chang",
+    introHook: "Traveling from Bangkok to Koh Chang covers roughly 315 kilometers southeast to Trat Province before a 30-to-45-minute car ferry crosses to the island. Whether you board an affordable public coach from Ekkamai, catch a direct van from Suvarnabhumi Airport, or fly into Trat (TDX), timing the final pier connection is the key to an effortless arrival.",
+    highlights: [
+      "Direct Bus 999 coaches from Bangkok's Ekkamai Terminal and Suvarnabhumi Airport (BKK) drop passengers directly at the Trat ferry piers for budget-friendly fares.",
+      "Flying into Trat Airport (TDX) cuts transit time in half (~3 hours door-to-door), provided you pair the flight with a scheduled airport-to-hotel van.",
+      "Most roll-on mainland ferries at Ao Thammachat Pier stop sailing around 18:30–19:00, so avoid leaving Bangkok after midday."
+    ],
+    tableOfContents: [
+      { id: "route-comparison", title: "Bangkok to Koh Chang Route Options Compared" },
+      { id: "bus-van-routes", title: "Option 1: Bus & Minivan from Ekkamai, Mo Chit & Suvarnabhumi" },
+      { id: "flight-and-private", title: "Option 2: Flights to Trat (TDX) & Private Car Transfers" },
+      { id: "ferry-piers-island", title: "Ferry Piers (Ao Thammachat vs. Centrepoint) & Island Songthaews" },
+      { id: "timing-return-tips", title: "Cutoff Times, Luggage Rules & Smooth Return Planning" },
+      { id: "logistics-stats", title: "Bangkok to Koh Chang Quick Stats" }
+    ],
+    sections: [
+      {
+        type: "text",
+        id: "route-comparison",
+        title: "Bangkok to Koh Chang Route Options Compared",
+        subtitle: "Pick the Best Transfer for Your Budget & Flight Arrival Time",
+        body: `Koh Chang has no airport of its own, so every journey passes through coastal Trat Province on Thailand's eastern Gulf mainland. Travel resources published by ${TAT_OFFICIAL} and local operators break transfers into four straightforward options depending on whether you are starting from downtown Bangkok, landing at Suvarnabhumi (BKK), or prioritizing speed over cost.`
+      },
+      {
+        type: "bullet-list",
+        id: "bus-van-routes",
+        title: "Option 1: Direct Buses & Airport Shuttle Vans (Best Value)",
+        badge: "Overland Transit",
+        items: [
+          "Ekkamai (Eastern Bus Terminal) Coach 999 / Cherdchai Tour: Reach Ekkamai [BTS Skytrain](https://www.bts.co.th/eng/index.html) Station (Exit 2) and walk 2 minutes to the terminal. Direct morning [Transport Co. (Bus 999)](https://home.transport.co.th/) departures (typically ~07:45 and ~09:45, verify live window schedules) run straight to Laem Ngop / Centrepoint or Ao Thammachat Pier in ~5 to 5.5 hours.",
+          "Suvarnabhumi Airport (BKK) Direct Bus & Van (Level 1, Gate 8): Ideal if landing early morning. Official [Transport Co. (Bus 392)](https://home.transport.co.th/) and joint operators run combined bus-plus-ferry-plus-hotel transfers directly from BKK airport in roughly 5 to 6 hours without heading into central Bangkok traffic.",
+          "Mo Chit 2 (Northern Bus Terminal) & Khao San Joint Vans: Frequent coaches and 12-seat minivans depart throughout the morning, though travellers carrying large backpacks or hard camera cases usually prefer full-size coaches over tighter minivans.",
+          "Online Combinable Operators ([12Go Asia](https://12go.asia) / Joint Ferry-Coach Counters): Sell all-in-one tickets covering AC coach, ferry crossing, and hotel drop-off on Koh Chang's west-coast beaches."
+        ]
+      },
+      {
+        type: "bullet-list",
+        id: "flight-and-private",
+        title: "Option 2: Flying to Trat (TDX) or Booking a Private Car",
+        badge: "Fastest & Door-to-Door",
+        items: [
+          "Fly Bangkok (BKK) to Trat Airport (TDX): [Bangkok Airways](https://www.bangkokair.com) operates short 55-minute flights directly into tiny Trat Airport. From TDX, shared shuttle minivans wait outside arrivals to carry passengers onto the ferry and straight to Koh Chang west-coast hotels in ~90 minutes total.",
+          "Private Taxi / SUV from Bangkok or BKK Airport: Best for families, photography crews with tripods, or groups of 3–4 travelers splitting costs. Travel takes 4 to 4.5 hours on Highway 344/3 straight onto the ferry ramp, letting you stop for coffee or reach the pier on your own schedule.",
+          "Budget Comparison (Observed Sample Ranges): Public bus + ferry typically totals ~320–450 THB (~₹800–₹1,100); combined airport bus-ferry-hotel packages run ~600–900 THB; private sedans average ~3,800–5,000 THB per car plus ferry fees; TDX flights typically cost ~2,500–4,500+ THB one-way depending on season."
+        ]
+      },
+      {
+        type: "callout",
+        calloutType: "warning",
+        title: "DON'T MISS THE LAST MAINLAND FERRY",
+        body: "Mainland vehicle and passenger ferries from Trat to Koh Chang typically run their final departures between 18:30 and 19:00. If your flight lands in Bangkok after 12:30 PM, don't gamble on same-day overland transit—spend a relaxed night in Bangkok or Trat Town and cross on the first morning boat."
+      },
+      {
+        type: "image",
+        imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&h=900&q=80&fm=webp",
+        imageCaption: "Arriving at Trat's Ao Thammachat Pier before mid-afternoon guarantees smooth open-deck crossings onto Koh Chang."
+      },
+      {
+        type: "text",
+        id: "ferry-piers-island",
+        title: "Ferry Piers (Ao Thammachat vs. Centrepoint) & Island Songthaews",
+        subtitle: "What Happens Once You Reach Trat & Step Off the Boat",
+        body: "Two main piers connect Trat mainland with northern Koh Chang: Ao Thammachat Pier (the faster ~30-minute roll-on ferry, sailing roughly every 45 minutes into Ao Sapparot Pier) and Centrepoint Pier (about 45–60 minutes crossing). Once your ferry docks on Koh Chang, white shared pickup taxis (songthaews) line the pier exit with fixed per-person fares based on zone—expect roughly 50–80 THB to White Sand Beach, 80–100 THB to Klong Prao or Kai Bae, and 120–150 THB down to Lonely Beach or Bang Bao."
+      },
+      {
+        type: "callout",
+        calloutType: "tip",
+        title: "CONTINUE PLANNING YOUR KOH CHANG & FERRY LOGISTICS",
+        body: "Pair this route plan with our full [Koh Chang Travel Guide](/koh-chang-travel-guide) for beach bases and waterfall trails, review pier rules inside the [Thailand Ferry Booking Guide](/thailand-ferry-booking-guide), or fit the island into our [7-Day Bangkok, Pattaya & Koh Chang Circuit](/blog/thailand-bangkok-pattaya-koh-chang). Always check live bus schedules via [Thailand Transport Co. (Bus 999)](https://home.transport.co.th/) before morning departures."
+      },
+      {
+        type: "text",
+        id: "timing-return-tips",
+        title: "Cutoff Times, Luggage Rules & Smooth Return Planning",
+        subtitle: "Stress-Free Return Transfers Back to Bangkok",
+        body: "On your return journey to Bangkok, book an afternoon coach or shared hotel-pickup van departing Koh Chang before 11:00 AM if you have a same-night departure from Suvarnabhumi (BKK) or Don Mueang (DMK). Better yet, keep a one-night Bangkok buffer before international flights so weekend highway traffic near Chonburi or monsoon ferry delays never jeopardize check-in."
+      }
+    ],
+    quickStats: {
+      estimatedBudget: "320–450 THB (Public Bus + Ferry) | 600–900 THB (Airport Bundle) | 3,800–5,000 THB (Private Car)",
+      idealDuration: "5.5 to 7 Hours door-to-door overland | ~3 Hours via Trat Airport (TDX) flight",
+      bestMonths: "November – April (Smooth sea crossings & minimal highway rain delays)",
+      routeAccess: "Ekkamai Terminal / Suvarnabhumi (BKK) Gate 8 / TDX Airport → Ao Thammachat Pier → Koh Chang",
+      keyGear: "Small Thai Baht cash notes for ferry & songthaew, light sweater for chilled AC coaches, dry bag cover"
+    },
+    closingQuestion: "Which way do you prefer reaching Koh Chang from Bangkok—the morning Ekkamai coach, direct Suvarnabhumi van, or the quick hop into Trat Airport?"
   }
 ];

@@ -414,9 +414,9 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
     planningChecklist: [
       { timeframe: "2 months out", action: "Book boutique Portuguese heritage stay in Fontainhas (Panaji) or tranquil beachfront villa in South Goa" },
       { timeframe: "1 month", action: "Reserve tables at celebrated heritage culinary spots (Mum's Kitchen, Gunpowder, Martin's Corner, Cavatina)" },
-      { timeframe: "2 weeks", action: "Arrange reliable self-drive car or scooter rental from a verified provider with proper commercial insurance" },
+      { timeframe: "2 weeks", action: "Arrange reliable self-drive car or scooter rental from a licensed commercial operator (verify yellow-on-black commercial plates and insurance)" },
       { timeframe: "1 week", action: "Download GoaMiles app for regulated taxi services; plan morning walks through Old Goa churches" },
-      { timeframe: "On arrival", action: "Coordinate car pickup at Mopa (GOX) or Dabolim (GOI) airport; pick up a local craft beer or Feni bottle" }
+      { timeframe: "On arrival", action: "Coordinate car pickup at Mopa (GOX) or Dabolim (GOI) airport; confirm Goa two-wheeler license, helmet, and commercial rental documents" }
     ],
     culturalEtiquette: [
       "Wear swimsuits and bikini wear strictly on beaches and pool decks—cover up with shirts/dresses when walking through towns and markets.",
@@ -428,7 +428,7 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
     practicalTips: [
       "Split your trip: stay 2 days in North Goa (Anjuna/Assagao) for food and energy, then 3 days in South Goa (Agonda/Palolem) for serene peace.",
       "Explore the Latin Quarter of Fontainhas at 7:30 AM for breathtaking photography of pastel heritage homes before cars clog the lanes.",
-      "Rent a self-drive hatchback instead of a scooter if traveling with luggage or covering long highway distances between North and South Goa.",
+      "Only rent self-drive scooters or cars carrying legal yellow-on-black commercial plates alongside a valid license and helmet (private white-plate rentals are illegal in Goa).",
       "Avoid beach touts selling overpriced counterfeit water sports; book directly with certified operators on Calangute, Baga, or Grand Island."
     ]
   },
@@ -450,14 +450,14 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Footwear", items: "Comfortable walking shoes, slip-on sandals for temples, water shoes for Ninh Binh boat tours" },
       { category: "Weather & Sun", items: "Reef-safe sunscreen SPF 50+, wide-brim sun hat, UV polarized sunglasses, compact umbrella" },
       { category: "Tech & Gear", items: "Type A/C universal power adapter, 20,000mAh power bank, 10L dry bag for boat tours, phone strap" },
-      { category: "Health", items: "Activated charcoal, motion sickness tablets (for Ha Long cruise & sleeper trains), mosquito spray" }
+      { category: "Health", items: "Activated charcoal, doctor-advised motion-sickness tablets in original strips (for Ha Long cruise & sleeper trains), mosquito spray" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book 2D1N Lan Ha / Ha Long Bay luxury cruise, and reserve domestic flights (HCMC -> Da Nang -> Hanoi)" },
-      { timeframe: "6–8 weeks", action: "Apply for Vietnam 90-day multi-entry e-Visa through the official Vietnamese Immigration portal" },
+      { timeframe: "6–8 weeks", action: "Apply for Vietnam 90-day multi-entry e-Visa through the official [Vietnam Immigration portal](https://evisa.gov.vn/)" },
       { timeframe: "1 month", action: "Book private day excursion to Trang An / Tam Coc in Ninh Binh and custom tailoring in Hoi An" },
-      { timeframe: "2 weeks", action: "Download Grab, Google Translate (Vietnamese offline), and 12Go Asia for bus/train booking verification" },
-      { timeframe: "On arrival", action: "Activate Viettel unlimited 4G/5G eSIM at Tan Son Nhat (SGN) or Noi Bai (HAN) Airport; withdraw VND cash" }
+      { timeframe: "2 weeks", action: "Download [Grab](https://www.grab.com), Google Translate (Vietnamese offline), and [12Go Asia](https://12go.asia) for bus/train booking verification" },
+      { timeframe: "On arrival", action: "Activate [Viettel](https://vietteltelecom.vn) 4G/5G SIM/eSIM at Tan Son Nhat (SGN) or Noi Bai (HAN) Airport; withdraw VND cash" }
     ],
     culturalEtiquette: [
       "Always remove your footwear before entering Vietnamese homes, pagoda sanctums, and traditional tatami-style restaurants.",
@@ -467,10 +467,10 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       "Bargain with a friendly smile at local night markets; accept final agreed prices graciously."
     ],
     practicalTips: [
-      "Use the Grab app for transparent, metered rides on GrabCar and GrabBike; avoid unmetered street taxis waiting outside airports.",
+      "Use [Grab](https://www.grab.com) or licensed metered taxis instead of self-riding motorbikes (Vietnam requires an accepted 1968-Convention motorcycle IDP/local license, making tourist scooter rentals uninsured and illegal for most visitors).",
       "Always carry cash in small denominations (10k, 20k, 50k, 100k VND)—street vendors, boat rowers, and coffee shops do not take cards.",
-      "When crossing chaotic scooter-filled intersections in Hanoi or Saigon, maintain a steady, predictable forward pace.",
-      "Try local coffee varieties: Egg Coffee (Hanoi), Salt Coffee (Hue), and Coconut Coffee (Cộng Cà Phê across all major cities)."
+      "When crossing busy scooter-filled intersections in Hanoi or Saigon, maintain a steady, predictable forward pace.",
+      "Try local coffee varieties: Egg Coffee (Hanoi), Salt Coffee (Hue), and Coconut Coffee (Cộng Cà Phê across major cities)."
     ]
   },
 
@@ -491,12 +491,12 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Footwear", items: "Sturdy grip walking sneakers for steep mountain inclines, trail walking shoes for Sattal" },
       { category: "Weather & Sun", items: "Woolen beanie/cap, sunglasses for high-altitude UV, compact rain umbrella for sudden mountain mist" },
       { category: "Tech & Gear", items: "Binoculars (essential for world-class birdwatching in Pangot and Sattal), power bank" },
-      { category: "Health", items: "Motion-sickness tablets for winding hill roads (Kathgodam to Nainital), basic first-aid, lip balm" }
+      { category: "Health", items: "Doctor-advised motion-sickness remedies for winding hill roads (Kathgodam to Nainital), basic first-aid, lip balm" }
     ],
     planningChecklist: [
       { timeframe: "2 months out", action: "Book a heritage lake-facing stay along Mallital or a serene nature cottage in Sattal/Pangot" },
       { timeframe: "1 month", action: "Book Kathgodam Shatabdi Express train tickets from New Delhi to Kathgodam railway station" },
-      { timeframe: "2 weeks", action: "Hire a trusted local hill cab or pick up a serviced motorcycle/scooter from [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) at Kathgodam for flexible lake tours (Bhimtal, Naukuchiatal, Sattal, Khurpatal)" },
+      { timeframe: "2 weeks", action: "Hire a trusted local hill cab or (if holding a valid Indian two-wheeler license) reserve a commercial-plated bike/scooter with helmet from [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) at Kathgodam" },
       { timeframe: "1 week", action: "Check mountain weather updates and pack proper thermal layers for cool evenings" },
       { timeframe: "On arrival", action: "Buy boating tickets only from official municipal ticket counters along Naini Lake" }
     ],
@@ -509,7 +509,7 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
     ],
     practicalTips: [
       "Stroll along Thandi Sadak (the quiet pedestrian path opposite Mall Road) at 7:00 AM for tranquil lake views without vehicular noise.",
-      "Riding a two-wheeler makes navigating narrow mountain curves and parking around Bhimtal, Sattal, and Naukuchiatal effortless; verified bike rentals are available right outside Kathgodam railway station via [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/).",
+      "Licensed riders holding a valid Indian two-wheeler driving license can pick up a serviced two-wheeler with helmets and papers from commercial providers like [Uttarakhand Bike Rental](https://uttarakhandbikerental.in/) outside Kathgodam station.",
       "Take the aerial ropeway or hike to Snow View Point before 10:00 AM for clear, panoramic views of the Himalayan peaks (Trisul, Nanda Devi).",
       "Escape the Mall Road tourist crowds by spending a day kayaking and forest walking around the tranquil Seven Lakes of Sattal.",
       "Pre-book Kathgodam railway taxis or rental two-wheelers through registered transport counters to avoid inflated fares at the train station exit."
@@ -533,14 +533,14 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Footwear", items: "Comfortable cushioned sneakers, water shoes for cave boat excursions, slip-on sandals" },
       { category: "Weather & Sun", items: "Compact umbrella, lightweight rain shell, SPF 50+ sunscreen, polarized sunglasses" },
       { category: "Tech & Gear", items: "40L carry-on travel pack, 20,000mAh power bank, 15L waterproof dry bag, universal plug adapter" },
-      { category: "Health", items: "Motion-sickness pills (for Lan Ha Bay cruise and sleeper transport), mosquito spray, electrolyte mix" }
+      { category: "Health", items: "Doctor-advised motion-sickness remedies in original packaging (for Lan Ha Bay cruise and sleeper transport), mosquito spray, electrolyte mix" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book 2D1N Lan Ha Bay cruise and reserve Vietnam Airlines domestic flights (SGN -> DAD -> HAN)" },
-      { timeframe: "2 months", action: "Apply for 90-day Vietnam e-Visa via the official government portal with correct port of entry" },
+      { timeframe: "2 months", action: "Apply for 90-day Vietnam e-Visa via the official [evisa.gov.vn](https://evisa.gov.vn/) portal with correct port of entry" },
       { timeframe: "1 month", action: "Book Trang An (Route 3) morning boat tour and tailor-made clothing appointments in Hoi An" },
-      { timeframe: "2 weeks", action: "Install Grab app, set up eSIM profile, and download offline maps for all four transit cities" },
-      { timeframe: "On arrival", action: "Activate Viettel 5G data eSIM at Tan Son Nhat airport, withdraw VND cash at airport ATM" }
+      { timeframe: "2 weeks", action: "Install [Grab](https://www.grab.com), set up eSIM profile, and download offline maps for all four transit cities" },
+      { timeframe: "On arrival", action: "Activate [Viettel](https://vietteltelecom.vn) 5G SIM/eSIM at Tan Son Nhat airport, withdraw VND cash at airport ATM" }
     ],
     culturalEtiquette: [
       "Dress with reverence (shoulders, chest, and knees fully covered) when visiting temples, pagodas, and mausoleums.",
@@ -572,9 +572,9 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Backpack & Storage", items: "35L-40L carry-on backpack (under 7kg), 3 compression packing cubes, 1 ultralight packable daypack" },
       { category: "Capsule Clothing", items: "5 lightweight merino/modal tees, 2 quick-dry shorts, 1 pair temple linen trousers, 1 rain shell" },
       { category: "Footwear", items: "1 pair lightweight trail/walking sneakers, 1 pair durable slip-on sandals (Chacos / Birkenstock EVA)" },
-      { category: "Electronics", items: "Unlocked smartphone, 20,000mAh PD power bank, universal all-in-one travel adapter, braided USB-C cords" },
+      { category: "Electronics", items: "Unlocked smartphone, 20,000mAh PD power bank (under 100Wh cabin limit), universal all-in-one travel adapter, braided USB-C cords" },
       { category: "Toiletries (TSA 3-1-1)", items: "Solid shampoo bar, reef-safe sunscreen stick, DEET mosquito spray, microfiber quick-dry towel" },
-      { category: "Health & First Aid", items: "Oral rehydration salts, activated charcoal, Imodium, waterproof band-aids, blister patches" }
+      { category: "Health & First Aid", items: "Oral rehydration salts, doctor-advised travel medications in original packaging with prescriptions, waterproof band-aids, blister patches" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Lock in multi-city open-jaw flights and confirm 7kg carry-on weight allowances across budget carriers" },
@@ -622,7 +622,7 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { timeframe: "1 month", action: "Book short 35-minute domestic flight (Firefly/AirAsia) or ferry between Penang and Langkawi" },
       { timeframe: "3 weeks", action: "Reserve a self-drive rental car for Langkawi pickup directly at Langkawi International Airport (LGK)" },
       { timeframe: "1 week", action: "Pre-book Langkawi SkyCab cable car VIP express tickets online to skip 2-hour ticket lines" },
-      { timeframe: "On arrival", action: "Verify Langkawi duty-free shopping rules (duty-free alcohol/chocolate allowances before departure)" }
+      { timeframe: "On arrival", action: "Verify Langkawi duty-free and customs rules (such as minimum-stay requirements on duty-free alcohol/tobacco before flying back to mainland Malaysia or India)" }
     ],
     culturalEtiquette: [
       "Respect multicultural norms (Malay, Chinese, Indian, Peranakan) across street stalls and heritage temples.",
@@ -632,10 +632,10 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       "Always ask politely before photographing heritage artisans, clan jetty residents, or local street cooks."
     ],
     practicalTips: [
-      "Rent a compact car in Langkawi ($20 to $30 USD per day)—roads are well-paved, scenic, and traffic is very light.",
-      "Explore George Town's street art murals on foot or via Grab between 7:30 AM and 9:30 AM before tropical humidity peaks.",
+      "Rent a compact car in Langkawi only if carrying a valid driver's license & recognized IDP—roads are well-paved and traffic is light.",
+      "Explore George Town's street art murals on foot or via [Grab](https://www.grab.com) between 7:30 AM and 9:30 AM before tropical humidity peaks.",
       "Book the Langkawi SkyCab Cable Car early morning on a clear day for 360-degree views of the Andaman Sea and Tarutao archipelago.",
-      "Langkawi is a designated duty-free island—enjoy heavily discounted chocolates, cosmetics, and beverages during your stay."
+      "Langkawi is a duty-free island—check mainland Malaysian and home-country customs allowances carefully before buying duty-free goods."
     ]
   },
 
@@ -651,22 +651,22 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { name: "Fresh Phuket Pineapple", desc: "Crisp, naturally sweet local Phuket queen pineapples sold freshly sliced on beach stalls" }
     ],
     packingChecklist: [
-      { category: "Documents", items: "Passport (6+ mo validity), Thailand e-Visa/e-VOA, boat charter confirmations, hotel vouchers" },
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check, boat charter confirmations, hotel vouchers" },
       { category: "Clothing", items: "Lightweight resort linens, UV swim rash guards, 2-3 swimsuits, modest temple wrap for Wat Chalong" },
       { category: "Footwear", items: "Water shoes (for rocky reef landings), non-slip boat flip-flops, walking sandals" },
       { category: "Sun & Water", items: "Reef-safe sunscreen SPF 50+, polarized sunglasses, 20L heavy-duty waterproof dry bag, snorkel mask" },
       { category: "Tech & Power", items: "Action camera/GoPro with floating handle, waterproof phone dry bag, 20,000mAh fast power bank" },
-      { category: "Health", items: "Dimenhydrinate motion-sickness tablets (mandatory for speedboats), mosquito spray, rehydration salts" }
+      { category: "Health", items: "Doctor-advised motion-sickness remedies in original packaging (helpful for speedboats), mosquito spray, rehydration salts" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book direct international flight to Phuket (HKT) to bypass Bangkok transit and save 2 travel days" },
       { timeframe: "2 months", action: "Reserve a private 6:30 AM sunrise longtail boat charter to Maya Bay and Pileh Lagoon from Koh Phi Phi Don" },
       { timeframe: "1 month", action: "Book high-speed ferry or private catamaran transfer from Rassada Pier (Phuket) to Ton Sai Pier (Phi Phi)" },
-      { timeframe: "2 weeks", action: "Download Grab and Bolt apps; verify comprehensive travel insurance covering coastal marine excursions" },
-      { timeframe: "On arrival", action: "Pick up AIS/TrueMove 5G eSIM at HKT airport, withdraw Thai Baht cash for National Park fees" }
+      { timeframe: "2 weeks", action: "Download [Grab](https://www.grab.com) and [Bolt](https://bolt.eu) apps; verify comprehensive travel insurance covering coastal marine excursions" },
+      { timeframe: "On arrival", action: "Pick up [AIS](https://www.ais.th)/[TrueMove H](https://www.true.th) 5G SIM/eSIM at HKT airport, withdraw Thai Baht cash for National Park fees" }
     ],
     culturalEtiquette: [
-      "Pay the mandatory 400 THB Hat Noppharat Thara-Mu Ko Phi Phi National Park cash entry fee with respect.",
+      "Pay the posted Hat Noppharat Thara–Mu Ko Phi Phi National Park entry fee directly at authorized ranger stations and keep your ticket.",
       "Never touch, stand on, or kick live coral reefs, and avoid handling marine life while snorkeling.",
       "Wear proper shirts and shorts when walking through Phi Phi village or Old Phuket Town—swimsuits are for beaches only.",
       "Perform the 'Wai' gesture and return smiles to local boat captains, hotel hosts, and restaurant staff.",
@@ -697,11 +697,11 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Clothing", items: "Lightweight quick-dry capsule wardrobe (4 tees, 2 shorts, 1 temple pants, 1 light rain jacket)" },
       { category: "Footwear", items: "1 pair supportive walking sneakers, 1 pair durable slip-on sandals" },
       { category: "Tech & Comms", items: "Unlocked smartphone, 20,000mAh PD power bank, universal multi-plug adapter, high-speed USB-C cables" },
-      { category: "Health & Medical", items: "Mini first-aid pouch (Imodium, Paracetamol, Oral Rehydration Salts, Band-Aids, DEET mosquito spray)" }
+      { category: "Health & Medical", items: "Mini first-aid pouch (Oral Rehydration Salts, Band-Aids, DEET mosquito spray, and doctor-advised travel medicines in original packaging)" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book long-haul international flights and establish a realistic, unhurried multi-country itinerary route" },
-      { timeframe: "6–8 weeks", action: "Apply for all required e-Visas (Vietnam 90-day e-Visa, Thailand digital entry, Cambodia e-Visa, Malaysia MDAC)" },
+      { timeframe: "6–8 weeks", action: "Apply for all required e-Visas (Vietnam 90-day e-Visa, Thailand digital entry TDAC, Malaysia MDAC) strictly on official government portals" },
       { timeframe: "1 month", action: "Notify your home banks of overseas travel dates to prevent automated card security freezes" },
       { timeframe: "2 weeks", action: "Install and set up Grab, Bolt, 12Go Asia, Google Maps (offline downloads), and Google Translate" },
       { timeframe: "On arrival", action: "Activate local 5G eSIM at airport terminal, withdraw local cash from major bank ATM without currency conversion" }
@@ -723,9 +723,86 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
 };
 
 /**
+ * Single-topic utility & logistics guides (also used for tightly scoped
+ * Recommended Reads clustering in postIndex.ts).
+ */
+export const FOCUSED_UTILITY_POST_IDS = new Set<string>([
+  "thailand-travel-insurance-guide",
+  "money-exchange-guide-for-indian-travellers",
+  "required-travel-forms-tdac-mdac-vietnam-air-suvidha",
+  "thailand-entry-requirements-for-indians",
+  "thailand-sim-card-and-esim-guide",
+  "thailand-atm-and-money-guide",
+  "malaysia-entry-requirements-for-indians",
+  "malaysia-sim-card-and-esim-guide",
+  "malaysia-public-transport-guide",
+  "vietnam-visa-guide-for-indians",
+  "vietnam-sim-card-and-esim-guide",
+  "vietnam-cash-and-atm-guide"
+]);
+
+/**
+ * All single-topic non-itinerary blogs (utility, budget, safety, mistakes, etiquette,
+ * weather, photography technique, festival, and essay guides) where generic destination
+ * food/packing resources and "copy this trip" banners are off-topic.
+ */
+export const SINGLE_TOPIC_NO_FALLBACK_POST_IDS = new Set<string>([
+  ...FOCUSED_UTILITY_POST_IDS,
+  "solo-asia-packing",
+  "camera-gear-2025",
+  "slow-travel-philosophy",
+  "tomorrowland-thailand-2026-guide",
+  "edc-thailand-2026-phuket-guide",
+  "thailand-trip-cost-from-india",
+  "thailand-ferry-booking-guide",
+  "thailand-temple-etiquette-for-visitors",
+  "thailand-night-markets-guide",
+  "thailand-foods-first-time-visitors-should-try",
+  "chiang-mai-temple-and-cafe-guide",
+  "thailand-travel-mistakes-to-avoid",
+  "thailand-for-first-time-solo-travellers",
+  "thailand-rainy-season-travel-guide",
+  "thailand-beach-photography-guide",
+  "how-to-get-from-bangkok-to-koh-chang",
+  "malaysia-trip-cost-from-india",
+  "malaysia-food-court-guide",
+  "malaysia-street-food-for-first-time-visitors",
+  "kuala-lumpur-night-photography-guide",
+  "langkawi-travel-cost",
+  "penang-photography-walking-route",
+  "cameron-highlands-travel-cost",
+  "malaysia-solo-travel-safety-guide",
+  "malaysia-rainy-season-travel-guide",
+  "best-sunrise-spots-in-malaysia",
+  "vietnam-trip-cost-from-india",
+  "hoi-an-lantern-photography-guide",
+  "ha-long-bay-cruise-planning-guide",
+  "vietnam-street-food-guide",
+  "vietnam-night-train-guide",
+  "vietnam-rainy-season-travel-guide",
+  "vietnam-solo-travel-safety-guide",
+  "vietnam-photography-itinerary",
+  "best-sunrise-spots-in-vietnam",
+  "best-coffee-cities-in-vietnam",
+  "vietnam-travel-mistakes-to-avoid"
+]);
+
+export function isFocusedUtilityPost(postId: string): boolean {
+  return FOCUSED_UTILITY_POST_IDS.has(postId);
+}
+
+export function shouldShowTripResources(postId: string): boolean {
+  return !SINGLE_TOPIC_NO_FALLBACK_POST_IDS.has(postId);
+}
+
+/**
  * Fallback generator in case a post ID isn't directly matched in the map
  */
-export function getTravelResourcesForPost(postId: string, title?: string, tag?: string): PremiumTravelResource {
+export function getTravelResourcesForPost(postId: string, title?: string, tag?: string): PremiumTravelResource | null {
+  if (!shouldShowTripResources(postId)) {
+    return null;
+  }
+
   if (TRAVEL_RESOURCES_BY_POST[postId]) {
     return TRAVEL_RESOURCES_BY_POST[postId];
   }

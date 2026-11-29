@@ -72,11 +72,12 @@ export const TripCopyBanner = memo(({ destination = "this destination", classNam
             href={instagramDmUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Send direct message on Instagram to request custom plan"
+            aria-label={`Send direct message on Instagram to request custom ${destination} itinerary`}
+            title={`Request Custom ${destination} Travel Plan via Instagram`}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-black font-ui font-black text-xs uppercase tracking-[0.18em] rounded-md transition-all shadow-lg hover:shadow-amber-400/20 hover:scale-[1.02] cursor-pointer"
           >
             <Instagram size={16} />
-            <span>Request Custom Plan</span>
+            <span>Request Custom {destination} Plan</span>
             <ArrowRight size={14} />
           </a>
 
@@ -85,6 +86,7 @@ export const TripCopyBanner = memo(({ destination = "this destination", classNam
             <span>Direct Email:</span>
             <a 
               href={mailtoUrl} 
+              title={`Email Khilesh Sammal for a custom ${destination} travel itinerary`}
               className="text-amber-400 font-medium hover:underline hover:text-amber-300 transition-colors"
             >
               khileshsammal.business@gmail.com

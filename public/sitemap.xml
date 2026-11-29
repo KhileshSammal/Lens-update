@@ -8,7 +8,7 @@
   <!-- Core Pages -->
   <url>
     <loc>https://lensandlattitude.in/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -18,45 +18,45 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/destinations</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/shop</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=1200&amp;q=80&amp;fm=webp</image:loc>
       <image:title>The Traveler&apos;s Outpost — Expedition Provisions</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/contact</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/bio</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Khilesh Sammal — Travel Writer &amp; Photographer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/portfolio</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -68,31 +68,31 @@
   <!-- Legal & Policies -->
   <url>
     <loc>https://lensandlattitude.in/privacy-policy</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/terms-of-use</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/disclaimer</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/shipping-policy</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://lensandlattitude.in/return-policy</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -100,7 +100,7 @@
   <!-- Destination & Expedition Guides -->
   <url>
     <loc>https://lensandlattitude.in/destination/thailand</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/malaysia</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -120,7 +120,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/amritsar</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/kerala</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -140,7 +140,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/patal-bhuvaneshwar</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -150,7 +150,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/rishikesh</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -160,7 +160,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/goa</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/vietnam</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/mulki</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/andaman</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/philippines</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://lensandlattitude.in/destination/nepal</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -222,782 +222,812 @@
   <!-- Detailed Blog Articles & Field Dispatches -->
   <url>
     <loc>https://lensandlattitude.in/blog/phuket-expedition-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>5-Day Phuket Travel Guide: 6 Things to Book &amp; Prep in Advance</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/solo-asia-packing</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Solo Travel in Asia: How to Pack Under 7kg for a Full Month</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/camera-gear-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Mobile Photography &amp; Camera Setup: How to Capture Film-Style Travel Photos</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/patal-bhuvneswar-cave-secrets</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/PATAL_BHUBNESWAR.jpg/960px-PATAL_BHUBNESWAR.jpg</image:loc>
       <image:title>Patal Bhuvaneshwar Caves: Visitor Guide to Uttarakhand&apos;s Sacred Underground</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/slow-travel-philosophy</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>The Art of Slow Travel: Why Rushing Less Creates Better Memories</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/malaysia-expedition-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>6-Day Malaysia Itinerary: Exploring Kuala Lumpur, Penang &amp; Langkawi</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/amritsar-grace-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>4-Day Amritsar Itinerary: The Golden Temple, Heritage Walks &amp; Street Food</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/kerala-backwaters-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>5-Day Kerala Itinerary: Munnar Tea Hills, Alleppey Houseboats &amp; Fort Kochi</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/goa-vibrance-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>5-Day Goa Itinerary: Historic Latin Quarters, Peaceful Beaches &amp; Spice Farms</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/vietnam-secrets-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>9-Day Vietnam Itinerary: Hanoi, Ha Long Bay, Hoi An &amp; Da Nang</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/nainital-heights-2025</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>5-Day Nainital Itinerary: Mountain Lakes, Forest Walks &amp; Kumaoni Culture</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/first-timer-diy-guide-se-asia</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>The First-Timer’s DIY Guide to SE Asia: Thailand, Malaysia, &amp; Vietnam (No Agencies Needed)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/thailand-bangkok-pattaya-koh-chang</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sanctuary_of_Truth_001.JPG/960px-Sanctuary_of_Truth_001.JPG</image:loc>
       <image:title>8-Day Thailand Road &amp; Island Circuit: Bangkok, Pattaya &amp; Hidden Koh Chang Itinerary</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/tomorrowland-thailand-2026-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Tomorrowland Thailand 2026: Complete Festival Guide, Dates, Stages &amp; Travel Tips</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/edc-thailand-2026-phuket-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>EDC Thailand 2026: Electric Daisy Carnival Phuket Festival Guide &amp; Island Itinerary</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/phuket-secret-beaches-local-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Freedom_beach_-_Karon%2C_Phuket%2C_Thailand_-_panoramio.jpg/960px-Freedom_beach_-_Karon%2C_Phuket%2C_Thailand_-_panoramio.jpg</image:loc>
       <image:title>Phuket Uncharted: 7 Hidden Beaches, Local Night Markets &amp; Secret Viewpoints</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/northern-thailand-chiang-mai-chiang-rai</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Wat_Rong_Khun-001.jpg/960px-Wat_Rong_Khun-001.jpg</image:loc>
       <image:title>7-Day Northern Thailand Expedition: Chiang Mai Old City, Mist-Covered Peaks &amp; Chiang Rai Temples</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/malaysia-kl-malacca-ipoh-itinerary</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Stadthuys_Malacca_1.jpg/960px-Stadthuys_Malacca_1.jpg</image:loc>
       <image:title>7-Day Malaysia Circuit Itinerary: Kuala Lumpur Skylines, Malacca History &amp; Ipoh Food</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/blog/cameron-highlands-tea-plantations-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg/960px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg</image:loc>
       <image:title>Cameron Highlands Travel Guide: Emerald Tea Plantations, Mossy Forest Trails &amp; Cool Escapes</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-trip-cost-from-india</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Thailand Trip Cost from India: A Realistic Budget</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-entry-requirements-for-indians</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg/960px-Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg</image:loc>
       <image:title>Thailand Entry Requirements for Indian Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-travel-insurance-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Thailand Travel Insurance Guide for Indian Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-sim-card-and-esim-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg</image:loc>
       <image:title>Thailand SIM and eSIM Guide for Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-atm-and-money-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg/960px-SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg</image:loc>
       <image:title>Thailand ATM and Money Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-ferry-booking-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bangkok%2C_Chao_Phraya_Express_Boat_%286223565866%29.jpg/960px-Bangkok%2C_Chao_Phraya_Express_Boat_%286223565866%29.jpg</image:loc>
       <image:title>How to Book Ferries in Thailand Without Missing a Connection</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-island-hopping-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Isla_Phi_Phi_Lay%2C_Tailandia%2C_2013-08-19%2C_DD_04.JPG/960px-Isla_Phi_Phi_Lay%2C_Tailandia%2C_2013-08-19%2C_DD_04.JPG</image:loc>
       <image:title>Thailand Island-Hopping Guide for First-Time Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-temple-etiquette-for-visitors</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Thailand Temple Etiquette for Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-night-markets-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yaowarat_at_night_%2832455695783%29.jpg/960px-Yaowarat_at_night_%2832455695783%29.jpg</image:loc>
       <image:title>Thailand Night Markets: How to Explore Responsibly</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-foods-first-time-visitors-should-try</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Pad_Thai_with_Pork_-_Unithai.jpg/960px-Pad_Thai_with_Pork_-_Unithai.jpg</image:loc>
       <image:title>Thai Foods First-Time Visitors Should Try</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/krabi-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Railay.jpg/960px-Railay.jpg</image:loc>
       <image:title>Krabi Travel Guide: Beaches, Town and Limestone Landscapes</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/krabi-island-hopping-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Krabi Island-Hopping Guide: Routes, Costs and Responsible Travel</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/koh-samui-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg</image:loc>
       <image:title>Koh Samui Travel Guide for a Slower Island Trip</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/koh-chang-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ko_Chang%2C_Ko_Chang_District%2C_Trat%2C_Thailand_-_panoramio_%2822%29.jpg/960px-Ko_Chang%2C_Ko_Chang_District%2C_Trat%2C_Thailand_-_panoramio_%2822%29.jpg</image:loc>
       <image:title>Koh Chang Travel Guide: Forest, Beaches and Ferry Planning</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/ayutthaya-day-trip-from-bangkok</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Templo_Mahathat%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_06.jpg/960px-Templo_Mahathat%2C_Ayutthaya%2C_Tailandia%2C_2013-08-23%2C_DD_06.jpg</image:loc>
       <image:title>Ayutthaya Day Trip from Bangkok: A Practical Plan</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/chiang-mai-temple-and-cafe-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg/960px-Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg</image:loc>
       <image:title>Chiang Mai Temple and Café Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-travel-mistakes-to-avoid</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_16.jpg/960px-Wat_Pho%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_16.jpg</image:loc>
       <image:title>Thailand Travel Mistakes to Avoid</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-for-first-time-solo-travellers</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wat_Phra_That_Doi_Suthep%2C_Golden_Buddha%2C_Doi_Suthep%2C_Thailand.jpg/960px-Wat_Phra_That_Doi_Suthep%2C_Golden_Buddha%2C_Doi_Suthep%2C_Thailand.jpg</image:loc>
       <image:title>Thailand for First-Time Solo Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-rainy-season-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Monsoon_%2836877269620%29.jpg/960px-Monsoon_%2836877269620%29.jpg</image:loc>
       <image:title>Thailand in the Rainy Season: What to Expect</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/thailand-beach-photography-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sunset_at_Promthep_cape%2C_Phuket_island%2C_Thailand_%2833471076460%29.jpg/960px-Sunset_at_Promthep_cape%2C_Phuket_island%2C_Thailand_%2833471076460%29.jpg</image:loc>
       <image:title>Thailand Beach Photography Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-trip-cost-from-india</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Malaysia Trip Cost from India: A Practical Budget</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-entry-requirements-for-indians</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Klia_express_1.jpg/960px-Klia_express_1.jpg</image:loc>
       <image:title>Malaysia Entry Requirements for Indian Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-sim-card-and-esim-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg</image:loc>
       <image:title>Malaysia SIM and eSIM Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-public-transport-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kuala_Lumpur_Malaysia_Kuala-Lumpur-Monorail-04.jpg/960px-Kuala_Lumpur_Malaysia_Kuala-Lumpur-Monorail-04.jpg</image:loc>
       <image:title>Malaysia Public Transport Guide for Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-food-court-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bandar_Putra_Hawker_Food_Court.JPG/960px-Bandar_Putra_Hawker_Food_Court.JPG</image:loc>
       <image:title>How to Use Malaysian Food Courts</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-street-food-for-first-time-visitors</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nasi_lemak_joh.jpg/960px-Nasi_lemak_joh.jpg</image:loc>
       <image:title>Malaysian Street Food for First-Time Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/kuala-lumpur-free-things-to-do</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Batu_Caves._Kuala_Lumpur%2C_Malaysia._%2817721587095%29.jpg/960px-Batu_Caves._Kuala_Lumpur%2C_Malaysia._%2817721587095%29.jpg</image:loc>
       <image:title>Free Things to Do in Kuala Lumpur</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/kuala-lumpur-night-photography-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kuala_Lumpur%2C_Malaysia%2C_Petronas_Towers_at_night.jpg/960px-Kuala_Lumpur%2C_Malaysia%2C_Petronas_Towers_at_night.jpg</image:loc>
       <image:title>Kuala Lumpur Night Photography Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/ipoh-caves-and-food-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ipoh_Kek_Lok_Dong_%288366421659%29.jpg/960px-Ipoh_Kek_Lok_Dong_%288366421659%29.jpg</image:loc>
       <image:title>Ipoh Caves and Food Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malacca-heritage-walking-route</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Malacca_River_Walk_2012.JPG/960px-Malacca_River_Walk_2012.JPG</image:loc>
       <image:title>Malacca Heritage Walking Route</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/langkawi-island-hopping-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Jalan_Tanjung_Rhu%2C_07000_Langkawi%2C_Kedah%2C_Malaysia_-_panoramio.jpg/960px-Jalan_Tanjung_Rhu%2C_07000_Langkawi%2C_Kedah%2C_Malaysia_-_panoramio.jpg</image:loc>
       <image:title>Langkawi Island-Hopping Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/langkawi-travel-cost</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Langkawi_cablecar_bridge.jpg/960px-Langkawi_cablecar_bridge.jpg</image:loc>
       <image:title>Langkawi Travel Cost: Budget for a Short Island Trip</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/penang-photography-walking-route</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Chew_Jetty%2C_Georgetown%2C_Penang%2C_Malaysia_%285257132429%29.jpg/960px-Chew_Jetty%2C_Georgetown%2C_Penang%2C_Malaysia_%285257132429%29.jpg</image:loc>
       <image:title>Penang Photography Walking Route</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/cameron-highlands-travel-cost</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg/960px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg</image:loc>
       <image:title>Cameron Highlands Travel Cost Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/sabah-travel-planning-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/St._John%27s_Peak%2C_Mount_Kinabalu_Kinabalu_Sabah_Borneo.jpg/960px-St._John%27s_Peak%2C_Mount_Kinabalu_Kinabalu_Sabah_Borneo.jpg</image:loc>
       <image:title>Sabah Travel Planning Guide for First-Time Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-solo-travel-safety-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Penang_Malaysia_The-George-Town-Dispensary-01.jpg/960px-Penang_Malaysia_The-George-Town-Dispensary-01.jpg</image:loc>
       <image:title>Malaysia Solo Travel Safety Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-rainy-season-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Rain%2C_Kuala_Lumpur_%28Unsplash%29.jpg/960px-Rain%2C_Kuala_Lumpur_%28Unsplash%29.jpg</image:loc>
       <image:title>Malaysia Rainy Season Travel Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/malaysia-for-first-time-visitors</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Petaling_Street_Green_Dragon.jpg/960px-Petaling_Street_Green_Dragon.jpg</image:loc>
       <image:title>Malaysia for First-Time Visitors: A Simple Planning Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/best-sunrise-spots-in-malaysia</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Putrajaya_Malaysia_Putra-Mosque-06.jpg/960px-Putrajaya_Malaysia_Putra-Mosque-06.jpg</image:loc>
       <image:title>Best Sunrise Spots in Malaysia: A Photographer’s Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-trip-cost-from-india</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Vietnam Trip Cost from India: A Transparent Budget</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-visa-guide-for-indians</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Noi_Bai_1.jpg/960px-Noi_Bai_1.jpg</image:loc>
       <image:title>Vietnam Visa Guide for Indian Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-sim-card-and-esim-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SoftBank_Smartphone_USIM_Card.jpg/960px-SoftBank_Smartphone_USIM_Card.jpg</image:loc>
       <image:title>Vietnam SIM and eSIM Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-cash-and-atm-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Vietnam Cash and ATM Guide for Travellers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/hanoi-old-quarter-walking-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Street_vendors_in_old_quarter%2C_Hanoi%2C_Vietnam.jpg/960px-Street_vendors_in_old_quarter%2C_Hanoi%2C_Vietnam.jpg</image:loc>
       <image:title>Hanoi Old Quarter Walking Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/ho-chi-minh-city-first-time-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80&amp;fm=webp</image:loc>
       <image:title>Ho Chi Minh City First-Time Visitor Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/hoi-an-lantern-photography-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Lanterns_in_Hoi_An_2.jpg/960px-Lanterns_in_Hoi_An_2.jpg</image:loc>
       <image:title>Hoi An Lantern Photography Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/da-nang-beach-and-city-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Da_Nang_Dragon_Bridge_2020_IMG_3909.jpg/960px-Da_Nang_Dragon_Bridge_2020_IMG_3909.jpg</image:loc>
       <image:title>Da Nang Beach and City Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/ninh-binh-day-trip-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/960px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg</image:loc>
       <image:title>Ninh Binh Day Trip Guide from Hanoi</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/ha-long-bay-cruise-planning-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Asia_cruise_in_Halong_bay_Vietnam.JPG/960px-Asia_cruise_in_Halong_bay_Vietnam.JPG</image:loc>
       <image:title>Ha Long Bay Cruise Planning Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/sapa-trekking-planning-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ru%E1%BB%99ng_b%E1%BA%ADc_thang_Sapa.jpg/960px-Ru%E1%BB%99ng_b%E1%BA%ADc_thang_Sapa.jpg</image:loc>
       <image:title>Sapa Trekking Planning Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-street-food-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City%2C_Vietnam.jpg/960px-Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City%2C_Vietnam.jpg</image:loc>
       <image:title>Vietnam Street Food Guide for First-Time Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-night-train-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vietnam_Train_1.jpg/960px-Vietnam_Train_1.jpg</image:loc>
       <image:title>Vietnam Night Train Guide: What to Expect</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-rainy-season-travel-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Before_the_rain_-_Hoang_Quoc_Viet_Str%2C_Hanoi_July_17_2017.jpg/960px-Before_the_rain_-_Hoang_Quoc_Viet_Str%2C_Hanoi_July_17_2017.jpg</image:loc>
       <image:title>Vietnam Rainy Season Travel Guide by Region</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-solo-travel-safety-guide</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hoan_Kiem_Lake_-_Hanoi%2C_Vietnam_-_DSC03687.JPG/960px-Hoan_Kiem_Lake_-_Hanoi%2C_Vietnam_-_DSC03687.JPG</image:loc>
       <image:title>Vietnam Solo Travel Safety Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-for-first-time-visitors</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tam_Coc%2C_Ninh_Binh_%2CVietnam.jpg/960px-Tam_Coc%2C_Ninh_Binh_%2CVietnam.jpg</image:loc>
       <image:title>Vietnam for First-Time Visitors: Route, Rules and Reality</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-photography-itinerary</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hoi_An_Full_Moon_Festival.jpg/960px-Hoi_An_Full_Moon_Festival.jpg</image:loc>
       <image:title>Vietnam Photography Itinerary for First-Time Visitors</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/best-sunrise-spots-in-vietnam</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Sand_dune_Mui_N%C3%A9_2003.jpg/960px-Sand_dune_Mui_N%C3%A9_2003.jpg</image:loc>
       <image:title>Best Sunrise Spots in Vietnam for Photographers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/best-coffee-cities-in-vietnam</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ca_Phe_Sua_Da.jpg/960px-Ca_Phe_Sua_Da.jpg</image:loc>
       <image:title>Best Coffee Cities in Vietnam</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://lensandlattitude.in/vietnam-travel-mistakes-to-avoid</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=80</image:loc>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Train_Street%2C_Hanoi_%2850004299243%29.jpg/960px-Train_Street%2C_Hanoi_%2850004299243%29.jpg</image:loc>
       <image:title>Vietnam Travel Mistakes to Avoid</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/how-to-get-from-bangkok-to-koh-chang</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ferry_to_Koh_Chang_%283693074459%29.jpg/960px-Ferry_to_Koh_Chang_%283693074459%29.jpg</image:loc>
+      <image:title>How to Get from Bangkok to Koh Chang: Buses, Flights, Ferries &amp; Costs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/money-exchange-guide-for-indian-travellers</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg/960px-SuperRich_currency_exchange_in_Dusit_Central_Park_%282026%29.jpg</image:loc>
+      <image:title>Money Exchange Guide for International Travel: Orient Exchange, Forex Cards &amp; Currency Rules</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/required-travel-forms-tdac-mdac-vietnam-air-suvidha</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg/960px-Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg</image:loc>
+      <image:title>Required Travel Forms Guide: Thailand TDAC, Malaysia MDAC, Vietnam Pre-Arrival &amp; India Air Suvidha</image:title>
     </image:image>
   </url>
 </urlset>

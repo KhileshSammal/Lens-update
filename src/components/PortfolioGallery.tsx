@@ -1,21 +1,16 @@
 import React, { useState, useMemo, useCallback, useEffect, memo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, ChevronLeft, ChevronRight, Camera, MapPin, ZoomIn, Play, Video as VideoIcon } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Camera, MapPin, ZoomIn, Play } from "lucide-react";
 import { ALL_GALLERY_PHOTOS, ALL_CAPTURES_PHOTOS, GalleryItem, GALLERY_LOCATIONS } from "../gallery";
 
 // Re-export type for compatibility
 export type Photo = GalleryItem;
 export const SEED_PHOTOS = ALL_GALLERY_PHOTOS;
 
-const isVideo = (item: GalleryItem) => {
-  return item.type === "video" || item.url.endsWith(".mp4") || item.url.endsWith(".webm") || item.url.includes("/video/");
-};
+const isVideo = (item: GalleryItem) =>
+  item.type === "video" || item.url.endsWith(".mp4") || item.url.endsWith(".webm") || item.url.includes("/video/");
 
-const isGif = (item: GalleryItem) => {
-  return item.type === "gif" || item.url.endsWith(".gif") || item.url.includes(".gif") || item.url.includes("giphy.com");
-};
-
-// Location changing bar filters
+// Pre-build location filter pills and ImageGallery JSON-LD once at module load
 const FILTERS = [
   { id: "all", label: "All Captures" },
   ...GALLERY_LOCATIONS.map((category) => ({
@@ -24,49 +19,90 @@ const FILTERS = [
   })),
 ];
 
+const GALLERY_JSON_LD_HTML = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  name: "The Gallery Suite — Travel Expeditions",
+  description: "Visual chronicles, high-resolution photography, and documentary by Khilesh Sammal.",
+  image: ALL_GALLERY_PHOTOS.map((item) => ({
+    "@type": item.type === "video" ? "VideoObject" : "ImageObject",
+    name: item.title,
+    contentUrl: item.url.startsWith("http") ? item.url : `https://lensandlattitude.in${item.url}`,
+    description: item.seoDescription || item.alt,
+    caption: item.caption,
+    contentLocation: {
+      "@type": "Place",
+      name: item.location,
+    },
+  })),
+}).replace(/</g, "\\u003c");
+
 export const PortfolioGallery = memo(() => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // Filter items from curated gallery photos
-  const filteredPhotos = useMemo(() => {
-    if (activeFilter === "all") {
-      return ALL_CAPTURES_PHOTOS;
+  // Filter items from curated gallery photos and index positions for O(1) lightbox lookup
+  const { filteredPhotos, photoIndexById } = useMemo(() => {
+    const list =
+      activeFilter === "all"
+        ? ALL_CAPTURES_PHOTOS
+        : ALL_GALLERY_PHOTOS.filter((photo) => photo.category === activeFilter);
+    const indexMap = new Map<string, number>();
+    for (let i = 0; i < list.length; i += 1) {
+      indexMap.set(list[i].id, i);
     }
-    return ALL_GALLERY_PHOTOS.filter((photo) => photo.category === activeFilter);
+    return { filteredPhotos: list, photoIndexById: indexMap };
   }, [activeFilter]);
 
-  // Handle lightbox controls
+  // Handle lightbox controls via O(1) Map lookup
   const handleOpenLightbox = useCallback(
     (id: string) => {
-      const index = filteredPhotos.findIndex((p) => p.id === id);
-      if (index !== -1) {
+      const index = photoIndexById.get(id);
+      if (index !== undefined) {
         setLightboxIndex(index);
       }
     },
-    [filteredPhotos]
+    [photoIndexById]
   );
 
   const handleCloseLightbox = useCallback(() => {
     setLightboxIndex(null);
-    document.body.style.removeProperty("overflow");
   }, []);
 
+  // Functional updaters avoid rebuilding callbacks (and re-attaching keydown listeners) on every slide
   const handleNext = useCallback(() => {
-    if (lightboxIndex !== null && filteredPhotos.length > 0) {
-      setLightboxIndex((lightboxIndex + 1) % filteredPhotos.length);
-    }
-  }, [lightboxIndex, filteredPhotos]);
+    if (filteredPhotos.length === 0) return;
+    setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % filteredPhotos.length));
+  }, [filteredPhotos.length]);
 
   const handlePrev = useCallback(() => {
-    if (lightboxIndex !== null && filteredPhotos.length > 0) {
-      setLightboxIndex((lightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length);
-    }
-  }, [lightboxIndex, filteredPhotos]);
+    if (filteredPhotos.length === 0) return;
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+    );
+  }, [filteredPhotos.length]);
 
-  // Keyboard navigation
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    setTouchStartX(e.changedTouches[0]?.clientX ?? null);
+  }, []);
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartX === null) return;
+      const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        if (deltaX < 0) handleNext();
+        else handlePrev();
+      }
+      setTouchStartX(null);
+    },
+    [touchStartX, handleNext, handlePrev]
+  );
+
+  // Keyboard navigation while lightbox is open (only runs when open/closed state changes)
+  const isLightboxOpen = lightboxIndex !== null;
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isLightboxOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") handleCloseLightbox();
       if (e.key === "ArrowRight") handleNext();
@@ -74,57 +110,34 @@ export const PortfolioGallery = memo(() => {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxIndex, handleNext, handlePrev, handleCloseLightbox]);
+  }, [isLightboxOpen, handleNext, handlePrev, handleCloseLightbox]);
 
-  // Scroll locking
+  // Lock background page scrolling while the lightbox overlay is open and restore prior overflow
   useEffect(() => {
-    if (lightboxIndex !== null) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.removeProperty("overflow");
-    }
+    if (!isLightboxOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.removeProperty("overflow");
+      document.body.style.overflow = previousOverflow;
     };
-  }, [lightboxIndex]);
+  }, [isLightboxOpen]);
 
   // Active photo metadata for lightbox
   const currentPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
 
-  // JSON-LD Structured Data for Gallery SEO
-  const jsonLdData = useMemo(() => {
-    return {
-      "@context": "https://schema.org",
-      "@type": "ImageGallery",
-      name: "The Gallery Suite — Travel Expeditions",
-      description: "Visual chronicles, high-resolution photography, and documentary by Khilesh Sammal.",
-      image: ALL_GALLERY_PHOTOS.map((item) => ({
-        "@type": item.type === "video" ? "VideoObject" : "ImageObject",
-        name: item.title,
-        contentUrl: item.url.startsWith("http") ? item.url : `https://lensandlattitude.in${item.url}`,
-        description: item.seoDescription || item.alt,
-        caption: item.caption,
-        contentLocation: {
-          "@type": "Place",
-          name: item.location,
-        },
-      })),
-    };
-  }, []);
-
   return (
     <section id="gallery" className="py-24 bg-[#07090b] relative overflow-hidden">
-      {/* JSON-LD for rich image indexing and search engine optimization */}
+      {/* JSON-LD for rich image indexing (pre-serialized once at module load) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+        dangerouslySetInnerHTML={{ __html: GALLERY_JSON_LD_HTML }}
       />
 
       {/* Decorative ambient background glows */}
       <div className="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] rounded-full bg-amber-500/5 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[35rem] h-[35rem] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none" />
 
-      <div className="w-full max-w-[92%] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 mb-4 bg-zinc-900/80 border border-white/5 px-3 py-1.5 rounded-full">
@@ -133,28 +146,29 @@ export const PortfolioGallery = memo(() => {
               Visual Chronicle
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-4 leading-tight">
-            The <span className="text-amber-50 font-normal italic">Gallery</span> Suite
+          <h2 id="gallery-suite-heading" className="text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-4 leading-tight">
+            Travel <span className="text-amber-50 font-normal italic">Photography</span> Suite
           </h2>
           <p className="text-slate-400 font-light text-sm md:text-base leading-relaxed">
-            A curated visual chronicle across global expeditions.
+            Real street frames, high peaks, and quiet coasts from our global expeditions.
           </p>
         </div>
 
-        {/* Location Changing Bar */}
-        <div className="sticky top-20 z-30 flex justify-center mb-12 px-2">
-          <div className="backdrop-blur-md bg-zinc-950/90 border border-white/10 p-1.5 rounded-2xl shadow-2xl flex flex-wrap gap-1 items-center justify-center max-w-full">
+        {/* Location Changing Bar — single-row scrollable on mobile, sticky on md+ */}
+        <div className="relative md:sticky md:top-20 z-30 flex justify-center mb-10 md:mb-12 px-1 sm:px-2">
+          <div className="backdrop-blur-md bg-zinc-950/90 border border-white/10 p-1.5 rounded-2xl shadow-2xl flex flex-nowrap md:flex-wrap gap-1 items-center justify-start md:justify-center max-w-full overflow-x-auto no-scrollbar">
             {FILTERS.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
                 <button
+                  type="button"
                   key={filter.id}
                   id={`gallery-filter-${filter.id.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => setActiveFilter(filter.id)}
                   aria-label={`Filter gallery by ${filter.label}`}
-                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold font-ui tracking-wide rounded-xl transition-all duration-300 cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 sm:px-4 py-2 text-xs font-semibold font-ui tracking-wide rounded-xl transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? "bg-amber-400 text-black font-extrabold shadow-md scale-[1.02]"
+                      ? "bg-amber-400 text-black font-extrabold shadow-md"
                       : "text-zinc-400 hover:bg-white/10 hover:text-white"
                   }`}
                 >
@@ -200,7 +214,10 @@ export const PortfolioGallery = memo(() => {
                     ) : (
                       <img
                         src={photo.url}
+                        width={800}
+                        height={1000}
                         alt={photo.alt}
+                        title={`${photo.title} — ${photo.location} Travel Photography`}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         loading="lazy"
@@ -228,8 +245,8 @@ export const PortfolioGallery = memo(() => {
                       )}
                     </div>
 
-                    {/* Hover Quick Action */}
-                    <div className="absolute top-3.5 right-3.5 bg-black/70 backdrop-blur-sm p-2 rounded-xl border border-white/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 shadow-lg">
+                    {/* Hover Quick Action (visible affordance on touch devices) */}
+                    <div className="absolute top-3.5 right-3.5 bg-black/70 backdrop-blur-sm p-2.5 rounded-xl border border-white/15 opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 z-20 shadow-lg">
                       {isVideo(photo) ? (
                         <Play size={15} className="text-white fill-white/30" />
                       ) : (
@@ -243,7 +260,7 @@ export const PortfolioGallery = memo(() => {
                         <MapPin size={11} className="shrink-0" />
                         <span className="truncate">{photo.location}</span>
                       </span>
-                      <h3 className="text-base font-serif font-semibold text-white leading-snug tracking-wide line-clamp-2">
+                      <h3 id={`gallery-item-title-${photo.id}`} className="text-base font-serif font-semibold text-white leading-snug tracking-wide line-clamp-2">
                         {photo.title}
                       </h3>
                     </div>
@@ -262,14 +279,17 @@ export const PortfolioGallery = memo(() => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 md:p-8 always-dark"
+            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:p-8 always-dark overflow-y-auto"
             onClick={handleCloseLightbox}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
             {/* Close Button */}
             <button
+              type="button"
               id="close-lightbox-btn"
               onClick={handleCloseLightbox}
-              className="absolute top-6 right-6 z-50 p-3 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-all cursor-pointer shadow-lg"
+              className="fixed top-[max(1rem,env(safe-area-inset-top))] right-4 md:top-6 md:right-6 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
               aria-label="Close lightbox"
             >
               <X size={20} />
@@ -278,12 +298,13 @@ export const PortfolioGallery = memo(() => {
             {/* Prev Trigger */}
             {filteredPhotos.length > 1 && (
               <button
+                type="button"
                 id="prev-lightbox-btn"
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-all cursor-pointer shadow-lg"
+                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-8 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
                 aria-label="Previous media item"
               >
                 <ChevronLeft size={22} />
@@ -293,12 +314,13 @@ export const PortfolioGallery = memo(() => {
             {/* Next Trigger */}
             {filteredPhotos.length > 1 && (
               <button
+                type="button"
                 id="next-lightbox-btn"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-all cursor-pointer shadow-lg"
+                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-8 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
                 aria-label="Next media item"
               >
                 <ChevronRight size={22} />
@@ -325,9 +347,7 @@ export const PortfolioGallery = memo(() => {
                   loop
                   playsInline
                   preload="auto"
-                >
-                  <source src={currentPhoto.url} type="video/mp4" />
-                </motion.video>
+                />
               ) : (
                 <motion.img
                   key={currentPhoto.id}
@@ -336,7 +356,10 @@ export const PortfolioGallery = memo(() => {
                   exit={{ scale: 0.96, opacity: 0 }}
                   transition={{ type: "spring", damping: 25, stiffness: 180 }}
                   src={currentPhoto.url}
+                  width={1200}
+                  height={900}
                   alt={currentPhoto.alt}
+                  title={`${currentPhoto.title} — ${currentPhoto.location} Travel Photography`}
                   referrerPolicy="no-referrer"
                   className="max-w-full max-h-[60vh] md:max-h-[65vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-zinc-950"
                   onError={(e) => {
@@ -355,7 +378,7 @@ export const PortfolioGallery = memo(() => {
                   <span>{currentPhoto.location}</span>
                 </div>
 
-                <h3 className="text-lg md:text-xl font-serif text-white leading-tight font-semibold mb-2">
+                <h3 id="gallery-lightbox-title" className="text-lg md:text-xl font-serif text-white leading-tight font-semibold mb-2">
                   {currentPhoto.title}
                 </h3>
 

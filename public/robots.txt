@@ -1,5 +1,5 @@
 # Robots.txt for Lens & Latitude (https://lensandlattitude.in)
-# Optimized for Google Search Console, Bing Webmaster Tools, and AI Search Crawlers
+# Optimized for Google Search Console, Bing Webmaster Tools, and AI Search / LLM Crawlers
 
 User-agent: Googlebot
 Allow: /
@@ -10,6 +10,11 @@ User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Googlebot-Mobile
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 Disallow: /checkout
@@ -41,7 +46,37 @@ Allow: /
 Disallow: /api/
 Disallow: /checkout
 
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
 Disallow: /checkout
@@ -51,10 +86,40 @@ Allow: /
 Disallow: /api/
 Disallow: /checkout
 
-User-agent: *
+User-agent: Perplexity-User
 Allow: /
 Disallow: /api/
 Disallow: /checkout
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/ard.json
+Allow: /ai-catalog.json
+Disallow: /api/
+Disallow: /checkout
+Disallow: /admin
 
 # Primary XML Sitemap for Google Search Console & Bing Webmaster Tools
 Sitemap: https://lensandlattitude.in/sitemap.xml
