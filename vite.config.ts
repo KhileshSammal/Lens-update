@@ -22,25 +22,25 @@ export default defineConfig(({isSsrBuild}) => {
         ? undefined
         : {
             output: {
-              // Split heavy third-party libraries into cache-friendly chunks so initial route loads stay lean
+              // Split heavy third-party libraries into cache-friendly chunks without creating circular imports
               manualChunks(id) {
-                if (id.includes('node_modules')) {
-                  if (id.includes('react') || id.includes('react-dom')) {
-                    return 'vendor-react';
-                  }
-                  if (id.includes('firebase') || id.includes('@firebase')) {
-                    return 'vendor-firebase';
-                  }
-                  if (id.includes('motion')) {
-                    return 'vendor-motion';
-                  }
-                  if (id.includes('lucide-react')) {
-                    return 'vendor-icons';
-                  }
-                  if (id.includes('recharts') || id.includes('d3-')) {
-                    return 'vendor-charts';
-                  }
-                  return 'vendor-core';
+                if (/[/\\]node_modules[/\\](react|react-dom|scheduler)[/\\]/.test(id)) {
+                  return 'vendor-react';
+                }
+                if (/[/\\]node_modules[/\\](firebase|@firebase)[/\\]/.test(id)) {
+                  return 'vendor-firebase';
+                }
+                if (/[/\\]node_modules[/\\](motion|framer-motion)[/\\]/.test(id)) {
+                  return 'vendor-motion';
+                }
+                if (/[/\\]node_modules[/\\]lucide-react[/\\]/.test(id)) {
+                  return 'vendor-icons';
+                }
+                if (/[/\\]node_modules[/\\](recharts|d3-[^/\\]+)[/\\]/.test(id)) {
+                  return 'vendor-charts';
+                }
+                if (/[/\\]node_modules[/\\](mapbox-gl|maplibre-gl|react-map-gl)[/\\]/.test(id)) {
+                  return 'vendor-maps';
                 }
               },
             },
