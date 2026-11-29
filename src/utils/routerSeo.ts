@@ -696,8 +696,8 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
       "url": `${DOMAIN}/logo.png`,
       "contentUrl": `${DOMAIN}/logo.png`,
       "caption": "Lens & Latitude Logo",
-      "width": 512,
-      "height": 512
+      "width": 1200,
+      "height": 386
     },
     "image": `${DOMAIN}/logo.png`,
     "sameAs": SOCIAL_PROFILES,
