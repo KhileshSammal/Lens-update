@@ -6,10 +6,8 @@
  * experimental `navigator.modelContext` API without breaking sandboxed iframes.
  */
 import { TRIPS, SHOP_ITEMS, TRIP_ID_TO_VIEW_MAP, TRIP_ID_TO_BLOG_ID_MAP } from "../constants";
-import { filterBlogArchivePosts } from "./postIndex";
-import { AppView } from "./routerSeo";
+import type { AppView } from "./routerSeo";
 import type { WebMcpModelContext } from "../types/webmcp";
-import { subscribeNewsletterInDb } from "../services/database";
 
 export interface WebMcpCallbacks {
   onNavigate: (view: AppView, targetHash?: string) => void;
@@ -188,8 +186,9 @@ export async function initWebMcpTools(callbacks: WebMcpCallbacks): Promise<void>
         url: `https://lensandlattitude.in${t.link}`,
       }));
 
-      // Reuse the pre-built search index from postIndex.ts instead of scanning arrays manually
-      const matchedPosts = filterBlogArchivePosts({
+      // Reuse the lightweight pre-built summary index dynamically when searchExpeditions executes
+      const { filterBlogSummaryPosts } = await import("./postSummaryIndex");
+      const matchedPosts = filterBlogSummaryPosts({
         searchQuery: query,
         selectedTag: "All",
         contentType: "all",
@@ -265,6 +264,7 @@ export async function initWebMcpTools(callbacks: WebMcpCallbacks): Promise<void>
       }
 
       try {
+        const { subscribeNewsletterInDb } = await import("../services/database");
         await subscribeNewsletterInDb(cleanEmail, "webmcp").catch(() => cleanEmail);
         const res = await fetch("/api/subscribe", {
           method: "POST",
@@ -279,7 +279,7 @@ export async function initWebMcpTools(callbacks: WebMcpCallbacks): Promise<void>
               text: JSON.stringify({
                 subscribed: true,
                 email: cleanEmail,
-                status: res.ok ? "confirmed" : "persisted_firestore",
+                status: res.ok ? "confirmed" : "persisted_database",
               }),
             },
           ],

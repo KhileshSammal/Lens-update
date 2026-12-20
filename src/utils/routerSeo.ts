@@ -1,5 +1,5 @@
-import { DETAILED_BLOG_POSTS } from "../blogData";
-import { getBlogPostById, getRootSlugPost } from "./postIndex";
+import { BLOG_POST_SUMMARIES } from "../data/blogSummaries";
+import { getBlogSummaryById, getRootSlugSummary } from "./postSummaryIndex";
 import { calculatePostReadingTime } from "./readingTime";
 
 export type AppView =
@@ -14,6 +14,7 @@ export type AppView =
   | "shipping-policy"
   | "return-policy"
   | "thailand-diaries"
+  | "thailand-2026-expedition"
   | "malaysia-expedition"
   | "amritsar-expedition"
   | "kerala-expedition"
@@ -49,6 +50,12 @@ export interface SeoMetadata {
   heading: string;
   summary: string;
   keywords?: string[];
+  geoMeta?: {
+    region: string;
+    placename: string;
+    latitude: number;
+    longitude: number;
+  };
   articleMeta?: {
     publishedTime: string;
     modifiedTime: string;
@@ -57,10 +64,10 @@ export interface SeoMetadata {
   };
 }
 
-const DOMAIN = "https://lensandlattitude.in";
+export const DOMAIN = "https://lensandlattitude.in";
 
 // Pre-indexed Sets for fast O(1) destination grouping during SSR HTML generation
-const INDIA_EXPEDITION_KEYS = new Set<string>([
+export const INDIA_EXPEDITION_KEYS = new Set<string>([
   "amritsar-expedition",
   "kerala-expedition",
   "patal-bhuvaneshwar-expedition",
@@ -69,15 +76,16 @@ const INDIA_EXPEDITION_KEYS = new Set<string>([
   "mulki-expedition",
   "andaman-expedition",
 ]);
-const ASIA_EXPEDITION_KEYS = new Set<string>([
+export const ASIA_EXPEDITION_KEYS = new Set<string>([
   "thailand-diaries",
+  "thailand-2026-expedition",
   "malaysia-expedition",
   "vietnam-expedition",
   "philippines-expedition",
   "nepal-expedition",
 ]);
 const BRAND_SUFFIX = " | Lens & Latitude";
-const SITE_TODAY_ISO = "2026-11-24";
+export const SITE_TODAY_ISO = "2026-12-18";
 const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const NOINDEX_ROBOTS = "noindex, nofollow";
 
@@ -86,7 +94,7 @@ const SOCIAL_PROFILES = [
   "https://www.youtube.com/c/KhileshSammalVlogs2125"
 ];
 
-const HOME_FAQS = [
+export const HOME_FAQS = [
   {
     q: "What is Lens & Latitude about?",
     a: "Lens & Latitude is a travel and photo site by Khilesh Sammal. We share real trip logs, honest costs, and step-by-step route plans across India and Southeast Asia. Every story focuses on slow travel, local food, clear tips, and natural street photos from real roads."
@@ -179,22 +187,63 @@ function formatSeoTitle(rawTitle: string): string {
 }
 
 /**
- * Formats <meta name="description"> to stay within Bing & Google ideal range (120–160 chars).
+ * Estimates Google SERP snippet pixel width (~Arial 14px) so meta descriptions
+ * never trigger desktop pixel-width truncation warnings (~920px+ threshold).
  */
-function formatSeoDescription(rawDesc: string, minPadSuffix = " Read routes, field notes & travel logistics on Lens & Latitude."): string {
+function estimateSeoDescriptionPx(text: string): number {
+  let px = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if ("MW@%mw#&".includes(ch)) px += 11.2;
+    else if ("ijlI1!|.,:;'\"` ".includes(ch)) px += 3.6;
+    else if ("frt()[]{}-/\\".includes(ch)) px += 5.0;
+    else if (ch >= "A" && ch <= "Z") px += 9.5;
+    else px += 7.3;
+  }
+  return Math.round(px);
+}
+
+/**
+ * Formats <meta name="description"> to stay within search engine ideal limits
+ * (105–134 characters and <= 880px) so snippets never truncate in search results.
+ */
+function formatSeoDescription(rawDesc: string, minPadSuffix = " Guides & real routes on Lens & Latitude."): string {
   let desc = rawDesc.replace(/\s+/g, " ").trim();
-  if (desc.length < 110) {
+  if (desc.length < 95) {
     desc = `${desc.replace(/\.$/, "")}.${minPadSuffix}`;
   }
-  if (desc.length <= 160) return desc;
-
-  const slice = desc.slice(0, 157);
-  const lastPeriod = slice.lastIndexOf(". ");
-  if (lastPeriod >= 120) {
-    return slice.slice(0, lastPeriod + 1).trim();
+  if (desc.length <= 134 && estimateSeoDescriptionPx(desc) <= 880) {
+    return desc;
   }
-  const lastSpace = slice.lastIndexOf(" ");
-  return `${(lastSpace > 120 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—]+$/, "").trim()}...`;
+
+  // Prefer ending cleanly at a sentence boundary when within safe length/pixel bounds
+  const candidates = desc.slice(0, 134);
+  const lastPeriod = candidates.lastIndexOf(". ");
+  if (lastPeriod >= 95 && estimateSeoDescriptionPx(candidates.slice(0, lastPeriod + 1)) <= 880) {
+    return candidates.slice(0, lastPeriod + 1).trim();
+  }
+
+  // Otherwise shrink word-by-word until both char count <= 132 and pixel width <= 875px
+  const words = desc.split(" ");
+  let built = "";
+  for (const w of words) {
+    const next = built ? `${built} ${w}` : w;
+    if (next.length > 131 || estimateSeoDescriptionPx(`${next}.`) > 875) {
+      break;
+    }
+    built = next;
+  }
+
+  let cleaned = (built || desc.slice(0, 128))
+    .replace(/[,;:\-–—&]+$/, "")
+    .replace(/\b(?:to|for|of|in|the|and|a|an|with|by|on|from|your|or|as|at)$/i, "")
+    .replace(/[,;:\-–—&\s]+$/, "")
+    .trim();
+
+  if (!/[.!?]$/.test(cleaned)) {
+    cleaned = `${cleaned}.`;
+  }
+  return cleaned;
 }
 
 /**
@@ -220,6 +269,9 @@ function toIsoSeoDates(dateStr?: string): { published: string; modified: string 
 export const DESTINATION_SLUGS: Record<string, AppView> = {
   "thailand": "thailand-diaries",
   "thailand-diaries": "thailand-diaries",
+  "thailand-2026": "thailand-2026-expedition",
+  "thailand-2026-expedition": "thailand-2026-expedition",
+  "thailand-dec-2026": "thailand-2026-expedition",
   "phuket": "thailand-diaries",
   "malaysia": "malaysia-expedition",
   "malaysia-expedition": "malaysia-expedition",
@@ -261,6 +313,7 @@ export const REVERSE_DESTINATION_SLUGS: Record<AppView, string> = {
   "portfolio": "portfolio",
   "destinations": "destinations",
   "thailand-diaries": "destination/thailand",
+  "thailand-2026-expedition": "destination/thailand-2026",
   "malaysia-expedition": "destination/malaysia",
   "amritsar-expedition": "destination/amritsar",
   "kerala-expedition": "destination/kerala",
@@ -276,90 +329,239 @@ export const REVERSE_DESTINATION_SLUGS: Record<AppView, string> = {
   "admin-newsletter": "admin/newsletter",
 };
 
-export const DESTINATION_SEO_DATA: Record<string, { title: string; heading: string; description: string; image: string; keywords: string[] }> = {
+export interface DestinationSeoEntry {
+  title: string;
+  heading: string;
+  description: string;
+  image: string;
+  keywords: string[];
+  duration: string;
+  budgetInr: string;
+  routeSummary: string;
+  highlights: string[];
+  geo: {
+    countryCode: string;
+    region: string;
+    placename: string;
+    latitude: number;
+    longitude: number;
+  };
+  faqs: Array<{ q: string; a: string }>;
+}
+
+export const DESTINATION_SEO_DATA: Record<string, DestinationSeoEntry> = {
   "thailand-diaries": {
-    title: "Thailand Diaries — Phuket & Island Guide | Lens & Latitude",
-    heading: "Thailand Diaries — Phuket & SE Asia Expeditions",
-    description: "Explore Khilesh Sammal's 5-day Thailand travel guide covering Phuket coastal routes, Ramada Plaza stays, island ferries, and field photography.",
+    title: "Thailand Diaries 2025 — Phuket & Phi Phi | Lens & Latitude",
+    heading: "Thailand Diaries 2025 — Phuket & Phi Phi Expedition",
+    description: "Explore Khilesh Sammal's 5-day 2025 Thailand travel guide covering Phuket coastal routes, Ramada Plaza stays, Phi Phi island ferries, and field photography.",
     image: "https://images.unsplash.com/photo-1681459878397-14dc6d270fe4?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["thailand itinerary from india", "phuket 5 day travel guide", "thailand island hopping", "thailand budget trip", "southeast asia slow travel"]
+    keywords: ["thailand itinerary from india", "phuket 5 day travel guide", "thailand island hopping", "thailand budget trip", "southeast asia slow travel"],
+    duration: "P5D",
+    budgetInr: "95000",
+    routeSummary: "Delhi → Phuket (HKT) → Phi Phi Islands → James Bond Island → Delhi",
+    highlights: ["Old Phuket Town", "Maya Bay & Pileh Lagoon", "Big Buddha & Bangla Road", "Phang Nga Bay"],
+    geo: { countryCode: "TH", region: "TH-83", placename: "Phuket, Thailand", latitude: 7.8804, longitude: 98.3923 },
+    faqs: [
+      { q: "What is the total budget for the 5-day Phuket Thailand Diaries 2025 trip?", a: "The complete 5-day Phuket and island-hopping trip budget was ₹95,000, covering flights (₹35,000), Ramada Plaza Chao Fah stay (₹9,000), island tours, spas, SIM/insurance, and local THB expenses." },
+      { q: "Which islands and landmarks are included in this Phuket itinerary?", a: "The route covers Old Phuket Town, Maya Bay and Pileh Lagoon in Phi Phi, Big Buddha, Bangla Road Patong, and James Bond Island in Phang Nga Bay." },
+      { q: "Where did the trip stay in Phuket?", a: "Base accommodation was Ramada Plaza by Wyndham Chao Fah in Phuket." }
+    ]
+  },
+  "thailand-2026-expedition": {
+    title: "Thailand Dec 2026 — Bangkok & Koh Chang | Lens & Latitude",
+    heading: "Thailand Expedition Dec 2026 — Bangkok, Koh Chang & Pattaya",
+    description: "8-day Dec 2026 Thailand itinerary from CCU covering Bangkok, Koh Chang snorkeling, Pattaya, ₹20k/pax flights, Agoda eSIM, hotels & expense ledger.",
+    image: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80&fm=webp",
+    keywords: ["thailand dec 2026 itinerary", "ccu to bangkok koh chang pattaya", "koh chang 3 nights itinerary", "thailand trip budget inr", "bangkok koh chang pattaya route"],
+    duration: "P8D",
+    budgetInr: "92841",
+    routeSummary: "CCU → Bangkok (2N) → Koh Chang (3N) → Pattaya (1N) → Bangkok (1N) → Delhi / CCU",
+    highlights: ["The Royal River Hotel & ICONSIAM", "Koh Chang Thai Garden Hill Resort & 3/4 Island Snorkeling", "Day 1 & Day 3 Scooty Loop", "XQ Pattaya & Silom Heritage Hotel"],
+    geo: { countryCode: "TH", region: "TH-23", placename: "Bangkok, Koh Chang & Pattaya, Thailand", latitude: 12.0642, longitude: 102.3137 },
+    faqs: [
+      { q: "What is the total expense in INR for the Dec 2026 Thailand expedition for 2 persons?", a: "Using a standardized rate of 1 THB = ₹2.78 INR, the 8-day trip totals ₹92,841 for 2 persons (₹46,421 per person), including ₹40,000 flights, ₹22,350 hotels, ₹10,338 transfers, ₹10,703 dinner budget, ₹6,950 activities, ₹1,700 Policybazaar insurance, and ₹800 Agoda eSIMs." },
+      { q: "How much does the Agoda eSIM and flights cost for Thailand Dec 2026?", a: "Round-trip flights cost ₹20,000 per person (returning via Air India BKK to Delhi and morning BKK to CCU), and Agoda eSIMs cost ₹400 per person for 10 days with 2 GB/day data." },
+      { q: "When is scooty rental planned in Koh Chang?", a: "Scooty is rented on Day 1 (Dec 10) and Day 3 (Dec 12) at ₹556/day (200 THB/day), while Day 2 (Dec 11) is dedicated to the 3/4 Island Snorkeling boat tour." }
+    ]
   },
   "malaysia-expedition": {
-    title: "Malaysia Expedition — KL & Penang Guide | Lens & Latitude",
-    heading: "The Malaysia Expedition — Kuala Lumpur & Penang",
-    description: "Visual travel dossier across Kuala Lumpur, Petronas Twin Towers, Batu Caves, and Penang street food culture with rail and island logistics.",
+    title: "Malaysia Expedition 2025 — KL & Langkawi | Lens & Latitude",
+    heading: "The Malaysia Expedition 2025 — Kuala Lumpur & Langkawi",
+    description: "Visual travel dossier across Kuala Lumpur, Petronas Twin Towers, Batu Caves, and Langkawi Kilim Geoforest Park with flights, hotels, and budget breakdown.",
     image: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["malaysia travel itinerary", "kuala lumpur and penang guide", "malaysia budget from india", "batu caves kuala lumpur", "malaysia slow travel"]
+    keywords: ["malaysia travel itinerary", "kuala lumpur and langkawi guide", "malaysia budget from india", "batu caves kuala lumpur", "malaysia slow travel"],
+    duration: "P8D",
+    budgetInr: "90000",
+    routeSummary: "Delhi → Kolkata → Kuala Lumpur → Langkawi → Kuala Lumpur → Kolkata → Delhi",
+    highlights: ["Petronas Twin Towers & KLCC Aquaria", "Batu Caves", "Kilim Geoforest Mangrove Safari", "Upper View Regalia & Ramada Encore Chinatown"],
+    geo: { countryCode: "MY", region: "MY-14", placename: "Kuala Lumpur & Langkawi, Malaysia", latitude: 3.1390, longitude: 101.6869 },
+    faqs: [
+      { q: "What was the total cost for the 8-day July 2025 Malaysia trip from India?", a: "The total outlay was ₹90,000, including ₹35,000 multi-leg flights (AirAsia CCU-KUL and domestic KL-Langkawi), ₹12,000 stays, ₹40,000 currency exchange (1,950 MYR), and ₹3,600 Policybazaar travel insurance & essentials." },
+      { q: "Which hotels were booked in Kuala Lumpur and Langkawi?", a: "Stays included Ramada Encore by Wyndham Chinatown (KL), Goldsands Hotel (Kuah, Langkawi), and Upper View Regalia (KL)." },
+      { q: "What are the top food stops on this Malaysia itinerary?", a: "Recommended restaurants include Alibaba and 41 Dishes in KL, Little India in Kuah Langkawi, and Adyar Ananda Bhavan in Kuala Lumpur." }
+    ]
   },
   "amritsar-expedition": {
-    title: "Amritsar Trail — Golden Temple & Heritage | Lens & Latitude",
-    heading: "Amritsar Cultural Trail — Golden Temple & Heritage",
-    description: "Experience the serenity of the Golden Temple, Wagah Border ceremony, Partition Museum, and authentic Punjabi culinary trails in Amritsar.",
+    title: "Amritsar Trail 2025 — Golden Temple | Lens & Latitude",
+    heading: "Amritsar Cultural Trail 2025 — Golden Temple & Heritage",
+    description: "Experience Sri Harmandir Sahib, Attari-Wagah Border ceremony, Gobindgarh Fort, and authentic Amritsari dhabas on a ₹15,000 high-efficiency blueprint.",
     image: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["amritsar travel itinerary", "golden temple photography guide", "wagah border ceremony timings", "punjab heritage travel", "slow travel itineraries India"]
+    keywords: ["amritsar travel itinerary", "golden temple photography guide", "wagah border ceremony timings", "punjab heritage travel", "slow travel itineraries India"],
+    duration: "P5D",
+    budgetInr: "15000",
+    routeSummary: "Delhi (Night Train) → Amritsar → Attari-Wagah Border → Amritsar (Volvo Bus) → Delhi",
+    highlights: ["Sri Harmandir Sahib Golden Temple", "Attari-Wagah Border Beating Retreat", "Gobindgarh Fort", "Kesar Da Dhaba & Bharawan Da Dhaba"],
+    geo: { countryCode: "IN", region: "IN-PB", placename: "Amritsar, Punjab, India", latitude: 31.6340, longitude: 74.8723 },
+    faqs: [
+      { q: "How much does a 4-day Amritsar trip from Delhi cost?", a: "Sharing a room at Ramada by Wyndham Amritsar and combining an IRCTC 3AC overnight train with a return RedBus Volvo AC sleeper bus keeps the budget at ₹15,000 per person." },
+      { q: "What time should you leave for the Wagah Border ceremony?", a: "Leave central Amritsar by 3:00 PM on scooty to clear traffic and reach the Attari-Wagah Border comfortably by 5:00 PM." },
+      { q: "Which local restaurants in Amritsar are must-visits?", a: "Kesar Da Dhaba, Bharawan Da Dhaba, Bhai Kulwant Singh Kulchawale, Kulcha Land, and Gianni/Ahuja Lassi spots." }
+    ]
   },
   "kerala-expedition": {
-    title: "Kerala Backwaters & Munnar Tea Trails | Lens & Latitude",
-    heading: "Kerala Backwaters & Munnar Tea Trails",
-    description: "Alleppey houseboat cruises, Fort Kochi heritage walks, and mist-covered Munnar tea plantation photography across God's Own Country.",
+    title: "Kerala & Kanyakumari 2025 Itinerary | Lens & Latitude",
+    heading: "Kerala & Kanyakumari 2025 — Varkala Cliffs & Southern Tip",
+    description: "7-day Dec 2025 coastal itinerary from Delhi to Trivandrum, Varkala cliff stays, Jatayu Earth's Center, Kappil Beach, and Kanyakumari border scooty run.",
     image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["kerala backwaters itinerary", "munnar tea plantations guide", "alleppey houseboat budget", "fort kochi walking trail", "slow travel itineraries India"]
+    keywords: ["kerala kanyakumari 2025 itinerary", "varkala cliff beach resort", "trivandrum padmanabhaswamy jatayu route", "kanyakumari scooty day trip", "slow travel itineraries India"],
+    duration: "P7D",
+    budgetInr: "45000",
+    routeSummary: "Delhi (DEL) → Trivandrum (TRV) → Varkala (3N) → Trivandrum → Kanyakumari → Delhi",
+    highlights: ["Shree Padmanabhaswamy Temple", "Elixir Cliff Beach Resort Varkala", "Jatayu Earth's Center & Kappil Beach", "Kanyakumari Three-Seas Confluence"],
+    geo: { countryCode: "IN", region: "IN-KL", placename: "Trivandrum, Varkala & Kanyakumari, South India", latitude: 8.7379, longitude: 76.7163 },
+    faqs: [
+      { q: "What is the per-person budget for the 2025 Kerala & Kanyakumari itinerary?", a: "The twin-sharing 7-day itinerary totals ₹45,000 per person including DEL-TRV flights (₹22,000), Elixir Cliff Beach Resort & Hotel Saj Lucia stays (₹10,750), rail/scooty rentals, and Kerala Sadhya meals." },
+      { q: "Can you do Kanyakumari as a scooty day trip from Trivandrum?", a: "Yes, departing Hotel Saj Lucia in Trivandrum at 6:00 AM covers the ~85-90 km ride each way to Kumari Amman Temple and the three-seas confluence comfortably before returning the same evening." },
+      { q: "Where are the best stays in Varkala and Trivandrum on this route?", a: "Elixir Cliff Beach Resort & Spa on Varkala Cliff and Hotel Saj Lucia in central Trivandrum." }
+    ]
   },
   "patal-bhuvaneshwar-expedition": {
-    title: "Patal Bhuvaneshwar Cave Temple Guide | Lens & Latitude",
-    heading: "Patal Bhuvaneshwar — Sacred Cave Temple Expedition",
-    description: "Journey into the subterranean limestone cave temple in the Kumaon Himalayas, with Kathgodam transit tips, cave timings, and local folklore.",
+    title: "Patal Bhuvaneshwar Cave Guide 2025 | Lens & Latitude",
+    heading: "Patal Bhuvaneshwar 2025 — Kumaon Cave Loop",
+    description: "5-day 2025 mountain scooty loop from Haldwani & Kathgodam across Nainital, Kainchi Dham, Patal Bhuvaneshwar cave temple, and Jageshwar Dham.",
     image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["patal bhuvaneshwar cave temple", "patal bhuvaneshwar timings and route", "kathgodam to pithoragarh", "kumaon slow travel", "slow travel itineraries India"]
+    keywords: ["patal bhuvaneshwar cave temple", "patal bhuvaneshwar timings and route", "kathgodam to pithoragarh", "kumaon slow travel", "slow travel itineraries India"],
+    duration: "P5D",
+    budgetInr: "20500",
+    routeSummary: "Haldwani / Kathgodam → Nainital → Kainchi Dham → Patal Bhuvaneshwar → Jageshwar → Almora → Nainital → Haldwani",
+    highlights: ["Kainchi Dham Ashram", "Patal Bhuvaneshwar Limestone Cave", "Jageshwar Dham Temples", "Kathgodam Bike Rental Loop"],
+    geo: { countryCode: "IN", region: "IN-UT", placename: "Patal Bhuvaneshwar & Kumaon, Uttarakhand, India", latitude: 29.7544, longitude: 80.0897 },
+    faqs: [
+      { q: "How much does the 5-day Patal Bhuvaneshwar scooty trip cost?", a: "The complete 5-day Kumaon loop costs ₹20,500 per person, covering 4 nights stay (₹14,000), Kathgodam two-wheeler rental & fuel (₹2,500), food trails (₹3,500), and cave guide fees (₹500)." },
+      { q: "Should you visit the Patal Bhuvaneshwar cave on the arrival evening or next morning?", a: "Arrive in Patal Bhuvaneshwar on Day 2 to rest at Hotel Moon or BN Resort after the long highway drive from Kainchi Dham, then enter the cave for morning darshan at 8:00 AM on Day 3." },
+      { q: "Where can you rent a scooty or motorcycle in Kathgodam?", a: "Rent serviced mountain bikes or scooties directly at Kathgodam railhead via Uttarakhand Bike Rental." }
+    ]
   },
   "rishikesh-expedition": {
-    title: "Rishikesh Yoga & River Rafting Guide | Lens & Latitude",
-    heading: "Rishikesh Yoga & White Water Rafting Expedition",
-    description: "Witness evening Ganga Aarti, cross Laxman Jhula, ride Ganga rapids, and explore peaceful Himalayan riverside retreats in Rishikesh.",
+    title: "Rishikesh & Mussoorie Guide 2025 | Lens & Latitude",
+    heading: "Rishikesh & Mussoorie 2025 — Ganges & Himalayan Foothills",
+    description: "4-day 2025 Uttarakhand itinerary from Delhi covering Haridwar, Triveni Ghat Ganga Aarti, Rishikesh river rafting, Landour Bakehouse, and Dehradun.",
     image: "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["rishikesh travel guide", "rishikesh river rafting cost", "ganga aarti triveni ghat timings", "uttarakhand weekend trip", "slow travel itineraries India"]
+    keywords: ["rishikesh travel guide", "rishikesh river rafting cost", "ganga aarti triveni ghat timings", "uttarakhand weekend trip", "slow travel itineraries India"],
+    duration: "P4D",
+    budgetInr: "15000",
+    routeSummary: "Delhi → Haridwar → Rishikesh → Dehradun → Mussoorie / Landour → Dehradun → Delhi",
+    highlights: ["Triveni Ghat Ganga Aarti", "Ganges White-Water Rafting", "Landour Bakehouse & Lal Tibba", "Char Dukan & Kempty Falls"],
+    geo: { countryCode: "IN", region: "IN-UT", placename: "Rishikesh, Landour & Dehradun, Uttarakhand, India", latitude: 30.1033, longitude: 78.2948 },
+    faqs: [
+      { q: "What is the total budget for the 4-day Rishikesh & Mussoorie circuit?", a: "The complete 4-day loop from Delhi totals ₹15,000 per person including RedBus coach fares (₹2,500), 3 nights accommodation (₹6,000), scooty hire & fuel (₹1,000), Landour food trails (₹2,500), and rafting captures (₹500)." },
+      { q: "How do you combine Rishikesh rafting and Landour in one weekend trip?", a: "Raft in Rishikesh on Day 2 morning, take an auto to Dehradun to rent a scooty up to Mussoorie by evening, and catch sunrise at Lal Tibba and Landour Bakehouse on Day 3." },
+      { q: "Where can you watch evening Ganga Aarti in Rishikesh?", a: "Evening Ganga Aarti is attended at Triveni Ghat on Day 1 after an afternoon Mansa Devi stopover in Haridwar." }
+    ]
   },
   "goa-expedition": {
-    title: "Goa Coastal & Heritage Trail | Lens & Latitude",
-    heading: "Goa Coastal & Heritage Trail",
-    description: "Explore Old Goa Latin quarters, colorful Fontainhas lanes, quiet South & North Goa beaches, and golden-hour coastal photography.",
+    title: "Jagannath Puri & Goa Circuit 2024 | Lens & Latitude",
+    heading: "Jagannath Puri to Sea 2024 — Odisha & Goa Dual-Coast Loop",
+    description: "5-day July 2024 dual-coast India route flying from Delhi to Jagannath Puri and across to Goa for Panjim Latin quarters, Aguada Fort, and North Goa beaches.",
     image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["goa slow travel itinerary", "fontainhas old goa walking trail", "south goa quiet beaches", "goa documentary photography", "slow travel itineraries India"]
+    keywords: ["jagannath puri goa 2024 itinerary", "delhi odisha goa flight circuit", "aguada fort panjim scooty trail", "north goa budget itinerary", "slow travel itineraries India"],
+    duration: "P5D",
+    budgetInr: "54800",
+    routeSummary: "Delhi (DEL) → Jagannath Puri (Odisha) → Goa Dabolim (GOI) → Panjim → Aguada Fort → Calangute → Delhi",
+    highlights: ["Shree Jagannath Puri Temple", "Panjim Fontainhas Latin Quarters", "Aguada Fort & Baga Beach", "Mushroom Hostel Dabolim & Calangute"],
+    geo: { countryCode: "IN", region: "IN-GA", placename: "Puri, Odisha & North Goa, India", latitude: 15.4909, longitude: 73.8278 },
+    faqs: [
+      { q: "When did the Jagannath Puri to Goa dual-coast expedition take place?", a: "This 5-day / 4-night dual-coast circuit took place in July 2024, linking Jagannath Puri on India's east coast with Panjim and Calangute in Goa on the west coast." },
+      { q: "What was the total budget for the July 2024 Puri & Goa loop?", a: "Total cost was ₹54,800 per person, covering multi-state flights (₹30,000), 4 nights stays (₹11,800), Goa scooty hire & petrol (₹3,000), food shacks (₹5,000), and sightseeing (₹5,000)." },
+      { q: "Which beaches and heritage sites are covered in Goa?", a: "Panjim Latin quarters, Fort Aguada coastal cliffs, Baga Beach, and Calangute stays near Dabolim Airport." }
+    ]
   },
   "vietnam-expedition": {
-    title: "Vietnam Expedition — Hanoi & Ha Long Bay | Lens & Latitude",
-    heading: "Vietnam Expedition — Saigon, Hanoi, Ha Long & Ninh Binh",
-    description: "Complete 9-day Vietnam itinerary covering Ho Chi Minh City, Hanoi Old Quarter, Ha Long Bay overnight cruise, and Ninh Binh limestone karsts.",
+    title: "Vietnam July 2026 — Hanoi & Ha Long Bay | Lens & Latitude",
+    heading: "Vietnam Expedition July 2026 — Saigon, Hanoi, Ha Long & Ninh Binh",
+    description: "Complete 9-day July 2026 Vietnam itinerary for 2 persons covering Ho Chi Minh City, Hanoi Old Quarter, Aurora Ha Long Bay cruise, and Ninh Binh karsts.",
     image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["vietnam 9 day itinerary", "vietnam trip from india", "ha long bay ninh binh route", "hanoi old quarter guide", "southeast asia slow travel"]
+    keywords: ["vietnam 9 day itinerary", "vietnam trip from india july 2026", "ha long bay ninh binh route", "hanoi old quarter guide", "southeast asia slow travel"],
+    duration: "P9D",
+    budgetInr: "150000",
+    routeSummary: "Delhi → Ho Chi Minh City (1N) → Hanoi (2N) → Ha Long Bay Aurora Cruise (1N) → Bai Chay (1N) → Ninh Binh (2N) → Delhi",
+    highlights: ["Ben Thanh Night Market & War Remnants Museum", "Hanoi Old Quarter & Train Street", "Aurora Overnight Ha Long Bay Cruise", "Mua Cave Peak & Trang An Boat Tour"],
+    geo: { countryCode: "VN", region: "VN-HN", placename: "Saigon, Hanoi, Ha Long Bay & Ninh Binh, Vietnam", latitude: 20.9101, longitude: 107.1839 },
+    faqs: [
+      { q: "What is the total budget for 2 persons on the 9-day July 2026 Vietnam trip?", a: "Total budget is ₹1,50,000 for 2 persons (~₹75,000/person), including ₹33,500 flights, ₹24,000 Aurora Ha Long Bay Cruise, ₹27,500 hotels, ₹20,000 dining, ₹20,000 activities, ₹10,000 internal buses/Grab, ₹10,000 shopping, and ₹5,000 official Vietnam E-Visas." },
+      { q: "Where do you apply for the official Vietnam E-Visa from India?", a: "Apply strictly on Vietnam's official Immigration Department portal (evisa.gov.vn) for ₹2,500 per person." },
+      { q: "What restaurants and hotels are recommended on this Vietnam route?", a: "Stays include Bay View Hotel (Saigon), Hanoi Sail Hotel (Old Quarter), Muong Thanh Grand Bai Chay, Tam Coc Marine Villa, and Radisson Blu IGI Delhi. Top food stops include Banh Mi 25, Maazi, Vannakam, Saffron, and Oasis Cafe." }
+    ]
   },
   "mulki-expedition": {
     title: "Mulki Surfing & River Kayaking Guide | Lens & Latitude",
     heading: "Mulki Surfing & River Kayaking Expedition",
-    description: "Catch clean morning swells on Karnataka's coast, kayak through calm Shambhavi river mangroves, and unwind in coastal surf camps at Mulki.",
+    description: "Catch morning swells on Karnataka's coast, kayak calm Shambhavi river mangroves, and explore upcoming surf camp field notes in Mulki.",
     image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["mulki surfing india", "shambhavi river kayaking", "karnataka coastal travel guide", "mantra surf club mulki", "slow travel itineraries India"]
+    keywords: ["mulki surfing india", "shambhavi river kayaking", "karnataka coastal travel guide", "mantra surf club mulki", "slow travel itineraries India"],
+    duration: "P4D",
+    budgetInr: "18000",
+    routeSummary: "Mangaluru → Mulki Coast → Shambhavi River Backwaters",
+    highlights: ["Arabian Sea Beginner Surf Swells", "Shambhavi River Stand-Up Paddling", "Coastal Ashram Surf Camps"],
+    geo: { countryCode: "IN", region: "IN-KA", placename: "Mulki, Karnataka, India", latitude: 13.0913, longitude: 74.7931 },
+    faqs: [
+      { q: "What activities is Mulki best known for?", a: "Mulki on the Karnataka coast is India's pioneering hub for beginner ocean surfing and flatwater kayaking on the Shambhavi river." }
+    ]
   },
   "andaman-expedition": {
     title: "Andaman Islands & Radhanagar Guide | Lens & Latitude",
     heading: "Andaman Islands — Radhanagar Beach & Coral Reefs",
     description: "Scuba diving in Havelock Island, bioluminescent night kayaking, Neil Island coral reefs, and sunset photography along Radhanagar Beach.",
     image: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["andaman islands itinerary", "havelock radhanagar beach guide", "andaman ferry booking port blair", "scuba diving havelock cost", "slow travel itineraries India"]
+    keywords: ["andaman islands itinerary", "havelock radhanagar beach guide", "andaman ferry booking port blair", "scuba diving havelock cost", "slow travel itineraries India"],
+    duration: "P6D",
+    budgetInr: "45000",
+    routeSummary: "Port Blair → Havelock Island (Swaraj Dweep) → Neil Island → Port Blair",
+    highlights: ["Radhanagar Beach Sunsets", "Elephant Beach Snorkeling", "Havelock Scuba Diving"],
+    geo: { countryCode: "IN", region: "IN-AN", placename: "Havelock Island & Port Blair, Andaman & Nicobar Islands, India", latitude: 11.9761, longitude: 92.9876 },
+    faqs: [
+      { q: "Which islands are covered in the upcoming Andaman Islands guide?", a: "Port Blair, Swaraj Dweep (Havelock Island / Radhanagar Beach), and Shaheed Dweep (Neil Island)." }
+    ]
   },
   "philippines-expedition": {
     title: "Philippines Island Hopping Guide | Lens & Latitude",
     heading: "Philippines Island Hopping Expedition",
     description: "El Nido emerald lagoons, Coron reef and wreck diving, and slow island-hopping logistics across the Palawan and Philippine archipelago.",
     image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["philippines island hopping guide", "el nido coron palawan itinerary", "philippines visa for indians", "southeast asia expedition", "documentary photography portfolio"]
+    keywords: ["philippines island hopping guide", "el nido coron palawan itinerary", "philippines visa for indians", "southeast asia expedition", "documentary photography portfolio"],
+    duration: "P8D",
+    budgetInr: "85000",
+    routeSummary: "Manila → Coron → El Nido (Palawan) → Manila",
+    highlights: ["El Nido Big & Small Lagoons", "Coron Kayangan Lake", "Palawan Island Hopping"],
+    geo: { countryCode: "PH", region: "PH-PLW", placename: "El Nido & Coron, Palawan, Philippines", latitude: 11.1956, longitude: 119.4075 },
+    faqs: [
+      { q: "Which islands focus on reef diving and lagoons in Palawan?", a: "El Nido (Bacuit Archipelago lagoons) and Coron (limestone lakes and coral reefs) in Palawan, Philippines." }
+    ]
   },
   "nepal-expedition": {
     title: "Nepal Himalayan Heights — Pokhara Guide | Lens & Latitude",
     heading: "Nepal Himalayan Heights — Kathmandu & Pokhara",
     description: "Annapurna sunrise vistas, Phewa Lake serenity, Kathmandu Valley heritage stupas, and Himalayan mountain road logistics across Nepal.",
     image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80&fm=webp",
-    keywords: ["nepal itinerary from india", "kathmandu pokhara budget trip", "annapurna viewpoint sarangkot", "nepal road trip guide", "slow travel itineraries India"]
+    keywords: ["nepal itinerary from india", "kathmandu pokhara budget trip", "annapurna viewpoint sarangkot", "nepal road trip guide", "slow travel itineraries India"],
+    duration: "P6D",
+    budgetInr: "25000",
+    routeSummary: "Delhi / Border → Kathmandu → Pokhara (Phewa Lake & Sarangkot) → Return",
+    highlights: ["Boudhanath & Swayambhunath Stupas", "Phewa Lake Pokhara", "Sarangkot Annapurna Sunrise"],
+    geo: { countryCode: "NP", region: "NP-P4", placename: "Kathmandu & Pokhara, Nepal", latitude: 28.2096, longitude: 83.9856 },
+    faqs: [
+      { q: "What cities are paired in the Nepal Himalayan Heights route?", a: "The cultural heritage valleys of Kathmandu and lakeside Himalayan vistas of Pokhara (Sarangkot and Phewa Lake)." }
+    ]
   }
 };
 
@@ -437,14 +639,14 @@ export function isKnownRoute(pathname: string): boolean {
   if (lower.startsWith("/blog/")) {
     const parts = cleanPath.split("/").filter(Boolean);
     if (parts.length === 2) {
-      return getBlogPostById(parts[1]) !== null;
+      return getBlogSummaryById(parts[1]) !== null;
     }
     return false;
   }
 
   // Root-level article slugs (e.g. /thailand-trip-cost-from-india) use O(1) index lookup.
   const rootParts = cleanPath.split("/").filter(Boolean);
-  if (rootParts.length === 1 && getRootSlugPost(rootParts[0]) !== null) {
+  if (rootParts.length === 1 && getRootSlugSummary(rootParts[0]) !== null) {
     return true;
   }
 
@@ -538,7 +740,7 @@ export function parseCurrentRoute(pathname: string, hash: string = ""): RouteSta
       return { view: "blog-archive", activeBlogPostId: null };
     }
     const blogSlug = parts[1];
-    const post = getBlogPostById(blogSlug);
+    const post = getBlogSummaryById(blogSlug);
     return {
       view: "blog-archive",
       activeBlogPostId: post ? post.id : blogSlug
@@ -568,7 +770,7 @@ export function parseCurrentRoute(pathname: string, hash: string = ""): RouteSta
   // Match root-level blog post URLs (e.g. /thailand-trip-cost-from-india) via O(1) lookup.
   const rootParts = cleanPath.split("/").filter(Boolean);
   if (rootParts.length === 1) {
-    const matchedRootPost = getRootSlugPost(rootParts[0]);
+    const matchedRootPost = getRootSlugSummary(rootParts[0]);
     if (matchedRootPost) {
       return {
         view: "blog-archive",
@@ -604,7 +806,7 @@ export function routeToPath(view: AppView, activeBlogPostId: string | null): str
   if (view === "admin-newsletter") return "/admin/newsletter";
   if (view === "blog-archive") {
     if (!activeBlogPostId) return "/blog";
-    const matchedPost = getBlogPostById(activeBlogPostId);
+    const matchedPost = getBlogSummaryById(activeBlogPostId);
     if (matchedPost?.rootSlug) {
       return `/${matchedPost.id}`;
     }
@@ -619,10 +821,9 @@ export function routeToPath(view: AppView, activeBlogPostId: string | null): str
   return "/";
 }
 
-// Memoized caches keep repeated SSR renders and client route transitions O(1).
-const SEO_CACHE_MAX_SIZE = 250;
+// Memoized cache keeps repeated SSR renders and client route transitions O(1).
+export const SEO_CACHE_MAX_SIZE = 250;
 const seoMetadataCache = new Map<string, SeoMetadata>();
-const ssrBodyHtmlCache = new Map<string, string>();
 
 /**
  * Generate complete SEO Metadata and JSON-LD for any route pathname or view
@@ -650,7 +851,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
   }
 
   let title = "Lens & Latitude | Travel Photography & Expeditions";
-  let description = "Explore travel photography and slow travel expeditions on Lens & Latitude. Khilesh Sammal shares real routes, clear maps, and budgets for India and Asia.";
+  let description = "Travel photography and slow-travel routes in India and Asia by Khilesh Sammal with real maps, fares, and trip budgets.";
   let canonicalPath = routeToPath(view, blogId);
   let ogImage = `${DOMAIN}/og-image.jpg`;
   let ogType: "website" | "article" | "profile" = "website";
@@ -665,7 +866,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
     "@id": `${DOMAIN}/#author`,
     "name": "Khilesh Sammal",
     "jobTitle": "Travel Writer, Photographer & Performance Marketer",
-    "image": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80&fm=webp",
+    "image": `${DOMAIN}/assets/aistudio/Khilesh_Sammal__Explore__Learn__Grow_7e517c2e.png`,
     "url": `${DOMAIN}/bio`,
     "sameAs": SOCIAL_PROFILES
   };
@@ -707,6 +908,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
   };
 
   let schemaData: any = null;
+  let geoMeta: SeoMetadata["geoMeta"];
 
   if (!routeIsKnown) {
     title = "Page Not Found | Lens & Latitude";
@@ -1024,7 +1226,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
     ogType = "profile";
     title = "About Khilesh Sammal — Bio | Lens & Latitude";
     description = "Khilesh Sammal is a full-stack marketer and travel photographer documenting slow-travel blueprints, mountain routes, and expeditions on Lens & Latitude.";
-    ogImage = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80&fm=webp";
+    ogImage = `${DOMAIN}/assets/aistudio/Tropical_Island_Boat_Adventure_8bae34b6.png`;
     heading = "About Khilesh Sammal";
     summary = description;
     keywords = ["khilesh sammal", "travel photographer uttarakhand", "documentary photography portfolio", "slow travel writer india", "haldwani photographer"];
@@ -1045,7 +1247,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
             "@id": `${DOMAIN}/#author`,
             "name": "Khilesh Sammal",
             "jobTitle": "Full-Stack Marketer & Travel Photographer",
-            "image": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80&fm=webp",
+            "image": `${DOMAIN}/assets/aistudio/Tropical_Island_Boat_Adventure_8bae34b6.png`,
             "url": `${DOMAIN}/bio`,
             "sameAs": SOCIAL_PROFILES
           }
@@ -1133,7 +1335,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
     };
   } else if (view === "blog-archive") {
     if (blogId) {
-      const post = getBlogPostById(blogId);
+      const post = getBlogSummaryById(blogId);
       if (post) {
         const postPath = routeToPath("blog-archive", post.id);
         const postCanonicalUrl = `${DOMAIN}${postPath}`;
@@ -1270,8 +1472,8 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
           {
             "@type": "ItemList",
             "@id": `${DOMAIN}/blog#postlist`,
-            "numberOfItems": DETAILED_BLOG_POSTS.length,
-            "itemListElement": DETAILED_BLOG_POSTS.slice(0, 12).map((post, idx) => ({
+            "numberOfItems": BLOG_POST_SUMMARIES.length,
+            "itemListElement": BLOG_POST_SUMMARIES.slice(0, 12).map((post, idx) => ({
               "@type": "ListItem",
               "position": idx + 1,
               "name": post.title,
@@ -1297,6 +1499,13 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
     heading = destInfo.heading;
     summary = destInfo.description;
     keywords = destInfo.keywords;
+    geoMeta = {
+      region: destInfo.geo.region,
+      placename: destInfo.geo.placename,
+      latitude: destInfo.geo.latitude,
+      longitude: destInfo.geo.longitude,
+    };
+    const destUrl = `${DOMAIN}${canonicalPath}`;
     schemaData = {
       "@context": "https://schema.org",
       "@graph": [
@@ -1304,35 +1513,82 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
         authorRef,
         {
           "@type": "WebPage",
-          "@id": `${DOMAIN}${canonicalPath}#webpage`,
+          "@id": `${destUrl}#webpage`,
           "name": heading,
           "description": description,
           "keywords": destInfo.keywords,
-          "url": `${DOMAIN}${canonicalPath}`,
+          "url": destUrl,
           "image": destInfo.image,
           "publisher": { "@id": `${DOMAIN}/#organization` },
           "author": { "@id": `${DOMAIN}/#author` },
+          "inLanguage": "en-US",
           "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": ["h1", "h2", "p"]
+            "cssSelector": ["h1", "h2", "h3", "p"]
           },
-          "mainEntity": {
-            "@type": "TouristDestination",
-            "@id": `${DOMAIN}${canonicalPath}#destination`,
-            "name": heading,
-            "description": description,
-            "image": destInfo.image,
-            "url": `${DOMAIN}${canonicalPath}`,
-            "touristType": ["Slow Travel", "Solo Traveler", "Photography Expedition", "Backpacking Guide"]
+          "mainEntity": { "@id": `${destUrl}#trip` }
+        },
+        {
+          "@type": "TouristDestination",
+          "@id": `${destUrl}#destination`,
+          "name": destInfo.geo.placename,
+          "description": description,
+          "image": destInfo.image,
+          "url": destUrl,
+          "touristType": ["Slow Travel", "Solo Traveler", "Photography Expedition", "Backpacking Guide"],
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": destInfo.geo.latitude,
+            "longitude": destInfo.geo.longitude
           }
         },
         {
+          "@type": "TouristTrip",
+          "@id": `${destUrl}#trip`,
+          "name": heading,
+          "description": `${description} Route: ${destInfo.routeSummary}.`,
+          "touristType": ["Slow Travel", "Independent Traveler", "Documentary Photography"],
+          "url": destUrl,
+          "image": destInfo.image,
+          "provider": { "@id": `${DOMAIN}/#organization` },
+          "offers": {
+            "@type": "Offer",
+            "price": destInfo.budgetInr,
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": destUrl
+          },
+          "itinerary": {
+            "@type": "ItemList",
+            "numberOfItems": destInfo.highlights.length,
+            "itemListElement": destInfo.highlights.map((placeName, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "name": placeName
+            }))
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${destUrl}#faq`,
+          "url": destUrl,
+          "inLanguage": "en-US",
+          "mainEntity": destInfo.faqs.map((faq) => ({
+            "@type": "Question",
+            "name": faq.q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.a
+            }
+          }))
+        },
+        {
           "@type": "BreadcrumbList",
-          "@id": `${DOMAIN}${canonicalPath}#breadcrumb`,
+          "@id": `${destUrl}#breadcrumb`,
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
             { "@type": "ListItem", "position": 2, "name": "Expeditions", "item": `${DOMAIN}/destinations` },
-            { "@type": "ListItem", "position": 3, "name": heading, "item": `${DOMAIN}${canonicalPath}` }
+            { "@type": "ListItem", "position": 3, "name": heading, "item": destUrl }
           ]
         }
       ]
@@ -1351,6 +1607,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
     heading,
     summary,
     keywords,
+    geoMeta,
     articleMeta
   };
 
@@ -1401,6 +1658,18 @@ export function updatePageSeo(view: AppView, activeBlogPostId: string | null) {
   } else {
     removeMetaTag('meta[name="keywords"]');
   }
+
+  // GEO meta synchronization (country/city coordinates per destination route)
+  const activeGeo = meta.geoMeta ?? {
+    region: "IN-UT",
+    placename: "Haldwani, Uttarakhand, India",
+    latitude: 29.2183,
+    longitude: 79.513,
+  };
+  setMetaTag('meta[name="geo.region"]', "name", "geo.region", activeGeo.region);
+  setMetaTag('meta[name="geo.placename"]', "name", "geo.placename", activeGeo.placename);
+  setMetaTag('meta[name="geo.position"]', "name", "geo.position", `${activeGeo.latitude};${activeGeo.longitude}`);
+  setMetaTag('meta[name="ICBM"]', "name", "ICBM", `${activeGeo.latitude}, ${activeGeo.longitude}`);
 
   // OpenGraph
   setMetaTag('meta[property="og:type"]', "property", "og:type", meta.ogType);
@@ -1457,518 +1726,42 @@ export function updatePageSeo(view: AppView, activeBlogPostId: string | null) {
   syncHreflang("en");
   syncHreflang("x-default");
 
-  // 4. Update JSON-LD Script (Single clean script element)
-  let jsonLdScript = document.querySelector('script[id="dynamic-jsonld"]') as HTMLScriptElement | null;
-  if (meta.schemaData) {
-    if (!jsonLdScript) {
-      jsonLdScript = document.createElement("script");
-      jsonLdScript.id = "dynamic-jsonld";
-      jsonLdScript.type = "application/ld+json";
-      document.head.appendChild(jsonLdScript);
-    }
-    jsonLdScript.textContent = JSON.stringify(meta.schemaData);
-  } else if (jsonLdScript) {
-    jsonLdScript.remove();
-  }
+  // 4. Update JSON-LD Scripts (emit one top-level @type script per entity for SEO/AEO/GEO compatibility)
+  document.querySelectorAll('script[data-seo-jsonld="true"], script[id="dynamic-jsonld"]').forEach((el) => el.remove());
+  const entities = expandSchemaEntities(meta.schemaData);
+  entities.forEach((entity, idx) => {
+    const script = document.createElement("script");
+    if (idx === 0) script.id = "dynamic-jsonld";
+    script.setAttribute("data-seo-jsonld", "true");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(entity);
+    document.head.appendChild(script);
+  });
 }
 
 /**
- * Server-side HTML Head Meta Tag, Structured Data & Semantic Crawler Context Injector
+ * Expands a JSON-LD `@graph` document into individual top-level Schema.org entity objects
+ * with `"@context": "https://schema.org"` and `"@type"` at root so both Google Rich Results
+ * and simpler AI/GEO visibility parsers detect every Schema.org entity type reliably.
  */
-export function injectSeoTagsIntoHtml(
-  htmlTemplate: string,
-  pathname: string,
-  renderedAppHtml?: string
-): string {
-  const meta = getSeoMetadata(pathname);
-  const route = parseCurrentRoute(pathname);
-  const matchedPost =
-    route.view === "blog-archive" && route.activeBlogPostId
-      ? getBlogPostById(route.activeBlogPostId)
-      : null;
-
-  const imgW = meta.ogType === "article" ? "1600" : "1200";
-  const imgH = meta.ogType === "article" ? "900" : "630";
-
-  let modified = htmlTemplate;
-
-  // Replace Title tag
-  modified = modified.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
-
-  // Replace Robots, Googlebot, Bingbot & Description meta
-  modified = modified.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${escapeAttr(meta.robots)}" />`);
-  modified = modified.replace(/<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/i, `<meta name="googlebot" content="${escapeAttr(meta.robots)}" />`);
-  modified = modified.replace(/<meta\s+name="bingbot"\s+content="[^"]*"\s*\/?>/i, `<meta name="bingbot" content="${escapeAttr(meta.robots)}" />`);
-  modified = modified.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeAttr(meta.description)}" />`);
-
-  // Replace canonical & hreflang links
-  modified = modified.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}" />`);
-  modified = modified.replace(/<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="en" href="${escapeAttr(meta.canonicalUrl)}" />`);
-  modified = modified.replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="x-default" href="${escapeAttr(meta.canonicalUrl)}" />`);
-
-  // Replace OG tags & dimensions
-  modified = modified.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeAttr(meta.title)}" />`);
-  modified = modified.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${escapeAttr(meta.description)}" />`);
-  modified = modified.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${escapeAttr(meta.canonicalUrl)}" />`);
-  modified = modified.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${escapeAttr(meta.ogImage)}" />`);
-  modified = modified.replace(/<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:width" content="${imgW}" />`);
-  modified = modified.replace(/<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:height" content="${imgH}" />`);
-  modified = modified.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${escapeAttr(meta.heading)}" />`);
-  modified = modified.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${escapeAttr(meta.ogType)}" />`);
-
-  // Replace Twitter tags
-  modified = modified.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:url" content="${escapeAttr(meta.canonicalUrl)}" />`);
-  modified = modified.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`);
-  modified = modified.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`);
-  modified = modified.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />`);
-  modified = modified.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image:alt" content="${escapeAttr(meta.heading)}" />`);
-
-  // Optional Bing Webmaster verification tag from runtime env
-  const bingVerification = typeof process !== "undefined" ? process.env?.BING_SITE_VERIFICATION : "";
-  if (bingVerification && !modified.includes('name="msvalidate.01"')) {
-    modified = modified.replace(
-      '<meta name="google-site-verification"',
-      `<meta name="msvalidate.01" content="${escapeAttr(bingVerification)}" />\n    <meta name="google-site-verification"`
-    );
+export function expandSchemaEntities(schemaData: any): Record<string, unknown>[] {
+  if (!schemaData || typeof schemaData !== "object") return [];
+  const context = schemaData["@context"] || "https://schema.org";
+  if (Array.isArray(schemaData["@graph"])) {
+    return schemaData["@graph"]
+      .filter((item: unknown): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+      .map((item: Record<string, unknown>) => ({
+        "@context": context,
+        ...item,
+      }));
   }
-
-  // Strip any stale dynamic keywords/article:* OG tags and inject cleanly when serving an article
-  modified = modified.replace(/\s*<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/gi, "");
-  modified = modified.replace(/\s*<meta\s+property="article:(?:published_time|modified_time|section|author)"\s+content="[^"]*"\s*\/?>/gi, "");
-  if (meta.keywords && meta.keywords.length > 0) {
-    modified = modified.replace("</head>", `    <meta name="keywords" content="${escapeAttr(meta.keywords.join(", "))}" />\n  </head>`);
-  }
-  if (meta.ogType === "article" && meta.articleMeta) {
-    const articleTags = [
-      `<meta property="article:published_time" content="${escapeAttr(meta.articleMeta.publishedTime)}" />`,
-      `<meta property="article:modified_time" content="${escapeAttr(meta.articleMeta.modifiedTime)}" />`,
-      `<meta property="article:section" content="${escapeAttr(meta.articleMeta.section)}" />`,
-      `<meta property="article:author" content="${escapeAttr(meta.articleMeta.author)}" />`
-    ].join("\n    ");
-    modified = modified.replace("</head>", `    ${articleTags}\n  </head>`);
-  }
-
-  // Replace existing Schema.org JSON-LD cleanly (never duplicate scripts)
-  const existingJsonLdRegex = /<script\s+id="dynamic-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i;
-  if (meta.schemaData) {
-    const safeJson = JSON.stringify(meta.schemaData).replace(/</g, "\\u003c");
-    const jsonLdTag = `<script id="dynamic-jsonld" type="application/ld+json">${safeJson}</script>`;
-    if (existingJsonLdRegex.test(modified)) {
-      modified = modified.replace(existingJsonLdRegex, jsonLdTag);
-    } else {
-      modified = modified.replace("</head>", `    ${jsonLdTag}\n  </head>`);
-    }
-  } else if (existingJsonLdRegex.test(modified)) {
-    modified = modified.replace(existingJsonLdRegex, "");
-  }
-
-  if (renderedAppHtml) {
-    // Embed exact React SSR markup with no extra whitespace nodes so hydrateRoot matches node-for-node
-    modified = modified.replace(
-      /<div id="root">[\s\S]*?<\/div>(?:\s*<noscript>[\s\S]*?<\/noscript>)?/i,
-      () => `<div id="root">${renderedAppHtml}</div>`
-    );
-  } else {
-    const ssrHtml = buildSsrRouteBody(meta, route, matchedPost);
-    modified = modified.replace(
-      /<div id="root">[\s\S]*?<\/div>(?:\s*<noscript>[\s\S]*?<\/noscript>)?/i,
-      () => `<div id="root">\n${ssrHtml}\n    </div>`
-    );
-  }
-
-  return modified;
+  return [schemaData as Record<string, unknown>];
 }
 
-/**
- * Builds clean, accessible, high-readability semantic HTML inside <div id="root">
- * so both non-JS crawlers / SEO analyzers and screen readers parse rich page structure,
- * heading hierarchy (H1 -> H2 -> H3), natural keyword density, and >300 words on every core page.
- * Results are memoized per canonical route+heading so repeat SSR requests pay O(1) cost.
- * React 19 createRoot cleanly replaces #root children upon hydration.
- */
-const SSR_INLINE_LINK_REGEX = /(?:\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\))|(https?:\/\/[^\s)]+)/g;
-
-function formatSsrInlineLinks(text?: string | null): string {
-  if (!text) return "";
-  let out = "";
-  let cursor = 0;
-
-  for (const match of text.matchAll(SSR_INLINE_LINK_REGEX)) {
-    const idx = match.index ?? 0;
-    const raw = match[0];
-    if (idx > cursor) {
-      out += escapeHtml(text.slice(cursor, idx));
-    }
-    const label = match[1];
-    const mdHref = match[2];
-    const bareUrl = match[3];
-    if (label && mdHref) {
-      const isExternal = /^https?:\/\//i.test(mdHref) && !mdHref.startsWith(DOMAIN);
-      out += `<a href="${escapeAttr(mdHref)}"${isExternal ? ` target="_blank" rel="noopener noreferrer"` : ""} style="color:#ffcc00;">${escapeHtml(label)}</a>`;
-    } else if (bareUrl) {
-      const cleanLabel = bareUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-      out += `<a href="${escapeAttr(bareUrl)}" target="_blank" rel="noopener noreferrer" style="color:#ffcc00;">${escapeHtml(cleanLabel)}</a>`;
-    }
-    cursor = idx + raw.length;
-  }
-
-  if (cursor === 0) return escapeHtml(text);
-  if (cursor < text.length) out += escapeHtml(text.slice(cursor));
-  return out;
-}
-
-function buildSsrRouteBody(
-  meta: SeoMetadata,
-  route: RouteState,
-  matchedPost: (typeof DETAILED_BLOG_POSTS)[number] | null
-): string {
-  const ssrCacheKey = `${route.view}:${matchedPost?.id || ""}:${meta.heading}`;
-  const cachedSsr = ssrBodyHtmlCache.get(ssrCacheKey);
-  if (cachedSsr) {
-    return cachedSsr;
-  }
-
-  const parts: string[] = [
-    `<div class="ssr-shell" style="background:#0c0c0e;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;padding:36px 24px;max-width:1040px;margin:0 auto;line-height:1.65;">`,
-    `<header style="border-bottom:1px solid #27272a;padding-bottom:20px;margin-bottom:28px;">`,
-    `  <p style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#ffcc00;margin:0 0 8px;">Lens &amp; Latitude</p>`,
-    `  <nav aria-label="Primary Navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">`,
-    `    <a href="/" style="color:#f4f4f5;">Home</a>`,
-    `    <a href="/destinations" style="color:#f4f4f5;">Expeditions</a>`,
-    `    <a href="/blog" style="color:#f4f4f5;">Travel Journal</a>`,
-    `    <a href="/portfolio" style="color:#f4f4f5;">Travel Photography</a>`,
-    `    <a href="/bio" style="color:#f4f4f5;">About Khilesh</a>`,
-    `    <a href="/shop" style="color:#f4f4f5;">Shop</a>`,
-    `    <a href="/contact" style="color:#f4f4f5;">Contact</a>`,
-    `  </nav>`,
-    `</header>`,
-    `<main>`,
-    `  <h1>${escapeHtml(meta.heading)}</h1>`,
-    `  <p>${escapeHtml(meta.summary)}</p>`
-  ];
-
-  if (matchedPost) {
-    parts.push(`  <p>${formatSsrInlineLinks(matchedPost.introHook)}</p>`);
-    if (matchedPost.highlights?.length) {
-      parts.push(`  <section>`);
-      parts.push(`    <h2>Key Highlights</h2>`);
-      parts.push(`    <ul>${matchedPost.highlights.map(h => `<li>${formatSsrInlineLinks(h)}</li>`).join("")}</ul>`);
-      parts.push(`  </section>`);
-    }
-    if (matchedPost.quickStats) {
-      parts.push(
-        `  <section>`,
-        `    <h2>Quick Trip Facts</h2>`,
-        `    <dl>`,
-        `      <dt>Estimated Budget</dt><dd>${formatSsrInlineLinks(matchedPost.quickStats.estimatedBudget)}</dd>`,
-        `      <dt>Ideal Duration</dt><dd>${formatSsrInlineLinks(matchedPost.quickStats.idealDuration)}</dd>`,
-        `      <dt>Best Months</dt><dd>${formatSsrInlineLinks(matchedPost.quickStats.bestMonths)}</dd>`,
-        `      <dt>Route Access</dt><dd>${formatSsrInlineLinks(matchedPost.quickStats.routeAccess)}</dd>`,
-        `      <dt>Key Gear</dt><dd>${formatSsrInlineLinks(matchedPost.quickStats.keyGear)}</dd>`,
-        `    </dl>`,
-        `  </section>`
-      );
-    }
-    for (const sec of matchedPost.sections) {
-      if (sec.title) parts.push(`  <h2>${escapeHtml(sec.title)}</h2>`);
-      if (sec.subtitle) parts.push(`  <h3>${escapeHtml(sec.subtitle)}</h3>`);
-      if (sec.body) parts.push(`  <p>${formatSsrInlineLinks(sec.body)}</p>`);
-      if (sec.items?.length) {
-        parts.push(`  <ul>${sec.items.map(item => `<li>${formatSsrInlineLinks(item)}</li>`).join("")}</ul>`);
-      }
-    }
-  } else if (route.view === "home") {
-    const indiaDest = Object.entries(DESTINATION_SEO_DATA).filter(([k]) =>
-      INDIA_EXPEDITION_KEYS.has(k)
-    );
-    const asiaDest = Object.entries(DESTINATION_SEO_DATA).filter(([k]) =>
-      ASIA_EXPEDITION_KEYS.has(k)
-    );
-
-    parts.push(
-      `  <section aria-labelledby="ssr-about-heading">`,
-      `    <h2 id="ssr-about-heading">About Khilesh Sammal &amp; Travel Photography</h2>`,
-      `    <p>Lens &amp; Latitude is a travel and photo site by Khilesh Sammal. He walks real roads across India and Asia to build slow travel trips.</p>`,
-      `    <p>Each log shares real room rates, bus fares, train links, and safe stays. You read tested facts from real expeditions, not generic tips.</p>`,
-      `    <h3>Phone Camera Craft &amp; Soft Light</h3>`,
-      `    <p>Khilesh shoots all travel photography on an iPhone 16 Pro and iPhone 16. A small phone helps him walk fast and stay low-key in busy streets. Clean morning light always beats heavy camera bags on long trips.</p>`,
-      `  </section>`,
-
-      `  <section aria-labelledby="ssr-expeditions-heading">`,
-      `    <h2 id="ssr-expeditions-heading">Featured Travel Expeditions in India &amp; Asia</h2>`,
-      `    <p>Pick a place below to open full road maps and daily cash notes. Every guide lists stay spots, street food, and top photo times.</p>`,
-      `    <h3>India Mountain &amp; Coast Routes</h3>`,
-      `    <ul>`,
-      ...indiaDest.map(([viewKey, info]) => {
-        const slug = REVERSE_DESTINATION_SLUGS[viewKey as AppView] || "destinations";
-        return `      <li><a href="/${escapeAttr(slug)}">${escapeHtml(info.heading)}</a>. Open this trip guide for road steps, train links, and local stay costs.</li>`;
-      }),
-      `    </ul>`,
-      `    <h3>Southeast Asia &amp; Himalaya Routes</h3>`,
-      `    <ul>`,
-      ...asiaDest.map(([viewKey, info]) => {
-        const slug = REVERSE_DESTINATION_SLUGS[viewKey as AppView] || "destinations";
-        return `      <li><a href="/${escapeAttr(slug)}">${escapeHtml(info.heading)}</a>. View flight costs, digital pass rules, boat rides, and slow travel tips.</li>`;
-      }),
-      `    </ul>`,
-      `  </section>`,
-
-      `  <section aria-labelledby="ssr-journal-heading">`,
-      `    <h2 id="ssr-journal-heading">The Travel Journal &amp; Route Guides</h2>`,
-      `    <p>Read clear field guides made for solo trips, road rides, and new travellers. Each post shows true daily cash plans, packing checklists, and clean photo spots.</p>`,
-      ...DETAILED_BLOG_POSTS.slice(0, 4).map((post) => {
-        const postHref = routeToPath("blog-archive", post.id);
-        return [
-          `    <article>`,
-          `      <h3><a href="${escapeAttr(postHref)}">${escapeHtml(post.title)}</a></h3>`,
-          `      <p>${escapeHtml(post.excerpt)}</p>`,
-          `    </article>`
-        ].join("\n");
-      }),
-      `  </section>`,
-
-      `  <section aria-labelledby="ssr-gallery-heading">`,
-      `    <h2 id="ssr-gallery-heading">Travel Photography &amp; 2026 Film Presets</h2>`,
-      `    <p>Browse the <a href="/portfolio">Travel Photography Portfolio</a> to view calm hill towns, night street markets, and quiet bays. All photos keep true sky tones and natural skin colors.</p>`,
-      `    <h3>Mobile Presets &amp; Gear Picks</h3>`,
-      `    <p>Visit the <a href="/shop">Outpost Shop</a> for 2026 Lightroom Presets, digital maps, and packs tested on our expeditions.</p>`,
-      `  </section>`,
-
-      `  <section aria-labelledby="ssr-howto-heading">`,
-      `    <h2 id="ssr-howto-heading">How to Plan a Slow Travel Trip</h2>`,
-      `    <p>Follow these five simple steps for a calm trip in India or Asia.</p>`,
-      `    <ol>`,
-      `      <li>Pick one small zone linked by local trains or short boats.</li>`,
-      `      <li>Send online visa forms early. Save offline copies on your phone.</li>`,
-      `      <li>Keep flight money apart from your daily cash for food, cabs, and stays.</li>`,
-      `      <li>Pack one light cabin bag. Shoot travel photography at dawn for soft light.</li>`,
-      `      <li>Leave two free days on your plan so you can rest in quiet hill towns.</li>`,
-      `    </ol>`,
-      `  </section>`,
-
-      `  <section aria-labelledby="ssr-faq-heading">`,
-      `    <h2 id="ssr-faq-heading">Frequently Asked Questions</h2>`,
-      ...HOME_FAQS.map((f) => [
-        `    <h3>${escapeHtml(f.q)}</h3>`,
-        `    <p>${escapeHtml(f.a)}</p>`
-      ].join("\n")),
-      `  </section>`
-    );
-  } else if (route.view === "blog-archive") {
-    parts.push(
-      `  <section>`,
-      `    <h2>All Travel Guides &amp; Trip Logs</h2>`,
-      `    <p>Read every travel guide, visa note, and travel photography log on Lens &amp; Latitude. Each post gives clear steps and honest costs from real road trips.</p>`,
-      ...DETAILED_BLOG_POSTS.map((post) => {
-        const postHref = routeToPath("blog-archive", post.id);
-        return `    <h3><a href="${escapeAttr(postHref)}">${escapeHtml(post.title)}</a></h3>\n    <p>${escapeHtml(post.excerpt)}</p>`;
-      }),
-      `  </section>`
-    );
-  } else if (route.view === "destinations") {
-    parts.push(
-      `  <section>`,
-      `    <h2>All Expeditions Across India &amp; Asia</h2>`,
-      `    <p>Pick a place below to view clear road steps, train links, and fair trip costs. Every map and photo comes from real days on the road with Khilesh Sammal.</p>`,
-      `    <p>Plan slow travel by bike, bus, train, or boat. We share simple routes and dawn photo spots for new solo guests.</p>`,
-      ...Object.entries(DESTINATION_SEO_DATA).map(([viewKey, info]) => {
-        const slug = REVERSE_DESTINATION_SLUGS[viewKey as AppView] || "destinations";
-        return `    <h3><a href="/${escapeAttr(slug)}">${escapeHtml(info.heading)}</a></h3>\n    <p>Read full road times, room costs, local eats, and travel photography notes for this route.</p>`;
-      }),
-      `  </section>`
-    );
-  } else if (DESTINATION_SEO_DATA[route.view]) {
-    const destInfo = DESTINATION_SEO_DATA[route.view];
-    parts.push(
-      `  <section>`,
-      `    <h2>Trip Plan &amp; Road Notes</h2>`,
-      `    <p>This Lens &amp; Latitude guide covers real road steps and travel photography spots for ${escapeHtml(destInfo.heading)}. Khilesh Sammal checked each bus route, room rate, and meal stop in person.</p>`,
-      `    <p>We keep each plan simple and clear. You can follow daily maps in calm steps without rush or guesswork.</p>`,
-      `    <h3>What This Guide Shares</h3>`,
-      `    <ul>`,
-      `      <li>Clear train, bus, flight, and boat steps from main cities.</li>`,
-      `      <li>True daily costs in Indian rupees for rooms, local food, and tickets.</li>`,
-      `      <li>Best dawn and sunset spots for crisp phone travel photography.</li>`,
-      `    </ul>`,
-      `    <h3>Explore More Trips</h3>`,
-      `    <p>Open our full <a href="/destinations">Trips List</a> or read budget notes in <a href="/blog">The Travel Journal</a>.</p>`,
-      `  </section>`
-    );
-  } else {
-    parts.push(
-      `  <section>`,
-      `    <h2>About Lens &amp; Latitude</h2>`,
-      `    <p>Lens &amp; Latitude shares honest travel guides and travel photography by Khilesh Sammal. Every trip log helps you move at a calm pace across India and Asia.</p>`,
-      `    <p>We test real train routes, boat timings, and street food budgets in person. Simple words and clear maps help you plan better trips.</p>`,
-      `    <h3>Quick Site Links</h3>`,
-      `    <ul>`,
-      `      <li><a href="/">Home</a>. See top travel photography and slow travel trips.</li>`,
-      `      <li><a href="/destinations">Trips List</a>. Browse road plans across India and Asia.</li>`,
-      `      <li><a href="/blog">Travel Journal</a>. Read visa guides, gear tips, and daily costs.</li>`,
-      `      <li><a href="/portfolio">Photo Suite</a>. View peaks, streets, and calm islands.</li>`,
-      `      <li><a href="/shop">Outpost Shop</a>. Find 2026 presets and trip tools.</li>`,
-      `      <li><a href="/contact">Contact</a>. Ask about custom trips or photo work.</li>`,
-      `    </ul>`,
-      `  </section>`
-    );
-  }
-
-  parts.push(
-    `</main>`,
-    `<footer style="border-top:1px solid #27272a;margin-top:36px;padding-top:20px;">`,
-    `  <h2>Explore Lens &amp; Latitude</h2>`,
-    `  <nav aria-label="Core Guides">`,
-    `    <a href="/" style="color:#ffcc00;">Home</a> | <a href="/blog" style="color:#ffcc00;">Travel Journal</a> | <a href="/destinations" style="color:#ffcc00;">Expeditions</a> | <a href="/portfolio" style="color:#ffcc00;">Portfolio</a> | <a href="/bio" style="color:#ffcc00;">About</a> | <a href="/shop" style="color:#ffcc00;">Shop</a> | <a href="/contact" style="color:#ffcc00;">Contact</a> | <a href="/privacy-policy" style="color:#ffcc00;">Privacy Policy</a> | <a href="/terms-of-use" style="color:#ffcc00;">Terms of Use</a> | <a href="/sitemap.xml" style="color:#ffcc00;">Sitemap</a>`,
-    `  </nav>`,
-    `  <nav aria-label="External Travel Channels" style="margin-top:8px;">`,
-    `    <a href="https://www.instagram.com/mr.khilesh__" target="_blank" rel="noopener noreferrer" style="color:#f4f4f5;">Instagram (@mr.khilesh__)</a> | <a href="https://www.youtube.com/c/KhileshSammalVlogs2125" target="_blank" rel="noopener noreferrer" style="color:#f4f4f5;">YouTube (Khilesh Sammal Vlogs)</a>`,
-    `  </nav>`,
-    `</footer>`,
-    `</div>`
-  );
-
-  const renderedSsrBody = parts.join("\n");
-  if (ssrBodyHtmlCache.size >= SEO_CACHE_MAX_SIZE) {
-    ssrBodyHtmlCache.clear();
-  }
-  ssrBodyHtmlCache.set(ssrCacheKey, renderedSsrBody);
-  return renderedSsrBody;
-}
-
-/**
- * Generates the comprehensive, structured Markdown knowledge base for /llms-full.txt
- * consumed by AI search engines, retrieval agents, and LLMs.
- */
-export function generateLlmsFullTxt(): string {
-  const lines: string[] = [
-    `# Lens & Latitude — Complete Knowledge Base (llms-full.txt)`,
-    ``,
-    `> Documentary photography portfolio by Khilesh Sammal featuring slow travel itineraries India, Southeast Asia road routes, visa steps, and rupee budgets.`,
-    ``,
-    `- Canonical Website: ${DOMAIN}/`,
-    `- Author & Photographer: Khilesh Sammal (${DOMAIN}/bio)`,
-    `- Primary Gear: iPhone 16 Pro & iPhone 16`,
-    `- Topics: Slow Travel Itineraries India, Documentary Photography Portfolio, Uttarakhand Himalayan Itineraries, Southeast Asia Budgets & Visas`,
-    `- Last Updated: ${SITE_TODAY_ISO}`,
-    `- Summary Index: ${DOMAIN}/llms.txt`,
-    `- XML Sitemap: ${DOMAIN}/sitemap.xml`,
-    ``,
-    `## 1. Curated Expedition Destinations (${Object.keys(DESTINATION_SEO_DATA).length} Regions)`,
-    ``
-  ];
-
-  for (const [viewKey, info] of Object.entries(DESTINATION_SEO_DATA)) {
-    const slug = REVERSE_DESTINATION_SLUGS[viewKey as AppView] || "";
-    const url = slug ? `${DOMAIN}/${slug}` : `${DOMAIN}/destinations`;
-    lines.push(`- [${info.heading}](${url}): ${info.description}`);
-  }
-
-  lines.push(``, `## 2. Travel Journal & Field Dispatches (${DETAILED_BLOG_POSTS.length} Guides)`, ``);
-
-  for (const post of DETAILED_BLOG_POSTS) {
-    const postUrl = `${DOMAIN}${routeToPath("blog-archive", post.id)}`;
-    lines.push(`### ${post.title}`);
-    lines.push(`- URL: ${postUrl}`);
-    lines.push(`- Category: ${post.tag} | Read Time: ${post.read} | Date: ${post.date}`);
-    if (post.quickStats) {
-      lines.push(
-        `- Quick Logistics: Budget=${post.quickStats.estimatedBudget} | Duration=${post.quickStats.idealDuration} | Best Months=${post.quickStats.bestMonths} | Route=${post.quickStats.routeAccess} | Gear=${post.quickStats.keyGear}`
-      );
-    }
-    lines.push(`- Summary: ${post.excerpt}`);
-    if (post.keywords?.length) {
-      lines.push(`- Topics & Keywords: ${post.keywords.join(", ")}`);
-    }
-    if (post.introHook) {
-      lines.push(`- Overview: ${post.introHook}`);
-    }
-    if (post.highlights?.length) {
-      lines.push(`- Key Takeaways: ${post.highlights.join("; ")}`);
-    }
-    lines.push(``);
-  }
-
-  lines.push(`## 3. Frequently Asked Questions`, ``);
-  for (const faq of HOME_FAQS) {
-    lines.push(`### ${faq.q}`);
-    lines.push(faq.a);
-    lines.push(``);
-  }
-
-  return lines.join("\n");
-}
-
-/**
- * Generates clean Markdown representations of any route for AI agents requesting text/markdown.
- */
-export function generateRouteMarkdown(pathname: string): string {
-  const meta = getSeoMetadata(pathname);
-  const route = parseCurrentRoute(pathname);
-  const lines: string[] = [
-    `# ${meta.heading}`,
-    ``,
-    `> ${meta.summary}`,
-    ``,
-    `- Canonical URL: ${meta.canonicalUrl}`,
-    `- Author: Khilesh Sammal`,
-    ``
-  ];
-
-  if (route.view === "blog-archive" && route.activeBlogPostId) {
-    const post = getBlogPostById(route.activeBlogPostId);
-    if (post) {
-      lines.push(`- Category: ${post.tag} | Read Time: ${post.read} | Date: ${post.date}`);
-      if (post.keywords?.length) {
-        lines.push(`- Keywords: ${post.keywords.join(", ")}`);
-      }
-      lines.push(``, `## Summary`, post.introHook);
-      if (post.highlights?.length) {
-        lines.push(``, `### Highlights`, ...post.highlights.map(h => `- ${h}`));
-      }
-      if (post.quickStats) {
-        lines.push(
-          ``,
-          `## Quick Logistics`,
-          `- **Estimated Budget**: ${post.quickStats.estimatedBudget}`,
-          `- **Ideal Duration**: ${post.quickStats.idealDuration}`,
-          `- **Best Months**: ${post.quickStats.bestMonths}`,
-          `- **Route Access**: ${post.quickStats.routeAccess}`,
-          `- **Key Gear**: ${post.quickStats.keyGear}`
-        );
-      }
-      for (const sec of post.sections) {
-        if (sec.title) lines.push(``, `## ${sec.title}`);
-        if (sec.subtitle) lines.push(``, `### ${sec.subtitle}`);
-        if (sec.body) lines.push(``, sec.body);
-        if (sec.items?.length) lines.push(``, ...sec.items.map(item => `- ${item}`));
-      }
-      if (post.closingQuestion) {
-        lines.push(``, `---`, `**Discussion:** ${post.closingQuestion}`);
-      }
-      return lines.join("\n");
-    }
-  }
-
-  if (route.view === "home") {
-    lines.push(`## Destinations`, ``);
-    for (const [viewKey, info] of Object.entries(DESTINATION_SEO_DATA)) {
-      const slug = REVERSE_DESTINATION_SLUGS[viewKey as AppView] || "";
-      lines.push(`- [${info.heading}](${DOMAIN}/${slug}): ${info.description}`);
-    }
-    lines.push(``, `## Frequently Asked Questions`, ``);
-    for (const faq of HOME_FAQS) {
-      lines.push(`### ${faq.q}`, faq.a, ``);
-    }
-    lines.push(``, `Full AI knowledge index: ${DOMAIN}/llms-full.txt`);
-  }
-
-  return lines.join("\n");
-}
-
-function escapeHtml(str: string): string {
+export function escapeHtml(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function escapeAttr(str: string): string {
+export function escapeAttr(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

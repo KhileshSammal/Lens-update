@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <!-- Core Pages -->
   <url>
@@ -1028,6 +1025,16 @@
     <image:image>
       <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg/960px-Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg</image:loc>
       <image:title>Required Travel Forms Guide: Thailand TDAC, Malaysia MDAC, Vietnam Pre-Arrival &amp; India Air Suvidha</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/destination/thailand-2026</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:title>Thailand Dec 2026 Expedition — Bangkok, Koh Chang &amp; Pattaya Itinerary</image:title>
     </image:image>
   </url>
 </urlset>

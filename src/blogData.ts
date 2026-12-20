@@ -87,7 +87,7 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
     introSectionTitle: "Trip Overview & Planning Strategy",
     introHook: "Visiting Phuket for 5 days is a wonderful tropical break, but popular tours and hotels fill up fast. By booking a few essential items ahead of time, you can save money and avoid long lines upon arrival.",
     highlights: [
-      "Book a central hotel like [Ramada Plaza Chao Fah](https://ramadaplazachaofah.com/) ahead of time to easily travel north, south, and east across the island.",
+      "Book a central hotel like [Ramada Plaza Chao Fah](https://www.google.com/maps/search/?api=1&query=Ramada+Plaza+Chao+Fah+Phuket) ahead of time to easily travel north, south, and east across the island.",
       "Verify current Thailand visa/exemption rules on [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa) and complete the mandatory free [TDAC](https://tdac.immigration.go.th) online before flying.",
       "Reserve early morning boat charters to Phang Nga Bay to enjoy quiet beaches before large crowds arrive."
     ],
@@ -2106,7 +2106,7 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
       "introSectionTitle": "Misty Mountain Ridges and Emerald Valleys",
       "introHook": "Perched high in the Titiwangsa Mountain Range, Cameron Highlands is Malaysia's premier highland retreat. With cool temperatures rarely exceeding 22°C, rolling green tea estates, and ancient moss-draped cloud forests, it offers a refreshing mountain getaway unlike anywhere else in the country.",
       "highlights": [
-          "Breathe fresh 18°C mountain air and marvel at sweeping green views across the [BOH Sungei Palas Tea Centre](https://bohtea.com/).",
+          "Breathe fresh 18°C mountain air and marvel at sweeping green views across the [BOH Sungei Palas Tea Centre](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands).",
           "Walk the elevated wooden boardwalks through the ancient cloud-covered Mossy Forest on Mount Brinchang.",
           "Savor traditional English scones with fresh strawberry jam and hot local highland black tea."
       ],
@@ -2167,7 +2167,7 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "tea-plantations",
               "title": "Visiting the BOH Tea Plantations & Teahouse",
               "subtitle": "The Iconic BOH Sungei Palas Experience",
-              "body": "Founded in 1929, [BOH (Best of Highlands)](https://bohtea.com/) is Malaysia's largest tea producer. The [BOH Sungei Palas Tea Centre](https://bohtea.com/) features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys (note: estates often close Mondays—verify opening hours on [bohtea.com](https://bohtea.com/)). Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
+              "body": "Founded in 1929, [BOH (Best of Highlands)](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) is Malaysia's largest tea producer. The [BOH Sungei Palas Tea Centre](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys (note: estates often close Mondays—check current hours on Google Maps). Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
           },
           {
               "type": "text",

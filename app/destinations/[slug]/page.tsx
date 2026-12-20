@@ -69,7 +69,7 @@ export default async function DestinationPage({ params }: PageProps) {
           <p>
             Every expedition featured on Lens &amp; Latitude is cataloged with direct on-the-ground research, photography reference indexes, and travel budgets. I document transport transits, local lodging facilities, and key scenic spots to help fellow creators capture and experience these regions cleanly.
           </p>
-          <blockquote className="border-l-4 border-[#ffcc00] pl-6 py-2 my-8 italic text-white text-lg font-serif bg-zinc-900/40 rounded-sm">
+          <blockquote className="border border-[#ffcc00]/25 px-6 py-4 my-8 italic text-white text-lg font-serif bg-zinc-900/40 rounded-lg">
             "We travel not to escape life, but for life not to escape us. Capturing the journey is only half the battle; structuring the details is what makes it a legacy."
           </blockquote>
           <p>

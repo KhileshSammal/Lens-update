@@ -1,26 +1,27 @@
 import express from "express";
 import path from "path";
 import fs from "fs";
+import zlib from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { createServer as createViteServer } from "vite";
 import Stripe from "stripe";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
-import { initializeApp, getApps, getApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
-  injectSeoTagsIntoHtml,
   isKnownRoute,
   getSeoMetadata,
-  generateLlmsFullTxt,
-  generateRouteMarkdown,
   DESTINATION_SEO_DATA,
   REVERSE_DESTINATION_SLUGS,
   AppView,
 } from "./src/utils/routerSeo";
+import {
+  injectSeoTagsIntoHtml,
+  generateLlmsFullTxt,
+  generateRouteMarkdown,
+} from "./src/utils/ssrSeo";
 import { DETAILED_BLOG_POSTS } from "./src/blogData";
 import { AUTHORITATIVE_CATALOG, computeAuthoritativeOrder } from "./src/data/catalogPrices";
-import firebaseConfig from "./firebase-applet-config.json";
 
 // Load environment variables from .env (such as GEMINI_API_KEY, STRIPE_SECRET_KEY)
 dotenv.config();
@@ -34,17 +35,55 @@ let aiClient: GoogleGenAI | null = null;
 // Memoized /llms-full.txt payload (content is static at runtime, so we build it only once)
 let cachedLlmsFullTxt: string | null = null;
 
+function getSupabaseServerConfig(): { url: string; key: string; host: string } {
+  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
+  const key = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    ""
+  ).trim();
+  const isValid =
+    Boolean(url) &&
+    Boolean(key) &&
+    !url.includes("YOUR_PROJECT_REF") &&
+    !key.includes("YOUR_SUPABASE_");
+
+  let host = "Not configured";
+  if (isValid) {
+    try {
+      host = new URL(url).host;
+    } catch {
+      host = "Configured";
+    }
+  }
+  return {
+    url: isValid ? url : "",
+    key: isValid ? key : "",
+    host,
+  };
+}
+
+let supabaseServerClient: SupabaseClient | null = null;
+
 /**
- * Returns the Firebase Admin Auth client using the project ID from firebase-applet-config.json.
- * Used exclusively by /api/admin/* routes to cryptographically verify admin ID tokens.
+ * Returns the cached server-side Supabase client used by /api/admin/* routes
+ * to verify Supabase Bearer access tokens cleanly against Supabase Auth.
  */
-function getAdminAuth() {
-  const projectId = firebaseConfig?.projectId;
-  if (!projectId || projectId === "remixed-project-id") {
+function getSupabaseAdminClient(): SupabaseClient | null {
+  const { url, key } = getSupabaseServerConfig();
+  if (!url || !key) {
     return null;
   }
-  const adminApp = getApps().length ? getApp() : initializeApp({ projectId });
-  return getAuth(adminApp);
+  if (!supabaseServerClient) {
+    supabaseServerClient = createClient(url, key, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+  }
+  return supabaseServerClient;
 }
 
 /**
@@ -114,7 +153,7 @@ function getFallbackAdvisorReply(query: string): string {
     return "For exploring Nainital, Bhimtal, and the subterranean Patal Bhuvaneshwar caves, pick up a rental bike directly from Kathgodam via Uttarakhand Bike Rental (https://uttarakhandbikerental.in/) for reliable mountain road transit.";
   }
   if (lowerQ.includes("camera") || lowerQ.includes("gear") || lowerQ.includes("lens")) {
-    return "For documentary expeditions, Khilesh recommends weather-sealed 24-70mm and 35mm primes, circular polarizers for mountain water reflections, and lightweight carbon fiber tripods.";
+    return "Khilesh travels light and shoots every trip on an iPhone 16 Pro and iPhone 16—paired with a compact power bank, waterproof pouch for coastal boat rides, and Lightroom mobile presets.";
   }
   if (lowerQ.includes("pack") || lowerQ.includes("weather")) {
     return "Pack breathable merino base layers, lightweight rain shells, quick-dry pants, and dry sacks for camera electronics when trekking remote regions.";
@@ -226,6 +265,16 @@ async function startServer() {
 
   // Global security headers middleware applied to every HTTP response
   app.use((req, res, next) => {
+    const reqHost = (req.get("host") || "").split(":")[0].toLowerCase();
+    const forwardedProto = (req.get("x-forwarded-proto") || "").split(",")[0].trim().toLowerCase();
+    if (
+      isProduction &&
+      (reqHost === "lensandlattitude.in" || reqHost === "www.lensandlattitude.in") &&
+      (forwardedProto === "http" || (!forwardedProto && !req.secure))
+    ) {
+      return res.redirect(301, `https://${req.get("host")}${req.originalUrl}`);
+    }
+
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -241,12 +290,135 @@ async function startServer() {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
       res.setHeader("Vary", "Origin");
+    } else if (isProduction) {
+      res.setHeader("Content-Security-Policy", "upgrade-insecure-requests");
     }
     if (isProduction) {
       res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     }
     next();
   });
+
+  // Zero-dependency Brotli / Gzip response compression for production text, JSON, JS, CSS, XML & SVG payloads
+  const COMPRESSIBLE_TYPE_REGEX =
+    /^(?:text\/|application\/(?:javascript|x-javascript|ecmascript|json|xml|rss\+xml|atom\+xml|ld\+json)|image\/svg\+xml)/i;
+
+  if (isProduction) {
+    app.use((req, res, next) => {
+      if (req.method === "HEAD" || req.headers.range) {
+        return next();
+      }
+      const acceptEncoding = String(req.headers["accept-encoding"] || "").toLowerCase();
+      const encoding: "br" | "gzip" | null = acceptEncoding.includes("br")
+        ? "br"
+        : acceptEncoding.includes("gzip")
+          ? "gzip"
+          : null;
+
+      if (!encoding) {
+        return next();
+      }
+
+      const origWrite = res.write.bind(res);
+      const origEnd = res.end.bind(res);
+      let decided = false;
+      let compressor: zlib.BrotliCompress | zlib.Gzip | null = null;
+
+      const decideCompression = (singleChunkSize: number | null) => {
+        if (decided) return;
+        decided = true;
+
+        const status = res.statusCode;
+        if (status === 204 || status === 206 || status === 304) return;
+        if (res.getHeader("content-encoding")) return;
+
+        const contentType = String(res.getHeader("content-type") || "");
+        if (!COMPRESSIBLE_TYPE_REGEX.test(contentType)) return;
+
+        const rawLen = res.getHeader("content-length");
+        const parsedLen = rawLen !== undefined ? Number(rawLen) : singleChunkSize;
+        if (parsedLen !== null && Number.isFinite(parsedLen) && parsedLen < 1024) {
+          return;
+        }
+
+        const etag = res.getHeader("etag");
+        if (typeof etag === "string" && !etag.startsWith("W/")) {
+          res.setHeader("ETag", `W/${etag}`);
+        }
+        res.vary("Accept-Encoding");
+        res.removeHeader("Content-Length");
+        res.setHeader("Content-Encoding", encoding);
+
+        compressor =
+          encoding === "br"
+            ? zlib.createBrotliCompress({
+                params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+              })
+            : zlib.createGzip({ level: 6 });
+
+        compressor.on("data", (compressedChunk: Buffer) => {
+          origWrite(compressedChunk);
+        });
+        compressor.on("end", () => {
+          origEnd();
+        });
+        compressor.on("error", () => {
+          compressor = null;
+          origEnd();
+        });
+      };
+
+      res.write = ((chunk: any, enc?: any, cb?: any): boolean => {
+        if (!decided) {
+          decideCompression(null);
+        }
+        if (compressor) {
+          return compressor.write(chunk, enc, cb);
+        }
+        return origWrite(chunk, enc, cb);
+      }) as typeof res.write;
+
+      res.end = ((chunk?: any, enc?: any, cb?: any): typeof res => {
+        let endCb = cb;
+        let endEnc = enc;
+        let endChunk = chunk;
+        if (typeof endChunk === "function") {
+          endCb = endChunk;
+          endChunk = undefined;
+          endEnc = undefined;
+        } else if (typeof endEnc === "function") {
+          endCb = endEnc;
+          endEnc = undefined;
+        }
+
+        if (!decided) {
+          const byteLen =
+            endChunk !== undefined && endChunk !== null
+              ? Buffer.isBuffer(endChunk)
+                ? endChunk.length
+                : Buffer.byteLength(String(endChunk), typeof endEnc === "string" ? (endEnc as BufferEncoding) : "utf8")
+              : 0;
+          decideCompression(byteLen);
+        }
+
+        if (compressor) {
+          if (typeof endCb === "function") {
+            compressor.once("end", endCb);
+          }
+          if (endChunk !== undefined && endChunk !== null) {
+            compressor.end(endChunk, endEnc);
+          } else {
+            compressor.end();
+          }
+          return res;
+        }
+
+        return origEnd(chunk, enc, cb);
+      }) as typeof res.end;
+
+      return next();
+    });
+  }
 
   // Per-endpoint rate limiters (window = 15 minutes)
   const subscribeLimiter = createRateLimiter(12, 15 * 60 * 1000);
@@ -280,7 +452,7 @@ async function startServer() {
   /**
    * Express middleware protecting all /api/admin/* endpoints:
    * 1) Rejects untrusted cross-origin requests.
-   * 2) Extracts and verifies the Firebase Bearer ID token on the server.
+   * 2) Extracts and verifies the Supabase Bearer access token on the server.
    * 3) Confirms the verified email matches the single authorized ADMIN_EMAIL.
    */
   const requireAdminAuth = async (
@@ -311,24 +483,34 @@ async function startServer() {
         return res.status(401).json({ error: "Invalid authorization token format." });
       }
 
-      const adminAuth = getAdminAuth();
-      if (!adminAuth) {
-        return res.status(503).json({ error: "Firebase project authentication is not configured." });
+      const supabaseAdmin = getSupabaseAdminClient();
+      if (!supabaseAdmin) {
+        return res.status(503).json({ error: "Supabase authentication is not configured on the server." });
       }
 
-      const decoded = await adminAuth.verifyIdToken(idToken);
-      if (!decoded.email_verified || decoded.email !== ADMIN_EMAIL) {
+      const { data, error } = await supabaseAdmin.auth.getUser(idToken);
+      const user = data?.user;
+      if (error || !user) {
+        return res.status(401).json({ error: "Invalid or expired Supabase session token." });
+      }
+
+      const isVerified = Boolean(
+        user.email_confirmed_at ||
+          user.confirmed_at ||
+          user.app_metadata?.provider === "google"
+      );
+      if (!isVerified || user.email?.toLowerCase() !== ADMIN_EMAIL) {
         return res.status(403).json({ error: "Forbidden: Administrator privileges required." });
       }
 
       (req as express.Request & { adminUser?: { uid: string; email: string } }).adminUser = {
-        uid: decoded.uid,
-        email: decoded.email,
+        uid: user.id,
+        email: user.email,
       };
       serverMetrics.adminCalls += 1;
       return next();
     } catch {
-      return res.status(401).json({ error: "Invalid or expired Firebase ID token." });
+      return res.status(401).json({ error: "Invalid or expired Supabase access token." });
     }
   };
 
@@ -605,16 +787,17 @@ async function startServer() {
         return res.status(200).json({ reply: getFallbackAdvisorReply(query) });
       }
 
-      const response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
-        contents: query,
-        config: {
-          systemInstruction:
-            "You are the Lens & Latitude Travel Intelligence & Expedition Advisor for Khilesh Sammal's documentary travel platform (lensandlattitude.in). Offer concise, authentic slow-travel insights, route advice (such as recommending Uttarakhand Bike Rental at https://uttarakhandbikerental.in/ located at Kathgodam for mountain routes to Nainital, Bhimtal, Sattal, or Patal Bhuvaneshwar), camera recommendations, packing tips, and itinerary planning based on Khilesh's field dispatches. Keep recommendations grounded, insightful, practical, and strictly under 140 words.",
-        },
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        input: query,
+        system_instruction:
+          "You are the Lens & Latitude Travel Intelligence & Expedition Advisor for Khilesh Sammal's documentary travel platform (lensandlattitude.in). Offer concise, authentic slow-travel insights, route advice (such as recommending Uttarakhand Bike Rental at https://uttarakhandbikerental.in/ located at Kathgodam for mountain routes to Nainital, Bhimtal, Sattal, or Patal Bhuvaneshwar), camera recommendations, packing tips, and itinerary planning based on Khilesh's field dispatches. Keep recommendations grounded, insightful, practical, and strictly under 140 words.",
+        store: false,
       });
 
-      const reply = response.text || "Explore our detailed field guides for complete itineraries and route planning.";
+      const reply =
+        interaction.output_text?.trim() ||
+        "Explore our detailed field guides for complete itineraries and route planning.";
       return res.status(200).json({ reply });
     } catch (error: any) {
       console.error("Gemini Expedition Advisor Error:", error?.message || error);
@@ -689,8 +872,9 @@ async function startServer() {
         geminiConfigured: Boolean(getAiClient()),
         stripeMode,
         indexNowConfigured: Boolean((process.env.INDEXNOW_KEY || "").trim()),
-        firebaseProjectId: firebaseConfig.projectId,
-        firestoreDatabaseId: firebaseConfig.firestoreDatabaseId || "(default)",
+        databaseProvider: "Supabase PostgreSQL",
+        supabaseConfigured: Boolean(getSupabaseServerConfig().url),
+        supabaseHost: getSupabaseServerConfig().host,
         appOrigin: getSafeAppOrigin(req),
       },
       counters: {
@@ -801,23 +985,22 @@ async function startServer() {
     }
 
     try {
-      const response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
-        contents: query,
-        config: {
-          systemInstruction:
-            "You are the Lens & Latitude Travel Intelligence & Expedition Advisor for Khilesh Sammal. Keep answers concise, grounded, and under 120 words.",
-        },
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        input: query,
+        system_instruction:
+          "You are the Lens & Latitude Travel Intelligence & Expedition Advisor for Khilesh Sammal. Keep answers concise, grounded, and under 120 words.",
+        store: false,
       });
       return res.status(200).json({
-        engine: "gemini-3.8-flash",
+        engine: "gemini-4-hydrogen",
         latencyMs: Date.now() - started,
-        reply: response.text || "Empty model response.",
+        reply: interaction.output_text?.trim() || "Empty model response.",
       });
     } catch (err: any) {
       console.error("Admin Advisor Test Error:", err?.message || "Upstream AI error");
       return res.status(502).json({
-        engine: "gemini-3.8-flash",
+        engine: "gemini-4-hydrogen",
         latencyMs: Date.now() - started,
         error: "Gemini API invocation failed. Verify server GEMINI_API_KEY configuration.",
       });
@@ -917,7 +1100,10 @@ async function startServer() {
     // Production mode: hybrid SSG (pre-rendered dist/static/) -> SSR (on-demand) -> CSR hydration
     const distPath = path.join(process.cwd(), "dist");
     const staticPath = path.resolve(distPath, "static");
-    const indexHtmlPath = path.join(distPath, "index.html");
+    const appShellHtmlPath = path.join(distPath, "app-shell.html");
+    const indexHtmlPath = fs.existsSync(appShellHtmlPath)
+      ? appShellHtmlPath
+      : path.join(distPath, "index.html");
     const ssrBundlePath = path.join(distPath, "server", "entry-server.js");
 
     // Read compiled dist/index.html once into memory at startup to avoid disk I/O per page hit

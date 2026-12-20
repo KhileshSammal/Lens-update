@@ -137,8 +137,8 @@ export const FAQSection = memo(() => {
       <div className="w-full">
         {/* Header Title Section */}
         <motion.div 
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-10 md:mb-14 text-center max-w-3xl mx-auto"

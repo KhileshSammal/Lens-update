@@ -2,39 +2,39 @@
 
 /* Theme definitions using standard CSS custom properties */
 :root {
-  --bg-color: #0c0c0e;
-  --text-main-color: #ffffff;
-  --text-dim-color: #a1a1aa;
-  --card-bg-color: #121214;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --accent-color: #ffcc00;
+  --bg-color: #090b0f;
+  --text-main-color: #f8fafc;
+  --text-dim-color: #cbd5e1;
+  --card-bg-color: #13161c;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --accent-color: #fbbf24;
 }
 
 .light {
   --bg-color: #f8fafc;
   --text-main-color: #0f172a;
-  --text-dim-color: #475569;
+  --text-dim-color: #334155;
   --card-bg-color: #ffffff;
-  --border-color: rgba(15, 23, 42, 0.08);
-  --accent-color: #b45309; /* Deep rich gold/amber-700 for beautiful, high-contrast readability in Light Mode */
+  --border-color: rgba(15, 23, 42, 0.12);
+  --accent-color: #b45309; /* Deep rich amber-700 for crisp WCAG AA contrast in Light Mode */
 }
 
 /* Always Dark block layout reset for cinematic overlays and banners */
 .always-dark,
 .light .always-dark {
-  --bg-color: #0c0c0e !important;
+  --bg-color: #090b0f !important;
   --text-main-color: #ffffff !important;
-  --text-dim-color: #a1a1aa !important;
-  --card-bg-color: #121214 !important;
-  --border-color: rgba(255, 255, 255, 0.08) !important;
-  --accent-color: #ffcc00 !important;
+  --text-dim-color: #cbd5e1 !important;
+  --card-bg-color: #13161c !important;
+  --border-color: rgba(255, 255, 255, 0.12) !important;
+  --accent-color: #fbbf24 !important;
   color: #ffffff !important;
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", serif;
-  --font-ui: "Montserrat", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   
   --color-accent: var(--accent-color);
   --color-bg: var(--bg-color);
@@ -125,9 +125,7 @@
 
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar,
-  .scrollbar-none::-webkit-scrollbar,
-  ::-webkit-scrollbar.no-scrollbar,
-  ::-webkit-scrollbar.scrollbar-none {
+  .scrollbar-none::-webkit-scrollbar {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
@@ -165,25 +163,25 @@ body.light,
 .light {
   --bg-color: #f8fafc;
   --text-main-color: #0f172a;
-  --text-dim-color: #475569;
+  --text-dim-color: #334155;
   --card-bg-color: #ffffff;
-  --border-color: rgba(15, 23, 42, 0.08);
-  --accent-color: #b45309; /* Deep rich gold/amber-700 for beautiful, high-contrast readability in Light Mode */
+  --border-color: rgba(15, 23, 42, 0.12);
+  --accent-color: #b45309;
 }
 
 /* 1. Always Dark isolation: Hero banner & explicitly dark zones remain cinematic */
 .light .always-dark,
 .light .always-dark * {
-  --bg-color: #0c0c0e !important;
+  --bg-color: #090b0f !important;
   --text-main-color: #ffffff !important;
-  --text-dim-color: #a1a1aa !important;
-  --card-bg-color: #121214 !important;
-  --border-color: rgba(255, 255, 255, 0.08) !important;
-  --accent-color: #ffcc00 !important;
+  --text-dim-color: #cbd5e1 !important;
+  --card-bg-color: #13161c !important;
+  --border-color: rgba(255, 255, 255, 0.12) !important;
+  --accent-color: #fbbf24 !important;
 }
 
 .light .always-dark {
-  background-color: #0c0c0e !important;
+  background-color: #090b0f !important;
   color: #ffffff !important;
 }
 
@@ -221,7 +219,8 @@ body.light,
 .light [class*="bg-zinc-950/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]),
 .light [class*="bg-zinc-900/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]),
 .light [class*="bg-slate-950/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]),
-.light [class*="bg-slate-900/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]) {
+.light [class*="bg-slate-900/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]),
+.light [class*="bg-black/"]:not(.always-dark):not(img):not(.absolute):not([class*="inset-0"]) {
   background-color: #ffffff !important;
 }
 
@@ -231,7 +230,7 @@ body.light,
 .light [class*="bg-gradient-to-"][class*="from-[#0"]:not(.always-dark):not(.absolute):not(button):not(a[class*="bg-gradient-to-r"]) {
   background-image: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
   background-color: #ffffff !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
 }
 
@@ -243,6 +242,8 @@ body.light,
 .light .rounded-xl[class*="bg-white/5"]:not(.always-dark):not(.absolute),
 .light .rounded-lg[class*="bg-white/5"]:not(.always-dark):not(.absolute),
 .light .rounded-2xl[class*="bg-white/"]:not(.always-dark):not(.absolute),
+.light .rounded-\[2rem\][class*="bg-white/"]:not(.always-dark):not(.absolute),
+.light .rounded-\[2\.5rem\][class*="bg-white/"]:not(.always-dark):not(.absolute),
 .light .bg-zinc-900\/40:not(.always-dark):not(.absolute),
 .light .bg-zinc-900\/60:not(.always-dark):not(.absolute),
 .light .bg-zinc-900\/80:not(.always-dark):not(.absolute),
@@ -251,7 +252,7 @@ body.light,
 .light [class*="bg-zinc-800/"]:not(.always-dark):not(.absolute):not([class*="inset-0"]) {
   background-color: #f1f5f9 !important;
   background-image: none !important;
-  border-color: rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
 /* 6. Ensure Images and Image Overlays are fully visible and crystal clear */
@@ -366,8 +367,8 @@ body.light,
   border-color: rgba(15, 23, 42, 0.15) !important;
 }
 
-.light input::placeholder:not(.always-dark *),
-.light textarea::placeholder:not(.always-dark *) {
+.light input:not(.always-dark *)::placeholder,
+.light textarea:not(.always-dark *)::placeholder {
   color: #94a3b8 !important;
 }
 
@@ -377,3 +378,41 @@ body.light,
 .light .shadow-lg:not(.always-dark):not(.always-dark *) {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
 }
+
+/* Preserve WCAG AA white text inside deep amber-700 accent buttons in light mode */
+.light .bg-accent.text-zinc-950 {
+  color: #ffffff !important;
+}
+
+/* Ensure crisp heading balance and tabular numerals globally */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Clean Offline PDF / Print Styles for Itineraries */
+@media print {
+  header,
+  footer,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+  html,
+  body,
+  main,
+  section,
+  div {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+  a {
+    color: #0f172a !important;
+    text-decoration: underline !important;
+  }
+  img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+}
+

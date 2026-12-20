@@ -579,7 +579,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "2.5 Hours (6:45 PM – 9:15 PM)",
       bestMonths: "Clear dry evenings after sunset",
       routeAccess: "Masjid Jamek LRT -> Kampung Baru LRT -> KLCC Park walk",
-      keyGear: "Fast wide/standard prime (24mm/35mm f/1.8), compact travel tripod, microfiber cloth"
+      keyGear: "iPhone 16 Pro, compact pocket tripod, microfiber cloth, power bank"
     },
     closingQuestion: "Which angle inspires you more after dark—the modern neon curve of Saloma Link or historic Masjid Jamek?"
   },
@@ -921,7 +921,7 @@ export const MALAYSIA_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "3 Hours (7:00 AM – 10:00 AM)",
       bestMonths: "Year-round mornings; Dec–Feb offers crisper dry light",
       routeAccess: "Walkable directly from George Town heritage hotels or Weld Quay bus hub",
-      keyGear: "35mm or 24–70mm compact lens, breathable linen, sun hat, extra battery"
+      keyGear: "iPhone 16 Pro, breathable linen, sun hat, portable power bank"
     },
     closingQuestion: "Which side of George Town draws your camera first—morning wooden Clan Jetties or colorful Straits shophouses?"
   },

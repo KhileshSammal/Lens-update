@@ -11,10 +11,10 @@ export const ShopSection = memo(({ onAddToCart }: ShopSectionProps) => (
   <section id="shop" className="py-16 md:py-32 bg-bg px-4 sm:px-6 lg:px-8">
     <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
       <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 20 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
         className="text-center mb-10 md:mb-16"
       >
         <h2 className="text-3xl md:text-4xl font-serif mb-2 uppercase tracking-tighter">The Travel Shop</h2>
@@ -27,8 +27,8 @@ export const ShopSection = memo(({ onAddToCart }: ShopSectionProps) => (
         {SHOP_ITEMS.map((item, idx) => (
           <motion.div 
             key={item.name} 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
             className="group bg-card-bg border border-border-main p-5 transition-all duration-300 rounded-sm hover:border-accent"

@@ -1,5 +1,5 @@
 /**
- * Explorer Account & Firestore Console Modal
+ * Explorer Account & Supabase Console Modal
  *
  * Lets signed-in readers view their bookmarked routes, inquiries, and shop
  * orders in real time, while giving administrators quick inline moderation
@@ -22,13 +22,6 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-} from "firebase/firestore";
-import { db, handleFirestoreError, OperationType } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import {
   DbBlogComment,
@@ -37,7 +30,7 @@ import {
   DbTravelInquiry,
   deleteBlogCommentInDb,
   deleteNewsletterSubscriberInDb,
-  toMillis,
+  subscribeConsoleCollections,
   updateInquiryStatusInDb,
   updateOrderStatusInDb,
 } from "../services/database";
@@ -114,128 +107,14 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
       return;
     }
 
-    const unsubscribers: Array<() => void> = [];
-
-    // 1. Travel Inquiries (admin sees all, explorer sees own)
-    const inqPath = "travel_inquiries";
-    const inqQuery = isAdmin
-      ? collection(db, inqPath)
-      : query(collection(db, inqPath), where("userId", "==", user.uid));
-
-    unsubscribers.push(
-      onSnapshot(
-        inqQuery,
-        (snap) => {
-          const rows: DbTravelInquiry[] = snap.docs.map((d) => {
-            const data = d.data();
-            return {
-              id: d.id,
-              name: String(data.name || ""),
-              email: String(data.email || ""),
-              destination: String(data.destination || ""),
-              travelers: String(data.travelers || ""),
-              travelWindow: String(data.travelWindow || ""),
-              inquiryType: String(data.inquiryType || ""),
-              message: String(data.message || ""),
-              userId: data.userId ? String(data.userId) : null,
-              status: (data.status as any) || "new",
-              createdAtMs: toMillis(data.createdAt),
-            };
-          });
-          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-          setInquiries(rows);
-        },
-        (err) => handleFirestoreError(err, OperationType.LIST, inqPath)
-      )
-    );
-
-    // 2. Shop Orders (admin sees all, explorer sees own)
-    const ordPath = "shop_orders";
-    const ordQuery = isAdmin
-      ? collection(db, ordPath)
-      : query(collection(db, ordPath), where("userId", "==", user.uid));
-
-    unsubscribers.push(
-      onSnapshot(
-        ordQuery,
-        (snap) => {
-          const rows: DbShopOrder[] = snap.docs.map((d) => {
-            const data = d.data();
-            return {
-              id: d.id,
-              userId: data.userId ? String(data.userId) : null,
-              customerEmail: data.customerEmail ? String(data.customerEmail) : null,
-              itemCount: Number(data.itemCount || 0),
-              totalInr: Number(data.totalInr || 0),
-              itemSummary: String(data.itemSummary || ""),
-              status: (data.status as any) || "pending",
-              createdAtMs: toMillis(data.createdAt),
-            };
-          });
-          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-          setOrders(rows);
-        },
-        (err) => handleFirestoreError(err, OperationType.LIST, ordPath)
-      )
-    );
-
-    // 3. Admin-only collections
-    if (isAdmin) {
-      unsubscribers.push(
-        onSnapshot(
-          collection(db, "newsletter_subscribers"),
-          (snap) => {
-            const rows: DbNewsletterSubscriber[] = snap.docs.map((d) => {
-              const data = d.data();
-              return {
-                id: d.id,
-                email: String(data.email || ""),
-                source: (data.source as any) || "footer",
-                status: (data.status as any) || "active",
-                subscribedAtMs: toMillis(data.subscribedAt),
-              };
-            });
-            rows.sort((a, b) => b.subscribedAtMs - a.subscribedAtMs);
-            setSubscribers(rows);
-          },
-          (err) =>
-            handleFirestoreError(err, OperationType.LIST, "newsletter_subscribers")
-        )
-      );
-
-      unsubscribers.push(
-        onSnapshot(
-          collection(db, "blog_comments"),
-          (snap) => {
-            const rows: DbBlogComment[] = snap.docs.map((d) => {
-              const data = d.data();
-              const ms = toMillis(data.createdAt);
-              return {
-                id: d.id,
-                postId: String(data.postId || ""),
-                authorName: String(data.authorName || "Fellow Explorer"),
-                authorUid: data.authorUid ? String(data.authorUid) : null,
-                comment: String(data.comment || ""),
-                status: data.status === "hidden" ? "hidden" : "published",
-                createdAtMs: ms,
-                dateLabel: new Date(ms).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                }),
-              };
-            });
-            rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-            setComments(rows);
-          },
-          (err) => handleFirestoreError(err, OperationType.LIST, "blog_comments")
-        )
-      );
-    }
-
-    return () => {
-      unsubscribers.forEach((u) => u());
-    };
+    return subscribeConsoleCollections({
+      userId: user.uid,
+      isAdmin,
+      onInquiries: setInquiries,
+      onOrders: setOrders,
+      onSubscribers: setSubscribers,
+      onComments: setComments,
+    });
   }, [isOpen, isAuthReady, user, isAdmin]);
 
   useEffect(() => {
@@ -293,7 +172,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                     className="text-lg sm:text-xl font-serif font-bold text-text-main truncate"
                   >
                     {isAdmin
-                      ? "Explorer Account & Firestore Console"
+                      ? "Explorer Account & Supabase Console"
                       : "Explorer Account & Saved Routes"}
                   </h2>
                   <p className="text-xs text-text-dim font-sans truncate">
@@ -338,6 +217,58 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                     <LogIn size={15} />
                     <span>{isSigningIn ? "Connecting..." : "Sign in with Google"}</span>
                   </button>
+                  {savedRoutes.length > 0 && (
+                    <div className="pt-6 mt-6 border-t border-border-main text-left space-y-3 max-w-lg mx-auto">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-ui font-bold uppercase tracking-wider text-text-main inline-flex items-center gap-1.5">
+                          <Bookmark size={13} className="text-accent" />
+                          Saved on this device ({savedRoutes.length})
+                        </span>
+                      </div>
+                      <div className="space-y-2">
+                        {savedRoutes.map((route) => (
+                          <div
+                            key={route.routeId}
+                            className="p-3 rounded-lg bg-bg/70 border border-border-main flex items-center justify-between gap-3"
+                          >
+                            <div className="min-w-0">
+                              <span className="text-[10px] font-ui uppercase tracking-wider text-accent font-bold">
+                                {route.tag || route.itemType}
+                              </span>
+                              <h4 className="font-serif font-semibold text-sm text-text-main truncate">
+                                {route.title}
+                              </h4>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenSavedRoute(route)}
+                                className="px-2.5 py-1.5 rounded-md bg-accent/15 hover:bg-accent text-accent hover:text-black text-[10px] font-ui font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1"
+                              >
+                                Open <ExternalLink size={11} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void toggleSaveRoute({
+                                    routeId: route.routeId,
+                                    itemType: route.itemType,
+                                    title: route.title,
+                                    slug: route.slug,
+                                    tag: route.tag,
+                                  })
+                                }
+                                aria-label={`Remove ${route.title} from saved routes`}
+                                className="p-1.5 rounded-md border border-border-main text-text-dim hover:text-red-400 hover:border-red-400/40 transition-colors cursor-pointer"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <>

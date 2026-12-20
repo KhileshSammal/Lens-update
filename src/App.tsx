@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense, type ComponentType, type ComponentProps, type FC } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense, startTransition, type ComponentType, type ComponentProps, type FC } from "react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { TRIP_ID_TO_VIEW_MAP, TRIP_ID_TO_BLOG_ID_MAP } from "./constants";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -14,9 +14,7 @@ import { Footer } from "./components/Footer";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { DatabaseConsoleModal } from "./components/DatabaseConsoleModal";
 import { parseCurrentRoute, routeToPath, updatePageSeo, AppView } from "./utils/routerSeo";
-import { initWebMcpTools } from "./utils/webmcp";
 
 export interface CartItem {
   name: string;
@@ -61,6 +59,9 @@ function ssrLazy<T extends ComponentType<any>>(
 }
 
 // Lazy-load secondary pages and modals so the initial home page bundle stays small and fast
+const DatabaseConsoleModal = ssrLazy(() =>
+  import("./components/DatabaseConsoleModal").then((m) => ({ default: m.DatabaseConsoleModal }))
+);
 const NewsletterPromptModal = ssrLazy(() =>
   import("./components/NewsletterPromptModal").then((m) => ({ default: m.NewsletterPromptModal }))
 );
@@ -78,6 +79,11 @@ const ShopView = ssrLazy(() =>
 );
 const ThailandDiariesView = ssrLazy(() =>
   import("./components/ThailandDiariesView").then((m) => ({ default: m.ThailandDiariesView }))
+);
+const ThailandDec2026ExpeditionView = ssrLazy(() =>
+  import("./components/ThailandDec2026ExpeditionView").then((m) => ({
+    default: m.ThailandDec2026ExpeditionView,
+  }))
 );
 const MalaysiaExpeditionView = ssrLazy(() =>
   import("./components/MalaysiaExpeditionView").then((m) => ({ default: m.MalaysiaExpeditionView }))
@@ -124,9 +130,9 @@ const AdminNewsletterDashboard = ssrLazy(() =>
  * Fallback spinner displayed briefly while a lazy-loaded page chunk downloads.
  */
 const ViewLoadingFallback = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center bg-bg text-text-main py-24 transition-colors">
-    <div className="w-10 h-10 border-2 border-accent/20 border-t-accent rounded-full animate-spin mb-4" />
-    <span className="font-ui text-xs uppercase tracking-widest text-text-dim">Loading Dispatch...</span>
+  <div className="min-h-[40vh] flex flex-col items-center justify-center bg-bg text-text-main py-16 transition-colors" aria-busy="true">
+    <div className="w-8 h-8 border-2 border-accent/20 border-t-accent rounded-full animate-spin mb-3" />
+    <span className="font-ui text-[11px] uppercase tracking-widest text-text-dim">Loading...</span>
   </div>
 );
 
@@ -206,6 +212,9 @@ export async function preloadRouteModule(pathname: string, hash: string = ""): P
       break;
     case "thailand-diaries":
       await ThailandDiariesView.preload();
+      break;
+    case "thailand-2026-expedition":
+      await ThailandDec2026ExpeditionView.preload();
       break;
     case "malaysia-expedition":
       await MalaysiaExpeditionView.preload();
@@ -302,8 +311,11 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
   useEffect(() => {
     const handlePopState = () => {
       const route = parseCurrentRoute(window.location.pathname, window.location.hash);
-      setView(route.view);
-      setActiveBlogPostId(route.activeBlogPostId);
+      void preloadRouteModule(window.location.pathname, window.location.hash);
+      startTransition(() => {
+        setView(route.view);
+        setActiveBlogPostId(route.activeBlogPostId);
+      });
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -353,14 +365,17 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
 
     const prefetchRoutes = () => {
       void BlogArchive.preload();
+      void BioView.preload();
       void ContactView.preload();
       void ShopView.preload();
       void ThailandDiariesView.preload();
+      void ThailandDec2026ExpeditionView.preload();
       void MalaysiaExpeditionView.preload();
+      void VietnamExpeditionView.preload();
     };
 
     if (typeof window.requestIdleCallback === "function") {
-      const idleId = window.requestIdleCallback(prefetchRoutes);
+      const idleId = window.requestIdleCallback(prefetchRoutes, { timeout: 1000 });
       return () => {
         if (typeof window.cancelIdleCallback === "function") {
           window.cancelIdleCallback(idleId);
@@ -368,7 +383,7 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       };
     }
 
-    const fallbackTimer = globalThis.setTimeout(prefetchRoutes, 2000);
+    const fallbackTimer = globalThis.setTimeout(prefetchRoutes, 600);
     return () => globalThis.clearTimeout(fallbackTimer);
   }, []);
 
@@ -437,10 +452,13 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       scrollTimerRef.current = null;
     }
 
-    setView(targetView);
-    setActiveBlogPostId(null);
-
     const newPath = routeToPath(targetView, null);
+    void preloadRouteModule(newPath, targetHash || "");
+    startTransition(() => {
+      setView(targetView);
+      setActiveBlogPostId(null);
+    });
+
     if (window.location.pathname !== newPath) {
       window.history.pushState({}, "", newPath);
     }
@@ -465,10 +483,13 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
   const handleSelectPost = useCallback((postId: string | null) => {
     const isList = !postId || postId === "archive-list";
     const selectedId = isList ? null : postId;
-    setActiveBlogPostId(selectedId);
-    setView("blog-archive");
-
     const newPath = routeToPath("blog-archive", selectedId);
+    void preloadRouteModule(newPath);
+    startTransition(() => {
+      setActiveBlogPostId(selectedId);
+      setView("blog-archive");
+    });
+
     if (window.location.pathname !== newPath) {
       window.history.pushState({}, "", newPath);
     }
@@ -499,13 +520,40 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
   const handleOpenDatabaseConsole = useCallback(() => setIsDatabaseConsoleOpen(true), []);
   const handleCloseDatabaseConsole = useCallback(() => setIsDatabaseConsoleOpen(false), []);
 
-  // Register WebMCP tools once so AI browser agents can search posts or add presets to cart
+  // Register WebMCP tools during browser idle time so AI polyfill never competes with initial paint
   useEffect(() => {
-    void initWebMcpTools({
-      onNavigate: handleNavigate,
-      onSelectPost: handleSelectPost,
-      onAddToCart: handleAddToCart,
-    });
+    let cancelled = false;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    const registerTools = () => {
+      if (cancelled) return;
+      void import("./utils/webmcp").then(({ initWebMcpTools }) => {
+        if (!cancelled) {
+          void initWebMcpTools({
+            onNavigate: handleNavigate,
+            onSelectPost: handleSelectPost,
+            onAddToCart: handleAddToCart,
+          });
+        }
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(registerTools, { timeout: 2000 });
+    } else {
+      timerId = globalThis.setTimeout(registerTools, 800);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        globalThis.clearTimeout(timerId);
+      }
+    };
   }, [handleNavigate, handleSelectPost, handleAddToCart]);
 
   const homeBreadcrumbNav = (
@@ -589,6 +637,14 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       case "thailand-diaries":
         return <ThailandDiariesView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
 
+      case "thailand-2026-expedition":
+        return (
+          <ThailandDec2026ExpeditionView
+            onBackToHome={handleBackToHome}
+            onOpenBlog={handleSelectPost}
+          />
+        );
+
       case "malaysia-expedition":
         return <MalaysiaExpeditionView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
 
@@ -664,24 +720,17 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       case "portfolio":
         return (
           <div className="pt-20">
-            <PortfolioGallery />
+            <PortfolioGallery headingAs="h1" />
           </div>
         );
 
       case "destinations":
         return (
-          <>
-            <Hero onNavigate={handleNavigate} />
+          <div className="pt-20">
             <Directory onSelectTrip={handleSelectTrip} />
-            <ExpeditionHub
-              cartItems={cart}
-              onAddToCart={handleAddToCart}
-              onOpenCheckout={handleOpenCheckout}
-            />
-            <BlogSection onSelectPost={handleSelectPost} />
             <FAQSection />
             <ContactSection onNavigate={handleNavigate} />
-          </>
+          </div>
         );
 
       case "privacy-policy":
@@ -741,7 +790,7 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
         <Suspense fallback={<ViewLoadingFallback />}>{renderCurrentView()}</Suspense>
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onOpenAccount={handleOpenDatabaseConsole} />
 
       {hasMounted && (
         <Suspense fallback={null}>
@@ -750,25 +799,26 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       )}
 
       {isDatabaseConsoleOpen && (
-        <DatabaseConsoleModal
-          isOpen={isDatabaseConsoleOpen}
-          onClose={handleCloseDatabaseConsole}
-          onNavigate={handleNavigate}
-          onSelectPost={handleSelectPost}
-        />
+        <Suspense fallback={null}>
+          <DatabaseConsoleModal
+            isOpen={isDatabaseConsoleOpen}
+            onClose={handleCloseDatabaseConsole}
+            onNavigate={handleNavigate}
+            onSelectPost={handleSelectPost}
+          />
+        </Suspense>
       )}
 
       {/* Floating Toast Notification */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 sm:left-auto md:bottom-10 md:right-10 z-[100] bg-zinc-950 border border-accent/40 text-white px-5 py-4 rounded-sm shadow-2xl flex items-center gap-3 sm:max-w-sm font-sans"
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-4 sm:right-auto sm:left-6 md:bottom-8 z-[100] bg-zinc-950 border border-accent/40 text-white px-5 py-3.5 rounded-lg shadow-2xl flex items-center gap-3 sm:max-w-sm font-sans always-dark print:hidden"
           >
-            <div className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
-            <p className="text-xs uppercase tracking-widest font-ui font-semibold">{toastMessage}</p>
+            <p className="text-xs tracking-wide font-ui font-semibold">{toastMessage}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -781,7 +831,9 @@ export default function App({ initialUrl }: { initialUrl?: string }) {
     <ErrorBoundary>
       <ThemeProvider>
         <AuthProvider>
-          <AppContent initialUrl={initialUrl} />
+          <MotionConfig reducedMotion="user">
+            <AppContent initialUrl={initialUrl} />
+          </MotionConfig>
         </AuthProvider>
       </ThemeProvider>
     </ErrorBoundary>

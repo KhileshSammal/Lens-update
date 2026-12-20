@@ -3,8 +3,8 @@ import { motion } from "motion/react";
 import { Tag, Clock, ChevronRight, Map, BookOpen } from "lucide-react";
 import { routeToPath } from "../utils/routerSeo";
 import { calculatePostReadingTime, isTravelItinerary } from "../utils/readingTime";
-import { JOURNAL_BLOG_POSTS, JOURNAL_ITINERARY_POSTS } from "../utils/postIndex";
-import { BlogPost } from "../blogData";
+import { JOURNAL_BLOG_SUMMARIES, JOURNAL_ITINERARY_SUMMARIES } from "../utils/postSummaryIndex";
+import type { BlogPostSummary } from "../data/blogSummaries";
 
 interface BlogSectionProps {
   onSelectPost: (id: string) => void;
@@ -13,14 +13,14 @@ interface BlogSectionProps {
 type JournalFilter = "all" | "posts" | "itineraries";
 
 // Precompute homepage preview slices once at module load to eliminate per-render array filtering.
-const PREVIEW_BLOG_POSTS: readonly BlogPost[] = JOURNAL_BLOG_POSTS.slice(0, 4);
-const PREVIEW_ITINERARIES: readonly BlogPost[] = JOURNAL_ITINERARY_POSTS.slice(0, 4);
-const PREVIEW_FEATURED_MIX: readonly BlogPost[] = [
-  ...JOURNAL_BLOG_POSTS.slice(0, 2),
-  ...JOURNAL_ITINERARY_POSTS.slice(0, 2),
+const PREVIEW_BLOG_POSTS: readonly BlogPostSummary[] = JOURNAL_BLOG_SUMMARIES.slice(0, 4);
+const PREVIEW_ITINERARIES: readonly BlogPostSummary[] = JOURNAL_ITINERARY_SUMMARIES.slice(0, 4);
+const PREVIEW_FEATURED_MIX: readonly BlogPostSummary[] = [
+  ...JOURNAL_BLOG_SUMMARIES.slice(0, 2),
+  ...JOURNAL_ITINERARY_SUMMARIES.slice(0, 2),
 ];
 
-const PREVIEW_BY_FILTER: Record<JournalFilter, readonly BlogPost[]> = {
+const PREVIEW_BY_FILTER: Record<JournalFilter, readonly BlogPostSummary[]> = {
   all: PREVIEW_FEATURED_MIX,
   posts: PREVIEW_BLOG_POSTS,
   itineraries: PREVIEW_ITINERARIES,
@@ -44,10 +44,10 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
   return (
     <section id="blog" className="py-16 md:py-32 px-4 sm:px-6 lg:px-8 w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 20 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
         className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
       >
         <div>
@@ -111,10 +111,10 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
             <motion.article
               key={post.id}
               onClick={() => onSelectPost(post.id)}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
+              transition={{ duration: 0.7, delay: idx * 0.1, ease: "easeOut" }}
               className="group cursor-pointer focus:outline-none"
             >
               <div className="aspect-video overflow-hidden mb-5 rounded-sm bg-card-bg border border-border-main relative">

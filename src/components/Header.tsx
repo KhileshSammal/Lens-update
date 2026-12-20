@@ -9,7 +9,6 @@ import {
   Moon,
   Sparkles,
   Loader2,
-  Database,
   User as UserIcon,
   X as CloseIcon,
 } from "lucide-react";
@@ -23,7 +22,7 @@ import {
   TRIP_ID_TO_VIEW_MAP,
   TRIP_ID_TO_BLOG_ID_MAP,
 } from "../constants";
-import { DETAILED_BLOG_POSTS } from "../blogData";
+import { BLOG_POST_SUMMARIES } from "../data/blogSummaries";
 import { useTheme } from "../context/ThemeContext";
 import { useAuth } from "../context/AuthContext";
 import { AppView } from "../utils/routerSeo";
@@ -39,7 +38,7 @@ const INDEXED_TRIPS = TRIPS.map((trip) => ({
   searchText: `${trip.title} ${trip.subtitle || ""}`.toLowerCase(),
 }));
 
-const INDEXED_BLOG_POSTS = DETAILED_BLOG_POSTS.map((post) => ({
+const INDEXED_BLOG_POSTS = BLOG_POST_SUMMARIES.map((post) => ({
   post,
   searchText: `${post.title} ${post.tag} ${post.excerpt || ""}`.toLowerCase(),
 }));
@@ -124,14 +123,14 @@ const BlogDropdownItem = memo(
                     </span>
                   </div>
                 </div>
-                <span className="text-[9px] uppercase tracking-wider text-amber-400 font-mono font-bold bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-full">
-                  {DETAILED_BLOG_POSTS.length} Field Notes
+                <span className="text-[11px] text-zinc-400 font-ui font-medium tabular-nums">
+                  {BLOG_POST_SUMMARIES.length} Field Notes
                 </span>
               </div>
 
               {/* Scrollable Post List */}
               <div className="max-h-[380px] overflow-y-auto custom-scrollbar flex flex-col py-1 px-2 space-y-1">
-                {DETAILED_BLOG_POSTS.map((post) => (
+                {BLOG_POST_SUMMARIES.map((post) => (
                   <div
                     key={post.id}
                     onClick={() => {
@@ -289,7 +288,7 @@ export const Header = memo(
       if (!normalizedQuery) {
         return {
           filteredTrips: [] as typeof TRIPS,
-          filteredBlogPosts: [] as typeof DETAILED_BLOG_POSTS,
+          filteredBlogPosts: [] as (typeof BLOG_POST_SUMMARIES)[number][],
           filteredShopItems: [] as typeof SHOP_ITEMS,
         };
       }
@@ -503,54 +502,50 @@ export const Header = memo(
                 )}
               </button>
 
-              <button
-                onClick={() => onNavigate("checkout")}
-                aria-label={`Shopping Cart with ${totalCartItems} ${totalCartItems === 1 ? "item" : "items"}`}
-                title={`Shopping Cart (${totalCartItems} items)`}
-                className={`relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 flex items-center justify-center gap-1.5 font-ui text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  currentView === "checkout"
-                    ? "text-accent"
-                    : isLightHeader
-                      ? "text-zinc-800 hover:text-accent"
-                      : "text-white hover:text-accent"
-                }`}
-              >
-                <ShoppingCart
-                  size={16}
-                  className="text-accent hover:scale-110 transition-transform"
-                  aria-hidden="true"
-                />
-                <span className="hidden sm:inline">Cart</span>
-                <span className="sr-only">Cart ({totalCartItems} items)</span>
-                {totalCartItems > 0 && (
-                  <span
-                    className="absolute top-1 right-0.5 sm:-right-1 bg-amber-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-black"
+              {(totalCartItems > 0 || currentView === "shop" || currentView === "checkout") && (
+                <button
+                  onClick={() => onNavigate("checkout")}
+                  aria-label={`Shopping Cart with ${totalCartItems} ${totalCartItems === 1 ? "item" : "items"}`}
+                  title={`Shopping Cart (${totalCartItems} items)`}
+                  className={`relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 flex items-center justify-center gap-1.5 font-ui text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    currentView === "checkout"
+                      ? "text-accent"
+                      : isLightHeader
+                        ? "text-zinc-800 hover:text-accent"
+                        : "text-white hover:text-accent"
+                  }`}
+                >
+                  <ShoppingCart
+                    size={16}
+                    className="text-accent hover:scale-110 transition-transform"
                     aria-hidden="true"
-                  >
-                    {totalCartItems}
-                  </span>
-                )}
-              </button>
+                  />
+                  <span className="hidden sm:inline">Cart</span>
+                  <span className="sr-only">Cart ({totalCartItems} items)</span>
+                  {totalCartItems > 0 && (
+                    <span
+                      className="absolute top-1 right-0.5 sm:-right-1 bg-amber-500 text-zinc-950 text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums"
+                      aria-hidden="true"
+                    >
+                      {totalCartItems}
+                    </span>
+                  )}
+                </button>
+              )}
 
-              {onOpenDatabaseConsole && (
+              {onOpenDatabaseConsole && user && (
                 <button
                   type="button"
                   onClick={onOpenDatabaseConsole}
-                  aria-label={user ? "Open explorer account and database console" : "Sign in or open saved routes"}
-                  title={
-                    isAdmin
-                      ? "Firestore Database Console (Admin)"
-                      : user
-                        ? `Account: ${user.displayName || user.email}`
-                        : "Explorer Sign In & Saved Routes"
-                  }
-                  className={`min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-full transition-all duration-300 flex items-center justify-center gap-1.5 font-ui text-[10px] uppercase tracking-[0.18em] font-bold cursor-pointer shrink-0 ${
+                  aria-label="Open saved routes and account"
+                  title={`Account: ${user.displayName || user.email}`}
+                  className={`min-w-[44px] min-h-[44px] px-2.5 rounded-full transition-colors flex items-center justify-center gap-1.5 font-ui text-[10px] uppercase tracking-[0.18em] font-bold cursor-pointer shrink-0 ${
                     isLightHeader
                       ? "bg-zinc-100 hover:bg-zinc-200 text-zinc-900"
                       : "bg-white/10 hover:bg-white/15 text-white"
                   }`}
                 >
-                  {user?.photoURL ? (
+                  {user.photoURL ? (
                     <img
                       src={user.photoURL}
                       width={22}
@@ -559,12 +554,9 @@ export const Header = memo(
                       className="w-5.5 h-5.5 rounded-full object-cover border border-accent/60"
                       referrerPolicy="no-referrer"
                     />
-                  ) : isAdmin ? (
-                    <Database size={15} className="text-accent" aria-hidden="true" />
                   ) : (
                     <UserIcon size={15} className="text-accent" aria-hidden="true" />
                   )}
-                  <span className="hidden xl:inline">{isAdmin ? "Database" : user ? "Saved" : "Account"}</span>
                 </button>
               )}
 
@@ -698,8 +690,8 @@ export const Header = memo(
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-accent">
-                          <Sparkles size={14} className="text-accent animate-pulse" />
-                          AI Expedition Intelligence (Gemini 3.8 Flash)
+                          <Sparkles size={14} className="text-accent" aria-hidden="true" />
+                          AI Expedition Intelligence
                         </span>
                         <button
                           onClick={() => fetchAiAdvice(searchQuery)}
@@ -937,8 +929,8 @@ export const Header = memo(
                             : "text-white hover:text-accent lg:hover:bg-white/5"
                         }`}
                       >
-                        <Database size={20} className="text-accent" />
-                        {isAdmin ? "Firestore Database Console" : user ? "Saved Routes & Account" : "Explorer Sign In"}
+                        <UserIcon size={20} className="text-accent" />
+                        {isAdmin ? "Admin Console" : user ? "Saved Routes & Account" : "Sign In & Saved Routes"}
                       </button>
                     )}
 

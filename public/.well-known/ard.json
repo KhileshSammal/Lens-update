@@ -2,7 +2,7 @@
   "$schema": "https://agenticresourcediscovery.org/schemas/v0.91/ard.json",
   "name": "Lens & Latitude",
   "description": "Documentary photography portfolio by Khilesh Sammal featuring slow travel itineraries India, Southeast Asia road routes, visa steps, and rupee budgets.",
-  "lastUpdated": "2026-11-20",
+  "lastUpdated": "2026-12-17",
   "llmsTxt": "https://lensandlattitude.in/llms.txt",
   "llmsFullTxt": "https://lensandlattitude.in/llms-full.txt",
   "sitemap": "https://lensandlattitude.in/sitemap.xml",
@@ -13,6 +13,18 @@
     "url": "https://lensandlattitude.in/bio"
   },
   "entries": [
+    {
+      "identifier": "urn:air:lensandlattitude.in:expeditions:thailand-dec-2026",
+      "displayName": "Thailand Dec 2026: Bangkok, Koh Chang & Pattaya Itinerary",
+      "type": "text/html",
+      "url": "https://lensandlattitude.in/destination/thailand-2026",
+      "description": "7-night December 2026 expedition (Dec 8–15) covering Bangkok, Koh Chang ferry transfers, scooty rentals, Agoda eSIM (₹400/pax), flights, INR-to-THB converter (1 THB = ₹2.78), and complete rupee ledger.",
+      "representativeQueries": [
+        "thailand itinerary december 2026 bangkok koh chang pattaya",
+        "kolkata to bangkok koh chang budget inr",
+        "agoda thailand esim 10 days 2gb per day cost"
+      ]
+    },
     {
       "identifier": "urn:air:lensandlattitude.in:expeditions:destinations",
       "displayName": "Destinations & Slow Travel Itineraries",

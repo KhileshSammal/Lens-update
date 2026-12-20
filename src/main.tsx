@@ -14,9 +14,10 @@ async function mountApp() {
     rootEl.firstElementChild !== null &&
     !rootEl.firstElementChild.classList.contains("ssr-shell");
 
+  // Always preload the active route's lazy module before rendering/hydrating to avoid Loading Dispatch flicker
+  await preloadRouteModule(window.location.pathname, window.location.hash);
+
   if (hasServerReactMarkup) {
-    // Load the active route's lazy component first so hydration matches server HTML without flicker
-    await preloadRouteModule(window.location.pathname, window.location.hash);
     hydrateRoot(
       rootEl,
       <StrictMode>

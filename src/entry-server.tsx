@@ -5,10 +5,12 @@ import { DETAILED_BLOG_POSTS } from "./blogData";
 import {
   DESTINATION_SEO_DATA,
   REVERSE_DESTINATION_SLUGS,
-  injectSeoTagsIntoHtml,
   routeToPath,
   AppView,
 } from "./utils/routerSeo";
+import { injectSeoTagsIntoHtml, generateLlmsFullTxt } from "./utils/ssrSeo";
+
+export { generateLlmsFullTxt };
 
 /**
  * Renders the React application into HTML on the Node server for a given URL path.

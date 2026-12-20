@@ -3,9 +3,9 @@
  *
  * Protected operations console accessible only to the verified administrator.
  * Combines two data sources:
- * 1. Real-time Firestore listeners (`newsletter_subscribers`, `travel_inquiries`, `shop_orders`, `blog_comments`)
+ * 1. Real-time Supabase listeners (`newsletter_subscribers`, `travel_inquiries`, `shop_orders`, `blog_comments`)
  * 2. Express backend endpoints (`/api/admin/overview`, `/api/admin/seo-audit`, `/api/admin/advisor-test`, `/api/admin/price-preview`)
- *    secured with the user's Firebase ID Bearer token.
+ *    secured with the user's Supabase Bearer access token.
  */
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -33,8 +33,6 @@ import {
   Trash2,
   TrendingUp,
 } from "lucide-react";
-import { collection, onSnapshot } from "firebase/firestore";
-import { db, handleFirestoreError, OperationType } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import {
   DbBlogComment,
@@ -42,7 +40,7 @@ import {
   DbShopOrder,
   DbTravelInquiry,
   deleteBlogCommentInDb,
-  toMillis,
+  subscribeAdminPortalCollections,
   updateBlogCommentStatusInDb,
   updateInquiryStatusInDb,
   updateOrderStatusInDb,
@@ -76,8 +74,9 @@ interface BackendOverviewData {
     geminiConfigured: boolean;
     stripeMode: "live" | "test" | "unconfigured";
     indexNowConfigured: boolean;
-    firebaseProjectId: string;
-    firestoreDatabaseId: string;
+    databaseProvider: string;
+    supabaseConfigured: boolean;
+    supabaseHost: string;
     appOrigin: string;
   };
   counters: {
@@ -158,7 +157,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     setSection(initialSection);
   }, [initialSection]);
 
-  // Live Firestore collections
+  // Live Supabase collections
   const [subscribers, setSubscribers] = useState<DbNewsletterSubscriber[]>([]);
   const [inquiries, setInquiries] = useState<DbTravelInquiry[]>([]);
   const [orders, setOrders] = useState<DbShopOrder[]>([]);
@@ -205,7 +204,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     totalInr: number;
   } | null>(null);
 
-  // Helper that runs any Firestore write with a per-row lock and clear error reporting
+  // Helper that runs any Supabase write with a per-row lock and clear error reporting
   const runAdminAction = useCallback(async (id: string, task: () => Promise<void>) => {
     setBusyId(id);
     setActionError(null);
@@ -262,7 +261,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     }
   }, [user, isAdmin]);
 
-  // Attach real-time Firestore listeners only for verified admin and clear state on logout
+  // Attach real-time Supabase listeners only for verified admin and clear state on logout
   useEffect(() => {
     if (!isAuthReady || !isAdmin) {
       setSubscribers([]);
@@ -279,123 +278,13 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     }
 
     setIsDbLoading(true);
-    // Track distinct settled collection names so repeated updates to one collection
-    // cannot accidentally mark the remaining collections as finished.
-    const settledCollections = new Set<string>();
-    const markLoaded = (name: string) => {
-      settledCollections.add(name);
-      if (settledCollections.size >= 4) setIsDbLoading(false);
-    };
-
-    const unsubscribers = [
-      onSnapshot(
-        collection(db, "newsletter_subscribers"),
-        (snap) => {
-          const rows: DbNewsletterSubscriber[] = snap.docs.map((d) => {
-            const data = d.data();
-            return {
-              id: d.id,
-              email: String(data.email || ""),
-              source: data.source === "modal" || data.source === "webmcp" ? data.source : "footer",
-              status: data.status === "unsubscribed" ? "unsubscribed" : "active",
-              subscribedAtMs: toMillis(data.subscribedAt),
-            };
-          });
-          rows.sort((a, b) => b.subscribedAtMs - a.subscribedAtMs);
-          setSubscribers(rows);
-          markLoaded("subscribers");
-        },
-        (err) => {
-          setIsDbLoading(false);
-          handleFirestoreError(err, OperationType.LIST, "newsletter_subscribers");
-        }
-      ),
-      onSnapshot(
-        collection(db, "travel_inquiries"),
-        (snap) => {
-          const rows: DbTravelInquiry[] = snap.docs.map((d) => {
-            const data = d.data();
-            return {
-              id: d.id,
-              name: String(data.name || ""),
-              email: String(data.email || ""),
-              destination: String(data.destination || ""),
-              travelers: String(data.travelers || ""),
-              travelWindow: String(data.travelWindow || ""),
-              inquiryType: String(data.inquiryType || ""),
-              message: String(data.message || ""),
-              userId: data.userId ? String(data.userId) : null,
-              status:
-                data.status === "reviewed" || data.status === "archived" ? data.status : "new",
-              createdAtMs: toMillis(data.createdAt),
-            };
-          });
-          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-          setInquiries(rows);
-          markLoaded("inquiries");
-        },
-        (err) => {
-          setIsDbLoading(false);
-          handleFirestoreError(err, OperationType.LIST, "travel_inquiries");
-        }
-      ),
-      onSnapshot(
-        collection(db, "shop_orders"),
-        (snap) => {
-          const rows: DbShopOrder[] = snap.docs.map((d) => {
-            const data = d.data();
-            return {
-              id: d.id,
-              userId: data.userId ? String(data.userId) : null,
-              customerEmail: data.customerEmail ? String(data.customerEmail) : null,
-              itemCount: Number(data.itemCount || 0),
-              totalInr: Number(data.totalInr || 0),
-              itemSummary: String(data.itemSummary || ""),
-              status:
-                data.status === "completed" || data.status === "cancelled"
-                  ? data.status
-                  : "pending",
-              createdAtMs: toMillis(data.createdAt),
-            };
-          });
-          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-          setOrders(rows);
-          markLoaded("orders");
-        },
-        (err) => {
-          setIsDbLoading(false);
-          handleFirestoreError(err, OperationType.LIST, "shop_orders");
-        }
-      ),
-      onSnapshot(
-        collection(db, "blog_comments"),
-        (snap) => {
-          const rows: DbBlogComment[] = snap.docs.map((d) => {
-            const data = d.data();
-            const ms = toMillis(data.createdAt);
-            return {
-              id: d.id,
-              postId: String(data.postId || ""),
-              authorName: String(data.authorName || "Fellow Explorer"),
-              authorUid: data.authorUid ? String(data.authorUid) : null,
-              comment: String(data.comment || ""),
-              status: data.status === "hidden" ? "hidden" : "published",
-              createdAtMs: ms,
-              dateLabel: formatDateTime(ms),
-            };
-          });
-          rows.sort((a, b) => b.createdAtMs - a.createdAtMs);
-          setComments(rows);
-          markLoaded("comments");
-        },
-        (err) => {
-          setIsDbLoading(false);
-          handleFirestoreError(err, OperationType.LIST, "blog_comments");
-        }
-      ),
-    ];
-
-    return () => unsubscribers.forEach((u) => u());
+    return subscribeAdminPortalCollections({
+      onSubscribers: setSubscribers,
+      onInquiries: setInquiries,
+      onOrders: setOrders,
+      onComments: setComments,
+      onSettled: () => setIsDbLoading(false),
+    });
   }, [isAuthReady, isAdmin]);
 
   useEffect(() => {
@@ -826,7 +715,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                         Backend Server &amp; Integration Status
                       </h2>
                       <p className="text-xs text-text-dim font-sans">
-                        Authenticated via Firebase Admin ID Token verification (/api/admin/overview)
+                        Authenticated via Supabase Bearer Token verification (/api/admin/overview)
                       </p>
                     </div>
                     {backendData && (
@@ -846,13 +735,21 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1 text-xs">
                       <dl className="space-y-2.5 divide-y divide-border-main">
                         <div className="flex justify-between pt-2 first:pt-0">
-                          <dt className="text-text-dim">Firebase Project</dt>
-                          <dd className="font-mono text-text-main">{backendData.integrations.firebaseProjectId}</dd>
+                          <dt className="text-text-dim">Database Engine</dt>
+                          <dd className="font-mono text-text-main">{backendData.integrations.databaseProvider}</dd>
                         </div>
                         <div className="flex justify-between pt-2">
-                          <dt className="text-text-dim">Firestore Database</dt>
-                          <dd className="font-mono text-text-main truncate max-w-[230px]">
-                            {backendData.integrations.firestoreDatabaseId}
+                          <dt className="text-text-dim">Supabase Status</dt>
+                          <dd
+                            className={`font-mono font-semibold truncate max-w-[230px] ${
+                              backendData.integrations.supabaseConfigured
+                                ? "text-emerald-400"
+                                : "text-amber-400"
+                            }`}
+                          >
+                            {backendData.integrations.supabaseConfigured
+                              ? `Connected (${backendData.integrations.supabaseHost})`
+                              : "Unconfigured"}
                           </dd>
                         </div>
                         <div className="flex justify-between pt-2">

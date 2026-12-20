@@ -12,11 +12,10 @@ export default defineConfig(({isSsrBuild}) => {
       },
     },
     build: {
-      target: 'es2020',
+      target: 'es2022',
       cssCodeSplit: true,
       minify: 'esbuild',
       sourcemap: false,
-      modulePreload: false,
       chunkSizeWarningLimit: 800,
       rollupOptions: isSsrBuild
         ? undefined
@@ -27,8 +26,8 @@ export default defineConfig(({isSsrBuild}) => {
                 if (/[/\\]node_modules[/\\](react|react-dom|scheduler)[/\\]/.test(id)) {
                   return 'vendor-react';
                 }
-                if (/[/\\]node_modules[/\\](firebase|@firebase)[/\\]/.test(id)) {
-                  return 'vendor-firebase';
+                if (/[/\\]node_modules[/\\]@supabase[/\\]/.test(id)) {
+                  return 'vendor-supabase';
                 }
                 if (/[/\\]node_modules[/\\](motion|framer-motion)[/\\]/.test(id)) {
                   return 'vendor-motion';
@@ -38,9 +37,6 @@ export default defineConfig(({isSsrBuild}) => {
                 }
                 if (/[/\\]node_modules[/\\](recharts|d3-[^/\\]+)[/\\]/.test(id)) {
                   return 'vendor-charts';
-                }
-                if (/[/\\]node_modules[/\\](mapbox-gl|maplibre-gl|react-map-gl)[/\\]/.test(id)) {
-                  return 'vendor-maps';
                 }
               },
             },

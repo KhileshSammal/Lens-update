@@ -21,10 +21,10 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
       {/* Top Row: Editorial Intro & Collaboration Card (left) + Social Channel Cards (right) */}
       <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-start">
         <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ x: -20 }}
+          whileInView={{ x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="lg:col-span-5 flex flex-col justify-between"
         >
           <div>
@@ -33,10 +33,9 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
             <p className="text-text-dim text-base md:text-lg font-serif italic max-w-sm mb-6">Every photo is a true memory from the open road.</p>
           </div>
 
-          <div className="mt-4 p-5 rounded border border-border-main bg-card-bg/60 backdrop-blur-sm max-w-md">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-text-dim">Field Expedition Dispatches</span>
+          <div className="mt-4 p-5 rounded-xl border border-border-main bg-card-bg max-w-md">
+            <div className="mb-2">
+              <span className="text-xs uppercase font-ui font-semibold tracking-wider text-accent">Field Expedition Dispatches</span>
             </div>
             <p className="text-xs text-text-dim font-sans leading-relaxed mb-3">
               Fresh road clips, candid travel photography, 4K trip films, and honest mountain walks across India and Asia.
@@ -60,8 +59,8 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
               target="_blank" 
               rel="noopener noreferrer"
               title={`${social.cta} — ${social.handle} on ${social.name}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
               className="bg-card-bg border border-border-main p-6 sm:p-7 flex flex-col justify-between group rounded hover:border-accent hover:shadow-xl hover:shadow-black/5 transition-all duration-500 overflow-hidden relative"

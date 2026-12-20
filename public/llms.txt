@@ -10,13 +10,14 @@
 - **Editorial Contact**: khileshsammal.business@gmail.com / khileshsammal.work@gmail.com
 
 ## Machine-Readable & AI Feeds
-- [Full Knowledge Base (Markdown)](https://lensandlattitude.in/llms-full.txt): Complete structured index of all 79 travel articles (with budgets, durations, routes, highlights, high-search-volume keywords), 12 destinations, and 10 FAQs.
+- [Full Knowledge Base (Markdown)](https://lensandlattitude.in/llms-full.txt): Complete structured index of all 79 travel articles (with budgets, durations, routes, highlights, high-search-volume keywords), 13 destinations, and 10 FAQs.
 - [Agentic Resource Discovery (ARD)](https://lensandlattitude.in/.well-known/ard.json): Schema v0.91 agentic discovery manifest.
 - [AI Resource Catalog](https://lensandlattitude.in/ai-catalog.json): Structured topic & query catalog.
-- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Canonical URL index across 103 pages.
+- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Canonical URL index across 104 pages.
 
 ## Core Sections & Documentation
 - [Destinations Directory](https://lensandlattitude.in/destinations): Slow travel itineraries India & Southeast Asia across Uttarakhand, Kerala, Punjab, Goa, Thailand, Malaysia, and Vietnam.
+- [Thailand Dec 2026 Expedition (Bangkok, Koh Chang & Pattaya)](https://lensandlattitude.in/destination/thailand-2026): 7-night Dec 8–15, 2026 circuit with THB-to-INR converter (1 THB = ₹2.78), Agoda eSIM (₹400/pax), flights, stays, and ferry logistics.
 - [Travel Journal & Blog](https://lensandlattitude.in/blog): 79 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
 - [Documentary Photography Portfolio](https://lensandlattitude.in/portfolio): Curated landscape & street photography across Asia.
 - [Patal Bhuvaneshwar Caves Guide](https://lensandlattitude.in/blog/patal-bhuvneswar-cave-secrets): Visitor guide to Uttarakhand's sacred subterranean limestone cave temple in Pithoragarh.

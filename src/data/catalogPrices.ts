@@ -104,7 +104,7 @@ export interface ComputedOrderSummary {
 }
 
 /**
- * Validates cart items and computes subtotal, promo discount (EXPEDITION = 15% off),
+ * Validates cart items and computes subtotal, promo discount (when applicable),
  * shipping fee (free over ₹2,000, otherwise ₹150), and final payable total.
  */
 export function computeAuthoritativeOrder(

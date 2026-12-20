@@ -16,10 +16,10 @@ export const About = memo(({ onReadBio }: AboutProps) => (
   <section id="about" className="py-16 md:py-32 px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
     {/* Left column (desktop): Author summary + link to full bio */}
     <motion.div 
-      initial={{ opacity: 0, x: -30 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ x: -20 }}
+      whileInView={{ x: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.7 }}
       className="order-2 md:order-1"
     >
       <span className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold mb-4 flex items-center gap-2 font-ui">
@@ -45,10 +45,10 @@ export const About = memo(({ onReadBio }: AboutProps) => (
 
     {/* Right column (desktop): Lazy-loaded editorial portrait with subtle hover zoom */}
     <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ scale: 0.97 }}
+      whileInView={{ scale: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.7 }}
       className="relative order-1 md:order-2 overflow-hidden rounded-sm group"
     >
       <img 

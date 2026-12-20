@@ -5,7 +5,7 @@
  * 1. Quick Trip Planner bar (top) that pre-fills the main booking form
  * 2. Three curated planning / brand collaboration tier cards
  * 3. Explorer testimonials + direct social links
- * 4. Firestore-backed inquiry submission form with validation & length limits
+ * 4. Supabase-backed inquiry submission form with validation & length limits
  */
 import React, { useState, useId, useEffect, useRef, memo } from "react";
 import { motion } from "motion/react";
@@ -186,8 +186,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
           <div className="relative z-10 max-w-4xl mx-auto text-center">
             {/* Top Eyebrow Tag */}
             <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent font-ui font-bold text-[10px] md:text-xs uppercase tracking-widest mb-6"
             >
@@ -197,9 +197,9 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
             {/* Main Headline */}
             <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              initial={{ y: 14 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif tracking-tight leading-[1.1] mb-6"
             >
               Inspiring Explorations & <br />
@@ -208,9 +208,9 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
             {/* Subtitle */}
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ y: 14 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
               className="text-text-dim text-base sm:text-lg md:text-xl font-sans max-w-2xl mx-auto leading-relaxed mb-10"
             >
               Discover a world of seamless, field-tested travel experiences with Lens & Latitude. 
@@ -220,9 +220,9 @@ export const ContactView = memo((_props: ContactViewProps) => {
             {/* Interactive Quick Trip Planner Bar */}
             <motion.form 
               onSubmit={handleQuickInquire}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              initial={{ y: 14 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
               className="bg-card-bg/90 backdrop-blur-xl border border-border-main p-3 sm:p-4 rounded-2xl md:rounded-full shadow-2xl flex flex-col md:flex-row items-center gap-3 md:gap-2 max-w-3xl mx-auto"
             >
               {/* Destination Dropdown */}
@@ -341,8 +341,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             {/* Card 01 */}
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: 16 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               className="bg-card-bg border border-border-main rounded-2xl p-5 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 hover:border-accent/40 transition-all"
@@ -362,8 +362,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
             {/* Card 02 */}
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: 16 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="bg-card-bg border border-border-main rounded-2xl p-5 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 hover:border-accent/40 transition-all"
@@ -383,8 +383,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
             {/* Card 03 */}
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: 16 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="bg-card-bg border border-border-main rounded-2xl p-5 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 hover:border-accent/40 transition-all"
@@ -423,8 +423,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
         <div className="grid md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           {/* Tier 1: Adventure Explorer */}
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
             className="bg-card-bg border border-border-main rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl hover:border-accent/40 transition-all text-left"
@@ -477,8 +477,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
           {/* Tier 2: Cultural & Visual Discovery (Featured Highlighted Dark Card) */}
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="bg-zinc-950 border-2 border-amber-400/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative text-left always-dark transform md:-translate-y-3"
@@ -540,8 +540,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
 
           {/* Tier 3: Creator Mentorship & Commercial */}
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="bg-card-bg border border-border-main rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl hover:border-accent/40 transition-all text-left"
@@ -614,8 +614,8 @@ export const ContactView = memo((_props: ContactViewProps) => {
             {TESTIMONIALS.map((testimonial, idx) => (
               <motion.div 
                 key={testimonial.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 16 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 className="bg-bg/70 border border-border-main rounded-2xl p-6 sm:p-7 flex flex-col justify-between text-left relative"

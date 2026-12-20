@@ -11,7 +11,8 @@ import {
   Utensils, 
   Luggage 
 } from "lucide-react";
-import { DETAILED_BLOG_POSTS, BlogPost } from "../blogData";
+import { getBlogSummaryById } from "../utils/postSummaryIndex";
+import type { BlogPostSummary } from "../data/blogSummaries";
 import { routeToPath } from "../utils/routerSeo";
 
 interface DestinationBlogLinkCardProps {
@@ -27,7 +28,7 @@ export const DestinationBlogLinkCard = memo(({
   destinationLabel,
   customSubtitle
 }: DestinationBlogLinkCardProps) => {
-  const post: BlogPost | undefined = DETAILED_BLOG_POSTS.find(p => p.id === blogPostId);
+  const post: BlogPostSummary | null = getBlogSummaryById(blogPostId);
 
   if (!post) return null;
 
@@ -41,8 +42,8 @@ export const DestinationBlogLinkCard = memo(({
 
   return (
     <motion.section 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6 }}
       className="my-16 scroll-mt-24"

@@ -1,0 +1,6 @@
+{
+  "summary": "Prioritized improvement plan for Lens & Latitude covering trust & authenticity fixes (removing simulated card checkout, fabricated review/sponsor schema, and gear/tone contradictions), dual-theme light/dark architecture cleanup, unifying all expedition guides under one reusable template with shared budget/currency tools, header & floating UI cleanup, dependency pruning, and phased reader-value upgrades.",
+  "updatedAt": "2026-12-18T17:31:37.707342726Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

@@ -326,7 +326,7 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { category: "Clothing", items: "Modest cotton kurtas, salwar suits, or long trousers; warm shawl/fleece jacket (Nov-Feb nights)" },
       { category: "Footwear", items: "Slip-on sandals or loafers that can be easily deposited and retrieved at the Golden Temple shoe counters" },
       { category: "Personal Care", items: "Wet wipes, hand sanitizer, lip balm (for dry Punjab breezes), compact herbal throat lozenges" },
-      { category: "Tech & Photo", items: "DSLR / Smartphone with optical telephoto (respect photography zones), power bank" },
+      { category: "Tech & Photo", items: "Smartphone with telephoto lens (iPhone 16 Pro), power bank, charging cable" },
       { category: "Health", items: "Digestive enzymes, motion sickness tablets (for highway trips to Wagah Border), basic first-aid" }
     ],
     planningChecklist: [

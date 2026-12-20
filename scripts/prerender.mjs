@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 async function prerenderAllPublicRoutes() {
   const distDir = path.resolve(process.cwd(), "dist");
   const templatePath = path.join(distDir, "index.html");
+  const appShellPath = path.join(distDir, "app-shell.html");
   const ssrEntryPath = path.join(distDir, "server", "entry-server.js");
   const staticOutDir = path.join(distDir, "static");
 
@@ -18,7 +19,10 @@ async function prerenderAllPublicRoutes() {
   }
 
   const templateHtml = await fs.promises.readFile(templatePath, "utf8");
-  const { renderStaticPage, getPrerenderableRoutes } = await import(
+  // Preserve the unrendered CSR/SSR shell for Express fallbacks and Vercel cleanUrls rewrites
+  await fs.promises.writeFile(appShellPath, templateHtml, "utf8");
+
+  const { renderStaticPage, getPrerenderableRoutes, generateLlmsFullTxt } = await import(
     pathToFileURL(ssrEntryPath).href
   );
 
@@ -28,20 +32,31 @@ async function prerenderAllPublicRoutes() {
   for (const routePath of routes) {
     const clean = routePath === "/" ? "" : routePath.replace(/^\/+|\/+$/g, "");
     const relFile = clean ? `${clean}.html` : "index.html";
-    const outFile = path.resolve(staticOutDir, relFile);
+    const staticFile = path.resolve(staticOutDir, relFile);
+    const publicFile = path.resolve(distDir, relFile);
 
-    // Ensure resolved static output path never escapes dist/static
-    if (!outFile.startsWith(staticOutDir + path.sep)) {
+    // Ensure resolved output paths never escape their base directories
+    if (
+      !staticFile.startsWith(staticOutDir + path.sep) ||
+      !publicFile.startsWith(distDir + path.sep)
+    ) {
       throw new Error(`Unsafe prerender path rejected: ${routePath}`);
     }
 
     const html = await renderStaticPage(templateHtml, routePath);
-    await fs.promises.mkdir(path.dirname(outFile), { recursive: true });
-    await fs.promises.writeFile(outFile, html, "utf8");
+    await fs.promises.mkdir(path.dirname(staticFile), { recursive: true });
+    await fs.promises.writeFile(staticFile, html, "utf8");
+    await fs.promises.mkdir(path.dirname(publicFile), { recursive: true });
+    await fs.promises.writeFile(publicFile, html, "utf8");
     generatedCount += 1;
   }
 
-  console.log(`Prerendered ${generatedCount} static HTML pages into dist/static/`);
+  if (typeof generateLlmsFullTxt === "function") {
+    const llmsFullContent = generateLlmsFullTxt();
+    await fs.promises.writeFile(path.join(distDir, "llms-full.txt"), llmsFullContent, "utf8");
+  }
+
+  console.log(`Prerendered ${generatedCount} static HTML pages into dist/ and dist/static/`);
 }
 
 prerenderAllPublicRoutes().catch((err) => {

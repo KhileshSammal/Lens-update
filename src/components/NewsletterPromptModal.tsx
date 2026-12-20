@@ -85,7 +85,7 @@ export const NewsletterPromptModal = memo(() => {
     try {
       const [dbEmail, response] = await Promise.all([
         subscribeNewsletterInDb(cleanEmail, "modal").catch((err) => {
-          console.warn("Firestore newsletter modal write deferred:", err);
+          console.warn("Supabase newsletter modal write deferred:", err);
           return cleanEmail;
         }),
         fetch("/api/subscribe", {

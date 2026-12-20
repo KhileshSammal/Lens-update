@@ -39,7 +39,7 @@ export function formatInlineText(text?: string | null): React.ReactNode {
           href={markdownHref}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="text-amber-400 hover:text-amber-300 underline underline-offset-4 decoration-amber-400/50 hover:decoration-amber-300 transition-colors font-medium"
+          className="text-accent hover:opacity-80 underline underline-offset-4 decoration-accent/60 hover:decoration-accent transition-colors font-semibold"
         >
           {markdownLabel}
         </a>
@@ -52,7 +52,7 @@ export function formatInlineText(text?: string | null): React.ReactNode {
           href={bareUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-amber-400 hover:text-amber-300 underline underline-offset-4 decoration-amber-400/50 hover:decoration-amber-300 transition-colors font-medium break-all"
+          className="text-accent hover:opacity-80 underline underline-offset-4 decoration-accent/60 hover:decoration-accent transition-colors font-semibold break-all"
         >
           {displayLabel}
         </a>

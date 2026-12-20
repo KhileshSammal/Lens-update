@@ -33,13 +33,11 @@ import {
   UserMinus,
   Users,
 } from "lucide-react";
-import { collection, onSnapshot } from "firebase/firestore";
-import { db, handleFirestoreError, OperationType } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import {
   DbNewsletterSubscriber,
   deleteNewsletterSubscriberInDb,
-  toMillis,
+  subscribeAdminNewsletterSubscribers,
   updateNewsletterSubscriberStatusInDb,
 } from "../services/database";
 
@@ -134,7 +132,7 @@ export const AdminNewsletterDashboard: React.FC<AdminNewsletterDashboardProps> =
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  // Only open our own Firestore listener if an outer parent didn't already pass `externalSubscribers`
+  // Only open our own Supabase listener if an outer parent didn't already pass `externalSubscribers`
   const shouldListenSelf = externalSubscribers === undefined;
 
   useEffect(() => {
@@ -150,35 +148,10 @@ export const AdminNewsletterDashboard: React.FC<AdminNewsletterDashboardProps> =
     }
 
     setIsLoading(true);
-    const path = "newsletter_subscribers";
-    const unsubscribe = onSnapshot(
-      collection(db, path),
-      (snapshot) => {
-        const rows: DbNewsletterSubscriber[] = snapshot.docs.map((d) => {
-          const data = d.data();
-          const source: DbNewsletterSubscriber["source"] =
-            data.source === "modal" || data.source === "webmcp" ? data.source : "footer";
-          const status: DbNewsletterSubscriber["status"] =
-            data.status === "unsubscribed" ? "unsubscribed" : "active";
-          return {
-            id: d.id,
-            email: String(data.email || ""),
-            source,
-            status,
-            subscribedAtMs: toMillis(data.subscribedAt),
-          };
-        });
-        rows.sort((a, b) => b.subscribedAtMs - a.subscribedAtMs);
-        setInternalSubscribers(rows);
-        setIsLoading(false);
-      },
-      (err) => {
-        setIsLoading(false);
-        handleFirestoreError(err, OperationType.LIST, path);
-      }
-    );
-
-    return () => unsubscribe();
+    return subscribeAdminNewsletterSubscribers({
+      onData: setInternalSubscribers,
+      onSettled: () => setIsLoading(false),
+    });
   }, [shouldListenSelf, isAuthReady, isAdmin]);
 
   const subscribers = externalSubscribers ?? internalSubscribers;
@@ -691,7 +664,7 @@ export const AdminNewsletterDashboard: React.FC<AdminNewsletterDashboardProps> =
                   Cumulative Subscriber Growth &amp; Daily Velocity
                 </h2>
                 <p className="text-xs text-text-dim font-sans">
-                  Live Firestore signups from newsletter_subscribers ({analytics.series.length} days shown)
+                  Live Supabase signups from newsletter_subscribers ({analytics.series.length} days shown)
                 </p>
               </div>
               <div className="flex items-center gap-4 text-[11px] font-mono text-text-dim">

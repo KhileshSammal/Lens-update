@@ -45,7 +45,7 @@ export class ErrorBoundary extends React.Component<
 
   render(): React.ReactNode {
     if (this.state.hasError) {
-      // Unwrap structured JSON errors thrown by handleFirestoreError() into readable text
+      // Unwrap structured JSON errors thrown by handleDatabaseError() into readable text
       let friendlyMsg = this.state.message;
       try {
         const parsed = JSON.parse(this.state.message);

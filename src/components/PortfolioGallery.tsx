@@ -37,7 +37,13 @@ const GALLERY_JSON_LD_HTML = JSON.stringify({
   })),
 }).replace(/</g, "\\u003c");
 
-export const PortfolioGallery = memo(() => {
+interface PortfolioGalleryProps {
+  /** Renders h1 when viewed standalone on /portfolio and h2 when embedded on the homepage */
+  headingAs?: "h1" | "h2";
+}
+
+export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProps) => {
+  const HeadingTag = headingAs;
   const [activeFilter, setActiveFilter] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -146,9 +152,9 @@ export const PortfolioGallery = memo(() => {
               Visual Chronicle
             </span>
           </div>
-          <h2 id="gallery-suite-heading" className="text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-4 leading-tight">
+          <HeadingTag id="gallery-suite-heading" className="text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-4 leading-tight">
             Travel <span className="text-amber-50 font-normal italic">Photography</span> Suite
-          </h2>
+          </HeadingTag>
           <p className="text-slate-400 font-light text-sm md:text-base leading-relaxed">
             Real street frames, high peaks, and quiet coasts from our global expeditions.
           </p>
@@ -235,7 +241,6 @@ export const PortfolioGallery = memo(() => {
                     <div className="absolute top-3.5 left-3.5 z-20 flex gap-1.5">
                       {isVideo(photo) ? (
                         <span className="flex items-center gap-1 px-2.5 py-1 bg-black/75 backdrop-blur-md border border-white/15 rounded-full text-[10px] font-bold text-red-400 uppercase tracking-wider font-ui shadow-md">
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                           Video
                         </span>
                       ) : (

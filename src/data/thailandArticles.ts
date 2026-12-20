@@ -1270,7 +1270,7 @@ export const THAILAND_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "2 to 4 Days in Old City / Nimman",
       bestMonths: "November through January (cool evenings & clear mountain light)",
       routeAccess: "Direct domestic flights to CNX or overnight sleeper train from Bangkok",
-      keyGear: "35mm street prime lens, breathable walking shoes, slip-on sandals, sun umbrella"
+      keyGear: "iPhone 16 Pro, breathable walking shoes, slip-on sandals, sun umbrella"
     },
     closingQuestion: "Do you prefer starting Chiang Mai mornings inside quiet teak temples or hunting single-origin northern Thai roasts?"
   },

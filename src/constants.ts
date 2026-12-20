@@ -43,18 +43,19 @@ export const SOCIAL_LINKS = [
  * Destination catalog featuring both Indian and International expeditions.
  */
 export const TRIPS = [
-  { id: 1, category: "international", title: "Thailand Diaries - 2025", subtitle: "Paradise Phuket", img: "https://images.unsplash.com/photo-1681459878397-14dc6d270fe4?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/thailand" },
-  { id: 2, category: "international", title: "The Malaysia Expedition - 2025", subtitle: "Cultural Hub", img: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/malaysia" },
-  { id: 3, category: "india", title: "Amritsar Grace - 2025", subtitle: "Punjab", img: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/amritsar" },
-  { id: 4, category: "india", title: "Kerala & Kanyakumari - 2026", subtitle: "Southern Coast", img: "https://images.unsplash.com/photo-1695180289266-9dbe35c73a66?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/kerala" },
-  { id: 5, category: "india", title: "Patal Bhuwneswar - 2025", subtitle: "Uttarakhand", img: "https://images.unsplash.com/photo-1714744715493-ad89b7ff503e?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/patal-bhuvaneshwar" },
-  { id: 6, category: "india", title: "Rishikesh - 2025", subtitle: "Uttarakhand", img: "https://images.unsplash.com/photo-1716573260891-23ad993e8833?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/rishikesh" },
-  { id: 7, category: "india", title: "The Jagannath Puri to Sea Expedition", subtitle: "Lens & Latitude — East Coast to West Coast Loop", img: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/goa" },
+  { id: 14, category: "international", title: "Thailand Expedition - Dec 2026", subtitle: "Bangkok, Koh Chang & Pattaya (Dec 8–15)", img: "https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/thailand-2026" },
   { id: 8, category: "international", title: "Vietnam Expedition - July 2026", subtitle: "Saigon, Hanoi, Ha Long & Ninh Binh (2 Persons)", img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/vietnam" },
-  { id: 9, category: "india", title: "Nainital Heights - 2025", subtitle: "Uttarakhand", img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/blog/nainital-heights-2025" },
-  { id: 10, category: "india", title: "Mulki Expedition", subtitle: "Karnataka Surfing Haven", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/mulki" },
-  { id: 11, category: "india", title: "Andaman Islands", subtitle: "Emerald Archipelago", img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/andaman" },
+  { id: 4, category: "india", title: "Kerala & Kanyakumari - 2025", subtitle: "Varkala, Trivandrum & Kanyakumari", img: "https://images.unsplash.com/photo-1695180289266-9dbe35c73a66?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/kerala" },
+  { id: 2, category: "international", title: "The Malaysia Expedition - 2025", subtitle: "Kuala Lumpur & Langkawi (Jul 2025)", img: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/malaysia" },
+  { id: 3, category: "india", title: "Amritsar Grace - 2025", subtitle: "Punjab Heritage Trail", img: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/amritsar" },
+  { id: 6, category: "india", title: "Rishikesh - 2025", subtitle: "Uttarakhand & Mussoorie", img: "https://images.unsplash.com/photo-1716573260891-23ad993e8833?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/rishikesh" },
+  { id: 5, category: "india", title: "Patal Bhuvaneshwar - 2025", subtitle: "Uttarakhand Cave Loop", img: "https://images.unsplash.com/photo-1714744715493-ad89b7ff503e?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/patal-bhuvaneshwar" },
+  { id: 9, category: "india", title: "Nainital Heights - 2025", subtitle: "Kumaon Lakes Circuit", img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/blog/nainital-heights-2025" },
+  { id: 1, category: "international", title: "Thailand Diaries - 2025", subtitle: "Phuket & Phi Phi (Apr 2025)", img: "https://images.unsplash.com/photo-1681459878397-14dc6d270fe4?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/thailand" },
+  { id: 7, category: "india", title: "The Jagannath Puri to Sea Expedition - 2024", subtitle: "Puri & Goa Dual-Coast Loop (Jul 2024)", img: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/goa" },
   { id: 12, category: "international", title: "Philippines Expedition", subtitle: "Tropical Archipelagos", img: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/philippines" },
+  { id: 11, category: "india", title: "Andaman Islands", subtitle: "Emerald Archipelago", img: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/andaman" },
+  { id: 10, category: "india", title: "Mulki Expedition", subtitle: "Karnataka Surfing Haven", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/mulki" },
   { id: 13, category: "international", title: "Nepal Heights", subtitle: "Himalayan Sanctuary", img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/nepal" },
 ];
 
@@ -75,6 +76,7 @@ export const TRIP_ID_TO_VIEW_MAP: Record<number, string> = {
   11: "andaman-expedition",
   12: "philippines-expedition",
   13: "nepal-expedition",
+  14: "thailand-2026-expedition",
 };
 
 /**
@@ -98,7 +100,7 @@ export const BLOG_POSTS = [
     img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80&fm=webp" 
   },
   { 
-    title: "My 2025 Camera Gear: Capturing Luxury in Motion", 
+    title: "My 2026 Pocket Kit: Shooting Slow Travel on iPhone 16 Pro", 
     tag: "Photography", 
     read: "8 Min Read", 
     img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80&fm=webp" 
@@ -110,10 +112,10 @@ export const BLOG_POSTS = [
  * Highlighted travel products rendered in the homepage travel shop section.
  */
 export const SHOP_ITEMS = [
-  { name: "Nomad Backpack v1", price: "₹4,999", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80&fm=webp", icon: ShoppingCart, btn: "Add to Cart" },
-  { name: "Solo Signature Cap", price: "₹899", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80&fm=webp", icon: ShoppingCart, btn: "Add to Cart" },
   { name: "Lightroom Presets", price: "₹1,499", img: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=600&q=80&fm=webp", icon: Download, btn: "Get Access" },
-  { name: "Lens & Latitude Journal", price: "₹699", img: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80&fm=webp", icon: ShoppingCart, btn: "Add to Cart" },
+  { name: "The Slow-Travel Field Journal", price: "₹999", img: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80&fm=webp", icon: Download, btn: "View Details" },
+  { name: "Expedition Budget & Expense Ledger", price: "₹299", img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80&fm=webp", icon: Download, btn: "Get Access" },
+  { name: "Ultra-Light 7kg Packing Blueprint", price: "₹199", img: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80&fm=webp", icon: Download, btn: "Get Access" },
 ];
 
 /**

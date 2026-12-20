@@ -92,55 +92,60 @@ export function buildTravelBlogPostJsonLd(
   const canonicalUrl = `${SITE_BASE_URL}${canonicalPath}`;
   const publishedIso = formatPostIsoDate(post.date);
 
-  const graph: Record<string, unknown>[] = [
-    {
-      "@type": "BlogPosting",
-      "@id": `${canonicalUrl}#blogposting`,
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": canonicalUrl,
-      },
-      headline: post.seoTitle || post.title,
-      description: post.excerpt,
-      image: [post.img],
-      articleSection: post.tag,
-      keywords: post.keywords && post.keywords.length > 0 ? post.keywords.join(", ") : post.tag,
-      wordCount,
-      timeRequired: `PT${Math.max(1, readingMinutes)}M`,
-      datePublished: publishedIso,
-      dateModified: publishedIso,
-      inLanguage: "en-US",
-      isAccessibleForFree: true,
-      author: {
-        "@type": "Person",
-        name: post.author || "Khilesh Sammal",
-        url: `${SITE_BASE_URL}/bio`,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Lens & Latitude",
-        url: `${SITE_BASE_URL}/`,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_BASE_URL}/logo.png`,
-        },
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${canonicalUrl}#article-breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_BASE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Travel Journal", item: `${SITE_BASE_URL}/blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
-      ],
-    },
-  ];
-
-  return JSON.stringify({
+  const schema = {
     "@context": "https://schema.org",
-    "@graph": graph,
-  }).replace(/</g, "\\u003c");
+    "@type": "BlogPosting",
+    "@id": `${canonicalUrl}#blogposting`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#article-breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_BASE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Travel Journal", item: `${SITE_BASE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
+        ],
+      },
+    },
+    isPartOf: {
+      "@type": "Blog",
+      "@id": `${SITE_BASE_URL}/blog#blog`,
+      name: "Lens & Latitude Travel Journal",
+    },
+    headline: post.seoTitle || post.title,
+    description: post.excerpt,
+    image: [post.img],
+    articleSection: post.tag,
+    keywords: post.keywords && post.keywords.length > 0 ? post.keywords.join(", ") : post.tag,
+    wordCount,
+    timeRequired: `PT${Math.max(1, readingMinutes)}M`,
+    datePublished: publishedIso,
+    dateModified: publishedIso,
+    inLanguage: "en-US",
+    isAccessibleForFree: true,
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_BASE_URL}/#author`,
+      name: post.author || "Khilesh Sammal",
+      url: `${SITE_BASE_URL}/bio`,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_BASE_URL}/#organization`,
+      name: "Lens & Latitude",
+      url: `${SITE_BASE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_BASE_URL}/logo.png`,
+        width: 1200,
+        height: 386,
+      },
+    },
+  };
+
+  return JSON.stringify(schema).replace(/</g, "\\u003c");
 }
 
 /**
@@ -151,7 +156,7 @@ export function buildTravelBlogPostJsonLd(
  * 3. Table of Contents (Inline on mobile/tablet; Sticky Sidebar with Quick Facts on lg+ desktop)
  * 4. Core Body Modules (Short paragraphs, H2/H3s, Callout boxes, Visual anchors, Lists)
  * 5. Logistics & Stats Table (Budget, Duration, Best Months, Route, Gear)
- * 6. Author Bio & Reader Engagement (Closing question + Interactive Firestore comments)
+ * 6. Author Bio & Reader Engagement (Closing question + Interactive Supabase comments)
  * 7. Recommended Reads (3 forward-chained posts computed via O(1) index lookup)
  */
 export const BlogArchive = memo(
@@ -163,7 +168,7 @@ export const BlogArchive = memo(
 
     const { user, isAdmin, isRouteSaved, toggleSaveRoute } = useAuth();
 
-    // Reader comments state (synced live with Firestore + validated localStorage fallback)
+    // Reader comments state (synced live with Supabase + validated localStorage fallback)
     const [commentName, setCommentName] = useState("");
     const [commentText, setCommentText] = useState("");
     const [commentSubmitting, setCommentSubmitting] = useState(false);
@@ -209,7 +214,7 @@ export const BlogArchive = memo(
       }
     }, [user]);
 
-    // Real-time Firestore subscription to published comments for activePost
+    // Real-time Supabase subscription to published comments for activePost
     useEffect(() => {
       if (!activePost) {
         setDbComments([]);
@@ -218,7 +223,7 @@ export const BlogArchive = memo(
       const unsubscribe = subscribePostComments(
         activePost.id,
         (rows) => setDbComments(rows),
-        (err) => console.warn("Firestore comments stream fallback active:", err)
+        (err) => console.warn("Supabase comments stream fallback active:", err)
       );
       return () => unsubscribe();
     }, [activePost]);
@@ -250,7 +255,7 @@ export const BlogArchive = memo(
       [deferredSearchQuery, selectedTag, contentType]
     );
 
-    // Handle comment submit (writes to Firestore blog_comments with offline local fallback)
+    // Handle comment submit (writes to Supabase blog_comments with offline local fallback)
     const handleCommentSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       if (!commentText.trim() || !activePost || commentSubmitting) return;
@@ -268,7 +273,7 @@ export const BlogArchive = memo(
         setCommentSubmitted(true);
         setCommentText("");
       } catch (err: unknown) {
-        console.error("Failed to post comment to Firestore:", err);
+        console.error("Failed to post comment to Supabase:", err);
         const newComment: UserComment = {
           id: Date.now().toString(),
           name: commentName.trim() || "Fellow Explorer",
@@ -365,8 +370,8 @@ export const BlogArchive = memo(
           <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             {/* Back Navigation Bar & Social Sharing */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: -8 }}
+              animate={{ y: 0 }}
               className="flex flex-wrap justify-between items-center gap-4 mb-8 pb-6 border-b border-white/10"
             >
               <button
@@ -390,7 +395,7 @@ export const BlogArchive = memo(
                       tag: activePost.tag,
                     })
                   }
-                  aria-label={routeSaved ? "Remove dispatch from saved routes" : "Save dispatch to account"}
+                  aria-label={routeSaved ? "Remove dispatch from saved routes" : "Save dispatch"}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-[10px] font-ui font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     routeSaved
                       ? "bg-amber-400 text-black border-amber-400"
@@ -445,8 +450,8 @@ export const BlogArchive = memo(
 
             {/* 16:9 Featured Cover Image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.99 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ scale: 0.99 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 0.6 }}
               className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-zinc-950 border border-white/10 mb-12 shadow-2xl relative"
             >
@@ -600,7 +605,7 @@ export const BlogArchive = memo(
 
                       case "quote":
                         return (
-                          <div key={index} className="border-l-4 border-amber-400 pl-6 py-4 my-8 bg-zinc-900/50 rounded-r-xl">
+                          <div key={index} className="border border-amber-400/25 px-6 py-5 my-8 bg-zinc-900/40 rounded-xl">
                             <p className="font-serif italic text-xl sm:text-2xl text-amber-100 leading-relaxed">
                               "{formatInlineText(section.body)}"
                             </p>
@@ -866,7 +871,7 @@ export const BlogArchive = memo(
                         </button>
                         {commentSubmitted && (
                           <span className="text-xs text-emerald-400 font-ui font-semibold flex items-center gap-1.5 animate-fade-in">
-                            <CheckCircle2 size={14} /> Thank you! Your reflection is saved to Firestore.
+                            <CheckCircle2 size={14} /> Thank you! Your reflection is saved to Supabase.
                           </span>
                         )}
                         {commentError && (
@@ -1218,8 +1223,8 @@ export const BlogArchive = memo(
                 return (
                   <motion.article
                     key={post.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ y: 16 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.4, delay: Math.min(idx * 0.03, 0.3) }}
                     onClick={() => onSelectBlogPost(post.id)}
                     className="group bg-card-bg border border-border-main rounded-sm overflow-hidden flex flex-col justify-between hover:border-accent transition-all duration-300 cursor-pointer"

@@ -367,7 +367,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "3 to 4 Hours (Best started 6:30–8:00 AM)",
       bestMonths: "October – April (Mild walking temperatures)",
       routeAccess: `Central Hoan Kiem District; heritage context at ${VN_TOURISM}`,
-      keyGear: "Cushioned walking shoes, compact rain shell, 35mm or phone wide lens"
+      keyGear: "Cushioned walking shoes, compact rain shell, iPhone 16 Pro"
     },
     closingQuestion: "Do you prefer navigating old city alleys before breakfast or soaking up lantern glow after sunset?"
   },
@@ -506,7 +506,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "2 to 3 Evenings (Allows weather flexibility for twilight reflections)",
       bestMonths: "February – May (Milder evenings) | Oct–Nov carries flood awareness",
       routeAccess: `35–45 mins road transfer from Da Nang (DAD); updates via ${VN_TOURISM}`,
-      keyGear: "Fast 35mm or 50mm lens, rain cover, microfiber cloth, discreet camera strap"
+      keyGear: "iPhone 16 Pro, rain pouch, microfiber cloth, wrist strap"
     },
     closingQuestion: "Do you prefer shooting Hoi An lanterns during calm morning walks before shops open, or in glowing dusk reflections?"
   },
@@ -1208,7 +1208,7 @@ export const VIETNAM_NEW_ARTICLES: BlogPost[] = [
       idealDuration: "9 to 12 Days",
       bestMonths: "February – April (Soft mist & clear evenings)",
       routeAccess: `Hanoi (HAN) to Da Nang (DAD); rail/air info on ${VN_TRANSPORT}`,
-      keyGear: "Weather-sealed 24-70mm or 35mm + 85mm primes, rain sleeve, portable SSD backup"
+      keyGear: "iPhone 16 Pro, waterproof pouch, microfiber cloth, portable SSD backup"
     },
     closingQuestion: "Which scene calls your camera loudest in Vietnam—dawn paddies in Ninh Binh or twilight silk lanterns in Hoi An?"
   },

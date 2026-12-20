@@ -4,6 +4,8 @@ import { AppView } from "../utils/routerSeo";
 interface FooterProps {
   /** Navigates to one of the legal/policy sub-views */
   onNavigate: (view: AppView) => void;
+  /** Optional handler to open the signed-in account / saved routes / admin console modal */
+  onOpenAccount?: () => void;
 }
 
 // Declarative list of footer policy pages so links stay consistent and easy to maintain
@@ -16,14 +18,16 @@ const POLICY_LINKS: ReadonlyArray<{ view: AppView; href: string; label: string; 
 ];
 
 /**
- * Compact global Footer displaying copyright notice and crawlable legal/policy links.
+ * Compact global Footer displaying copyright notice, crawlable legal/policy links,
+ * and a quiet account/saved-routes trigger removed from the public top navigation bar.
  */
-export const Footer = memo(({ onNavigate }: FooterProps) => (
-  <footer className="bg-card-bg pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-border-main/50">
-    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] text-text-dim/80 uppercase tracking-widest font-ui font-bold gap-4 text-center">
-      <p>&copy; <time dateTime="2026">2026</time> KHILESH SAMMAL • LENS &amp; LATITUDE. ALL RIGHTS RESERVED.</p>
+export const Footer = memo(({ onNavigate, onOpenAccount }: FooterProps) => (
+  <footer className="bg-card-bg pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-border-main print:hidden">
+    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center text-[11px] text-text-dim uppercase tracking-widest font-ui font-semibold gap-4 text-center">
+      <p>
+        &copy; <time dateTime="2026">2026</time> Khilesh Sammal · Lens &amp; Latitude
+      </p>
 
-      {/* Each link keeps a real href for SEO/SSR while navigating via SPA on click */}
       <nav aria-label="Legal and Policies" className="flex flex-wrap justify-center gap-x-4 gap-y-1 md:gap-6">
         {POLICY_LINKS.map((link) => (
           <a
@@ -34,15 +38,23 @@ export const Footer = memo(({ onNavigate }: FooterProps) => (
               onNavigate(link.view);
             }}
             title={link.title}
-            className="min-h-[44px] inline-flex items-center px-1 hover:text-amber-400 transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center px-1 hover:text-accent transition-colors cursor-pointer whitespace-nowrap"
           >
             {link.label}
           </a>
         ))}
+        {onOpenAccount && (
+          <button
+            type="button"
+            onClick={onOpenAccount}
+            className="min-h-[44px] inline-flex items-center px-1 hover:text-accent transition-colors cursor-pointer whitespace-nowrap uppercase tracking-widest font-ui font-semibold"
+          >
+            Account
+          </button>
+        )}
       </nav>
     </div>
   </footer>
 ));
 
 Footer.displayName = "Footer";
-

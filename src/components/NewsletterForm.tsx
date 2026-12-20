@@ -1,7 +1,7 @@
 /**
  * Footer Newsletter Subscription Form
  *
- * Writes confirmed emails to both Firestore and `/api/subscribe`, remembers
+ * Writes confirmed emails to both Supabase and `/api/subscribe`, remembers
  * the subscription in `localStorage`, and shows clear inline feedback.
  */
 import React, { useState, useEffect } from "react";
@@ -44,7 +44,7 @@ export const NewsletterForm = () => {
     try {
       const [dbEmail, response] = await Promise.all([
         subscribeNewsletterInDb(cleanEmail, "footer").catch((err) => {
-          console.warn("Firestore newsletter write deferred:", err);
+          console.warn("Supabase newsletter write deferred:", err);
           return cleanEmail;
         }),
         fetch("/api/subscribe", {

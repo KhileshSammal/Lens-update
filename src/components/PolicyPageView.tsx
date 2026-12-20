@@ -186,7 +186,7 @@ export const PolicyPageView = memo(({ policyType, onNavigate }: PolicyPageViewPr
                   <p className="text-text-dim leading-relaxed">
                     We adhere strictly to data minimization principles. We only collect information necessary to provide our travel chronicles, digital guides, shop merchandise, and email dispatches:
                   </p>
-                  <ul className="space-y-3 pl-4 border-l-2 border-accent/40 text-text-dim text-sm sm:text-base">
+                  <ul className="space-y-3 pl-5 list-disc text-text-dim text-sm sm:text-base">
                     <li>
                       <strong className="text-text-main">Newsletter Subscription Data:</strong> When you subscribe to "Join the Journey", we record your email address to deliver curated expedition stories and guide updates.
                     </li>

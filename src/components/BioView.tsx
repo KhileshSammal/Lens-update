@@ -28,8 +28,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
         
         {/* Navigation & Back Action */}
         <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ x: -16 }}
+          animate={{ x: 0 }}
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
@@ -45,9 +45,9 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
         {/* Hero Section */}
         <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-center mb-16">
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.6, delay: 0.05 }}
             className="md:col-span-5 relative"
           >
             <div className="aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-zinc-900 group relative">
@@ -72,9 +72,9 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="md:col-span-7 flex flex-col justify-center text-left"
           >
             <span className="text-accent uppercase tracking-[0.3em] text-[10px] md:text-xs font-bold mb-3 flex items-center gap-2 font-ui">
@@ -113,8 +113,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
         {/* Philosophy & Manifesto (Bento Layout) */}
         <div className="grid md:grid-cols-3 gap-6 mb-16">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             className="bg-zinc-950 border border-white/5 p-6 rounded-sm flex flex-col justify-between"
           >
@@ -130,8 +130,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             className="bg-zinc-950 border border-white/5 p-6 rounded-sm flex flex-col justify-between"
           >
@@ -147,8 +147,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
             className="bg-zinc-950 border border-white/5 p-6 rounded-sm flex flex-col justify-between"
           >
@@ -166,8 +166,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* Detailed Career Turning Point Timeline */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           className="border-t border-white/10 pt-12 mb-16 text-left"
         >
@@ -234,8 +234,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* Tech Stack Section (from Image 1) */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="border-t border-white/10 pt-16 mb-16 text-left"
@@ -327,8 +327,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* Foundation Section (from Image 2) */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="border-t border-white/10 pt-16 mb-16 text-left"
@@ -373,8 +373,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* Work Ethics & Approach Section (from Image 3) */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
           className="border-t border-white/10 pt-16 mb-16 text-left"
@@ -438,8 +438,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* Travel Gear & Tech Kit Section */}
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
           className="border-t border-white/10 pt-12 mb-16 text-left"
         >
@@ -482,8 +482,8 @@ export const BioView = memo(({ onBackToHome }: BioViewProps) => {
 
         {/* CTA Banner */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.98 }}
+          animate={{ scale: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
           className="bg-gradient-to-r from-zinc-950 via-[#0d0d0d] to-zinc-950 border border-zinc-800 p-8 md:p-12 rounded-sm text-center relative overflow-hidden"
         >

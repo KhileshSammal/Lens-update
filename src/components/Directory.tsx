@@ -1,6 +1,6 @@
 import { useState, useMemo, memo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Compass, Calendar, Eye } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TRIPS } from "../constants";
 
 interface DirectoryProps {
@@ -9,124 +9,165 @@ interface DirectoryProps {
 }
 
 const DIRECTORY_FILTERS = ["all", "international", "india"] as const;
+const UPCOMING_TRIP_IDS = new Set([10, 11, 12, 13]);
 
 /**
  * Directory Component:
- * Displays filterable destination expedition cards ("All", "International", "India").
- * Wrapped in React.memo so parent cart/theme updates do not re-render the grid.
+ * Editorial expedition index featuring the newest trip in a dominant 2x2 slot,
+ * followed by a crisp 4-column rounded card grid and hairline-divided upcoming routes.
  */
 export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
   const [filter, setFilter] = useState<(typeof DIRECTORY_FILTERS)[number]>("all");
 
-  // Re-filter the trip list only when the active category tab changes
-  const filteredTrips = useMemo(
-    () => (filter === "all" ? TRIPS : TRIPS.filter((t) => t.category === filter)),
-    [filter]
-  );
+  const { completedTrips, upcomingTrips } = useMemo(() => {
+    const completed = TRIPS.filter((t) => !UPCOMING_TRIP_IDS.has(t.id));
+    const upcoming = TRIPS.filter((t) => UPCOMING_TRIP_IDS.has(t.id));
+    return {
+      completedTrips: filter === "all" ? completed : completed.filter((t) => t.category === filter),
+      upcomingTrips: filter === "all" ? upcoming : upcoming.filter((t) => t.category === filter),
+    };
+  }, [filter]);
 
   return (
-    <section id="directory" className="py-16 md:py-24 bg-card-bg">
-      {/* Section Heading & Category Filter Tabs */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="px-4 sm:px-6 lg:px-8 mb-10 md:mb-12 w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto"
-      >
-        <h2 id="directory-heading" className="text-3xl md:text-5xl font-serif mb-2">
-          Travel Expeditions &amp; Routes
-        </h2>
-        <p className="text-accent mb-8 text-xs md:text-sm italic flex items-center gap-2 font-ui font-semibold">
-          <Compass size={14} /> Real trips, road guides, and daily plans across India and Asia.
-        </p>
+    <section id="directory" className="py-16 md:py-24 bg-card-bg border-y border-border-main">
+      {/* Section Heading & Category Underline Tabs */}
+      <div className="px-4 sm:px-6 lg:px-8 mb-10 md:mb-12 w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <p className="text-accent text-xs sm:text-sm font-ui font-medium mb-2">
+            Field Directory
+          </p>
+          <h2 id="directory-heading" className="text-3xl md:text-5xl font-serif text-text-main leading-tight text-balance">
+            Travel Expeditions &amp; Routes
+          </h2>
+          <p className="text-text-dim mt-2 text-sm font-sans max-w-xl">
+            Day-by-day itineraries, honest budgets, and Google Maps pins sorted newest first.
+          </p>
+        </div>
 
-        <div className="flex items-center space-x-5 sm:space-x-6 text-xs font-bold font-ui uppercase tracking-widest overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-6 text-sm font-medium font-ui overflow-x-auto pb-1 no-scrollbar border-b border-border-main/60 md:border-b-0">
           {DIRECTORY_FILTERS.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`min-h-[44px] inline-flex items-center whitespace-nowrap transition-all hover:text-accent border-b-2 cursor-pointer shrink-0 ${
-                filter === cat ? "text-accent border-accent" : "border-transparent text-text-dim"
+              className={`min-h-[44px] inline-flex items-center whitespace-nowrap transition-colors duration-200 border-b-2 cursor-pointer shrink-0 ${
+                filter === cat
+                  ? "text-text-main border-accent font-semibold"
+                  : "border-transparent text-text-dim hover:text-text-main"
               }`}
             >
               {cat.charAt(0).toUpperCase() + cat.slice(1)}
             </button>
           ))}
         </div>
-      </motion.div>
+      </div>
 
-      {/* Responsive Destination Grid (1 col mobile -> 5 cols ultra-wide desktop) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-0.5 bg-border-main border-y border-border-main">
-        {/* Upcoming Expedition Teaser Tile */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative aspect-[4/5] bg-card-bg flex items-center justify-center text-center p-4 sm:p-6"
-        >
-          <div className="flex flex-col items-center">
-            <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full border border-accent/30 flex items-center justify-center mb-2 sm:mb-4">
-              <Calendar className="text-accent" size={16} />
+      {/* Asymmetric Completed Expeditions Grid */}
+      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          <AnimatePresence mode="popLayout">
+            {completedTrips.map((trip, index) => {
+              const isFeatured = index === 0;
+              return (
+                <motion.article
+                  layout
+                  initial={{ scale: 0.99 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.35 }}
+                  key={trip.id}
+                  onClick={() => onSelectTrip(trip.id)}
+                  className={`relative bg-black group overflow-hidden rounded-xl always-dark cursor-pointer ${
+                    isFeatured
+                      ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 aspect-[4/3] lg:aspect-auto lg:h-full min-h-[320px]"
+                      : "aspect-[4/5]"
+                  }`}
+                >
+                  <img
+                    src={trip.img}
+                    width={isFeatured ? 900 : 600}
+                    height={isFeatured ? 750 : 750}
+                    className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-transform duration-700 group-hover:scale-[1.03]"
+                    alt={`Expedition cover photograph of ${trip.title} - ${trip.subtitle}`}
+                    title={`${trip.title} — ${trip.subtitle} Travel Expedition`}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 p-5 sm:p-7 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/35 to-transparent">
+                    <p className="text-xs text-[#f5b727] font-ui font-medium mb-1.5">
+                      {trip.subtitle}
+                    </p>
+                    <h3
+                      id={`trip-heading-${trip.id}`}
+                      className={`font-serif text-white leading-tight mb-3 text-balance ${
+                        isFeatured ? "text-2xl sm:text-4xl" : "text-lg sm:text-xl"
+                      }`}
+                    >
+                      {trip.title}
+                    </h3>
+                    <a
+                      href={trip.link}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSelectTrip(trip.id);
+                      }}
+                      aria-label={`Read ${trip.title} itinerary — ${trip.subtitle}`}
+                      title={`Read ${trip.title} — ${trip.subtitle}`}
+                      className="text-xs sm:text-sm font-ui font-medium text-white/95 hover:text-[#f5b727] transition-colors inline-flex items-center gap-1.5 w-fit border-b border-white/40 group-hover:border-[#f5b727] pb-0.5"
+                    >
+                      <span>{isFeatured ? "Read featured itinerary" : "Read itinerary"}</span>
+                      <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                    </a>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+
+        {/* Upcoming Routes as clean hairline-divided editorial rows */}
+        {upcomingTrips.length > 0 && (
+          <div className="mt-12 md:mt-16 pt-8 border-t border-border-main">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-4">
+              <h3 id="directory-next-chapter" className="text-xl font-serif text-text-main">
+                Upcoming routes
+              </h3>
+              <p className="text-xs font-sans text-text-dim tabular-nums">
+                Planned for <time dateTime="2027">2027</time>
+              </p>
             </div>
-            <h3 id="directory-next-chapter" className="text-base sm:text-xl font-serif text-text-main">
-              The Next Chapter
-            </h3>
-            <p className="text-[8px] sm:text-[10px] uppercase tracking-widest text-accent mt-1 sm:mt-2 font-ui font-bold">
-              <time dateTime="2026-07">Dropping Q3 2026</time>
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Filtered Expedition Cards */}
-        <AnimatePresence mode="popLayout">
-          {filteredTrips.map((trip) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6 }}
-              key={trip.id}
-              className="relative aspect-[4/5] bg-black group overflow-hidden always-dark"
-            >
-              <img
-                src={trip.img}
-                width={600}
-                height={750}
-                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 group-hover:scale-105"
-                alt={`Expedition cover photograph of ${trip.title} - ${trip.subtitle}`}
-                title={`${trip.title} — ${trip.subtitle} Travel Expedition`}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-              {/* Bottom gradient overlay holding location subtitle, title, and action link */}
-              <div className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end bg-gradient-to-t from-black via-black/10 to-transparent">
-                <span className="text-[8px] sm:text-[10px] uppercase tracking-[0.3em] mb-1 text-accent font-bold font-ui">
-                  {trip.subtitle}
-                </span>
-                <h3 id={`trip-heading-${trip.id}`} className="text-base sm:text-xl font-serif mb-2 sm:mb-4 leading-tight text-white">
-                  {trip.title}
-                </h3>
+            <div className="divide-y divide-border-main border-t border-b border-border-main">
+              {upcomingTrips.map((trip) => (
                 <a
+                  key={trip.id}
                   href={trip.link}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectTrip(trip.id);
                   }}
-                  aria-label={`Explore ${trip.title} travel expedition — ${trip.subtitle}`}
-                  title={`Explore ${trip.title} — ${trip.subtitle} Travel Guide`}
-                  className="min-h-[44px] px-4 py-2 sm:px-5 sm:py-2.5 text-[11px] font-bold font-ui uppercase tracking-widest border border-white/40 hover:bg-white hover:text-black transition-all w-fit inline-flex items-center gap-2 cursor-pointer text-left"
+                  className="group flex items-center justify-between gap-4 py-4 px-1 hover:text-accent transition-colors"
                 >
-                  Explore {trip.title} <Eye size={14} className="shrink-0" />
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 min-w-0">
+                    <span className="text-base font-serif text-text-main group-hover:text-accent transition-colors truncate">
+                      {trip.title}
+                    </span>
+                    <span className="hidden sm:inline text-border-main" aria-hidden="true">·</span>
+                    <span className="text-xs sm:text-sm font-sans text-text-dim truncate">
+                      {trip.subtitle}
+                    </span>
+                  </div>
+                  <ArrowRight
+                    size={15}
+                    className="text-text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0"
+                    aria-hidden="true"
+                  />
                 </a>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
