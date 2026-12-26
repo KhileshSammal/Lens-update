@@ -29,9 +29,15 @@ export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
   }, [filter]);
 
   return (
-    <section id="directory" className="py-16 md:py-24 bg-card-bg border-y border-border-main">
+    <section id="directory" className="py-12 md:py-24 bg-card-bg border-y border-border-main">
       {/* Section Heading & Category Underline Tabs */}
-      <div className="px-4 sm:px-6 lg:px-8 mb-10 md:mb-12 w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8 md:mb-12 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-6"
+      >
         <div>
           <p className="text-accent text-xs sm:text-sm font-ui font-medium mb-2">
             Field Directory
@@ -60,10 +66,10 @@ export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* Asymmetric Completed Expeditions Grid */}
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           <AnimatePresence mode="popLayout">
             {completedTrips.map((trip, index) => {
@@ -71,16 +77,21 @@ export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
               return (
                 <motion.article
                   layout
-                  initial={{ scale: 0.99 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.35 }}
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{
+                    duration: 0.55,
+                    delay: Math.min(index, 6) * 0.055,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   key={trip.id}
                   onClick={() => onSelectTrip(trip.id)}
                   className={`relative bg-black group overflow-hidden rounded-xl always-dark cursor-pointer ${
                     isFeatured
-                      ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 aspect-[4/3] lg:aspect-auto lg:h-full min-h-[320px]"
-                      : "aspect-[4/5]"
+                      ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] sm:min-h-[320px]"
+                      : "aspect-[4/3] sm:aspect-[4/5]"
                   }`}
                 >
                   <img
@@ -139,15 +150,19 @@ export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
               </p>
             </div>
             <div className="divide-y divide-border-main border-t border-b border-border-main">
-              {upcomingTrips.map((trip) => (
-                <a
+              {upcomingTrips.map((trip, idx) => (
+                <motion.a
                   key={trip.id}
                   href={trip.link}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectTrip(trip.id);
                   }}
-                  className="group flex items-center justify-between gap-4 py-4 px-1 hover:text-accent transition-colors"
+                  className="group min-h-[56px] flex items-center justify-between gap-4 py-4 px-1 hover:text-accent transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 min-w-0">
                     <span className="text-base font-serif text-text-main group-hover:text-accent transition-colors truncate">
@@ -163,7 +178,7 @@ export const Directory = memo(({ onSelectTrip }: DirectoryProps) => {
                     className="text-text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0"
                     aria-hidden="true"
                   />
-                </a>
+                </motion.a>
               ))}
             </div>
           </div>

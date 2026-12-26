@@ -8,8 +8,8 @@ interface ShopSectionProps {
 }
 
 export const ShopSection = memo(({ onAddToCart }: ShopSectionProps) => (
-  <section id="shop" className="py-16 md:py-32 bg-bg px-4 sm:px-6 lg:px-8">
-    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
+  <section id="shop" className="py-16 md:py-32 bg-bg">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
       <motion.div 
         initial={{ y: 20 }}
         whileInView={{ y: 0 }}

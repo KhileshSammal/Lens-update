@@ -27,7 +27,7 @@ import { SocialShareButtons } from "./SocialShareButtons";
 import { TripCopyBanner } from "./TripCopyBanner";
 import { PremiumTravelResourcesSection } from "./PremiumTravelResourcesSection";
 import { getTravelResourcesForPost, shouldShowTripResources } from "../data/travelResourcesData";
-import { formatInlineText } from "../utils/formatText";
+import { formatInlineText, renderFormattedPointers, splitInlinePointers } from "../utils/formatText";
 import { routeToPath } from "../utils/routerSeo";
 import { calculatePostReadingTime, isTravelItinerary } from "../utils/readingTime";
 import {
@@ -367,23 +367,23 @@ export const BlogArchive = memo(
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: postStructuredDataJson }}
           />
-          <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
             {/* Back Navigation Bar & Social Sharing */}
             <motion.div
               initial={{ y: -8 }}
               animate={{ y: 0 }}
-              className="flex flex-wrap justify-between items-center gap-4 mb-8 pb-6 border-b border-white/10"
+              className="flex flex-wrap justify-between items-center gap-3 sm:gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-white/10"
             >
               <button
                 type="button"
                 onClick={() => onSelectBlogPost(null)}
-                className="inline-flex items-center gap-2 group text-zinc-400 hover:text-amber-400 font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+                className="min-h-[44px] inline-flex items-center gap-2 group text-zinc-400 hover:text-amber-400 font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
               >
                 <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
                 Back to Journal
               </button>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -396,7 +396,7 @@ export const BlogArchive = memo(
                     })
                   }
                   aria-label={routeSaved ? "Remove dispatch from saved routes" : "Save dispatch"}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-[10px] font-ui font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-[10px] font-ui font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     routeSaved
                       ? "bg-amber-400 text-black border-amber-400"
                       : "border-zinc-700 hover:border-amber-400 text-zinc-300 hover:text-amber-400"
@@ -410,8 +410,8 @@ export const BlogArchive = memo(
             </motion.div>
 
             {/* 1. HERO & META SECTION */}
-            <header className="mb-10 text-left">
-              <div className="flex items-center gap-2 mb-4">
+            <header className="mb-8 sm:mb-10 text-left">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold font-ui text-[10px] uppercase tracking-wider rounded-sm">
                   <Tag size={12} /> {activePost.tag}
                 </span>
@@ -422,23 +422,23 @@ export const BlogArchive = memo(
               </div>
 
               {/* Outcome-focused H1 Title */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold leading-[1.18] mb-6 text-text-main max-w-5xl">
+              <h1 className="text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold leading-[1.24] sm:leading-[1.16] tracking-[-0.018em] sm:tracking-[-0.02em] mb-5 sm:mb-6 text-text-main max-w-5xl">
                 {activePost.title}
               </h1>
 
               {/* Author Name | Publication Date | Estimated Read Time */}
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-zinc-400 font-ui text-xs font-semibold uppercase tracking-widest pb-4 border-b border-white/10">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 text-zinc-400 font-ui text-[11px] sm:text-xs font-semibold uppercase tracking-widest pb-4 border-b border-white/10">
                 <span className="flex items-center gap-2 text-zinc-200">
                   <div className="w-6 h-6 rounded-full bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-[10px]">
                     KS
                   </div>
                   <span>{activePost.author}</span>
                 </span>
-                <span className="text-zinc-700">|</span>
+                <span className="hidden sm:inline text-zinc-700">|</span>
                 <span className="flex items-center gap-1.5">
                   <Calendar size={14} className="text-zinc-500" /> {activePost.date}
                 </span>
-                <span className="text-zinc-700">|</span>
+                <span className="hidden sm:inline text-zinc-700">|</span>
                 <span
                   className="flex items-center gap-1.5 text-amber-400"
                   aria-label={`Estimated reading time: ${activeMinutes} minutes (${activeWordCount.toLocaleString()} words)`}
@@ -475,12 +475,12 @@ export const BlogArchive = memo(
               <div className="lg:col-span-8 min-w-0">
                 {/* 2. INTRODUCTION & QUICK SUMMARY */}
                 <section className="mb-12 space-y-6">
-                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 bg-amber-400 rounded-full inline-block"></span>
+                  <h2 className="text-[1.45rem] sm:text-3xl font-serif font-bold text-white leading-[1.28] sm:leading-[1.22] tracking-[-0.012em] flex items-center gap-3">
+                    <span className="w-2.5 h-2.5 bg-amber-400 rounded-full inline-block shrink-0"></span>
                     {activePost.introSectionTitle}
                   </h2>
 
-                  <p className="text-lg sm:text-xl text-zinc-200 font-sans leading-relaxed">
+                  <p className="text-[1.03rem] sm:text-xl text-zinc-200 font-sans leading-[1.72] sm:leading-relaxed tracking-[0.003em] sm:tracking-[-0.005em]">
                     {formatInlineText(activePost.introHook)}
                   </p>
 
@@ -500,11 +500,11 @@ export const BlogArchive = memo(
 
                     <ul className="space-y-3.5">
                       {activePost.highlights.map((point, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-zinc-200 text-base sm:text-lg leading-relaxed">
+                        <li key={idx} className="flex items-start gap-3 text-zinc-200 text-[15.5px] sm:text-lg leading-[1.68] sm:leading-relaxed tracking-[0.003em] sm:tracking-normal">
                           <span className="mt-1 text-amber-400 flex-shrink-0">
                             <CheckCircle2 size={18} />
                           </span>
-                          <span className="font-normal">{formatInlineText(point)}</span>
+                          <span className="font-normal min-w-0 break-words">{formatInlineText(point)}</span>
                         </li>
                       ))}
                     </ul>
@@ -549,16 +549,16 @@ export const BlogArchive = memo(
                         return (
                           <div key={index} id={section.id} className="scroll-mt-24 space-y-3">
                             {section.title && (
-                              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white font-bold mt-10 mb-2">
+                              <h2 className="text-[1.45rem] sm:text-3xl lg:text-4xl font-serif text-white font-bold leading-[1.28] sm:leading-[1.2] tracking-[-0.012em] sm:tracking-[-0.018em] mt-9 sm:mt-10 mb-2">
                                 {section.title}
                               </h2>
                             )}
                             {section.subtitle && (
-                              <h3 className="text-base sm:text-lg font-serif text-amber-300/90 font-medium italic mb-3">
+                              <h3 className="text-[1.02rem] sm:text-lg font-serif text-amber-300/90 font-medium italic leading-[1.4] tracking-[0.002em] mb-3">
                                 {section.subtitle}
                               </h3>
                             )}
-                            <p className="font-normal text-zinc-300 text-lg sm:text-xl leading-relaxed">
+                            <p className="font-normal text-zinc-300 text-base sm:text-xl leading-[1.74] sm:leading-relaxed tracking-[0.004em] sm:tracking-[-0.006em]">
                               {formatInlineText(section.body)}
                             </p>
                           </div>
@@ -596,7 +596,7 @@ export const BlogArchive = memo(
                                 {section.title || (isWarning ? "Local Warning" : isGear ? "Gear Specification" : "Pro Tip")}
                               </span>
                             </div>
-                            <p className="font-sans text-base sm:text-lg leading-relaxed text-zinc-200">
+                            <p className="font-sans text-[15.5px] sm:text-lg leading-[1.68] sm:leading-relaxed tracking-[0.003em] sm:tracking-normal text-zinc-200">
                               {formatInlineText(section.body)}
                             </p>
                           </div>
@@ -605,8 +605,8 @@ export const BlogArchive = memo(
 
                       case "quote":
                         return (
-                          <div key={index} className="border border-amber-400/25 px-6 py-5 my-8 bg-zinc-900/40 rounded-xl">
-                            <p className="font-serif italic text-xl sm:text-2xl text-amber-100 leading-relaxed">
+                          <div key={index} className="border border-amber-400/25 px-5 sm:px-6 py-4 sm:py-5 my-8 bg-zinc-900/40 rounded-xl">
+                            <p className="font-serif italic text-[1.125rem] sm:text-2xl text-amber-100 leading-[1.62] sm:leading-relaxed tracking-[0em] sm:tracking-[-0.008em]">
                               "{formatInlineText(section.body)}"
                             </p>
                           </div>
@@ -617,27 +617,27 @@ export const BlogArchive = memo(
                           <div
                             key={index}
                             id={section.id}
-                            className="scroll-mt-24 space-y-4 bg-zinc-900/40 border border-zinc-800 rounded-xl p-6 sm:p-8"
+                            className="scroll-mt-24 space-y-4 bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 sm:p-8"
                           >
-                            <div className="flex items-center justify-between gap-3 mb-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                               {section.title && (
-                                <h3 className="text-lg sm:text-xl font-bold font-serif text-white">
+                                <h3 className="text-lg sm:text-xl font-bold font-serif text-white min-w-0">
                                   {section.title}
                                 </h3>
                               )}
                               {section.badge && (
-                                <span className="px-2.5 py-1 bg-amber-400/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold font-ui uppercase tracking-wider rounded">
+                                <span className="px-2.5 py-1 bg-amber-400/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold font-ui uppercase tracking-wider rounded whitespace-nowrap shrink-0">
                                   {section.badge}
                                 </span>
                               )}
                             </div>
                             <ul className="space-y-3.5">
                               {section.items?.map((item, key) => (
-                                <li key={key} className="flex items-start gap-3 text-zinc-300 text-base sm:text-lg leading-relaxed">
+                                <li key={key} className="flex items-start gap-3 text-zinc-300 text-[15px] sm:text-lg leading-relaxed min-w-0">
                                   <span className="mt-1 text-amber-400 flex-shrink-0">
                                     <CheckCircle2 size={16} />
                                   </span>
-                                  <span className="font-normal">{formatInlineText(item)}</span>
+                                  <span className="font-normal min-w-0 break-words">{formatInlineText(item)}</span>
                                 </li>
                               ))}
                             </ul>
@@ -687,75 +687,90 @@ export const BlogArchive = memo(
                     <div className="bg-zinc-950 border border-zinc-800 rounded-xl overflow-hidden shadow-2xl">
                       <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80">
                         <div className="divide-y divide-zinc-800/60">
-                          <div className="p-5 sm:p-6 flex items-start gap-4">
+                          <div className="p-5 sm:p-6 flex items-start gap-4 min-w-0">
                             <div className="p-2.5 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-lg shrink-0">
                               <DollarSign size={20} />
                             </div>
-                            <div>
-                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1">
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1.5">
                                 Estimated Budget
                               </span>
-                              <p className="text-base sm:text-lg font-serif font-semibold text-white">
-                                {formatInlineText(activePost.quickStats.estimatedBudget)}
-                              </p>
+                              <div className="text-base sm:text-lg font-serif font-semibold text-white leading-relaxed break-words">
+                                {renderFormattedPointers(activePost.quickStats.estimatedBudget, {
+                                  listClassName: "space-y-1.5 text-sm sm:text-base",
+                                  bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                                })}
+                              </div>
                             </div>
                           </div>
 
-                          <div className="p-5 sm:p-6 flex items-start gap-4">
+                          <div className="p-5 sm:p-6 flex items-start gap-4 min-w-0">
                             <div className="p-2.5 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-lg shrink-0">
                               <Clock size={20} />
                             </div>
-                            <div>
-                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1">
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1.5">
                                 Ideal Duration
                               </span>
-                              <p className="text-base sm:text-lg font-serif font-semibold text-white">
-                                {formatInlineText(activePost.quickStats.idealDuration)}
-                              </p>
+                              <div className="text-base sm:text-lg font-serif font-semibold text-white leading-relaxed break-words">
+                                {renderFormattedPointers(activePost.quickStats.idealDuration, {
+                                  listClassName: "space-y-1.5 text-sm sm:text-base",
+                                  bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                                })}
+                              </div>
                             </div>
                           </div>
 
-                          <div className="p-5 sm:p-6 flex items-start gap-4">
+                          <div className="p-5 sm:p-6 flex items-start gap-4 min-w-0">
                             <div className="p-2.5 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-lg shrink-0">
                               <Calendar size={20} />
                             </div>
-                            <div>
-                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1">
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1.5">
                                 Best Months to Visit
                               </span>
-                              <p className="text-base sm:text-lg font-serif font-semibold text-white">
-                                {formatInlineText(activePost.quickStats.bestMonths)}
-                              </p>
+                              <div className="text-base sm:text-lg font-serif font-semibold text-white leading-relaxed break-words">
+                                {renderFormattedPointers(activePost.quickStats.bestMonths, {
+                                  listClassName: "space-y-1.5 text-sm sm:text-base",
+                                  bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                                })}
+                              </div>
                             </div>
                           </div>
                         </div>
 
                         <div className="divide-y divide-zinc-800/60">
-                          <div className="p-5 sm:p-6 flex items-start gap-4">
+                          <div className="p-5 sm:p-6 flex items-start gap-4 min-w-0">
                             <div className="p-2.5 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-lg shrink-0">
                               <MapPin size={20} />
                             </div>
-                            <div>
-                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1">
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1.5">
                                 Route &amp; Access
                               </span>
-                              <p className="text-base sm:text-lg font-serif font-semibold text-white">
-                                {formatInlineText(activePost.quickStats.routeAccess)}
-                              </p>
+                              <div className="text-base sm:text-lg font-serif font-semibold text-white leading-relaxed break-words">
+                                {renderFormattedPointers(activePost.quickStats.routeAccess, {
+                                  listClassName: "space-y-1.5 text-sm sm:text-base",
+                                  bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                                })}
+                              </div>
                             </div>
                           </div>
 
-                          <div className="p-5 sm:p-6 flex items-start gap-4">
+                          <div className="p-5 sm:p-6 flex items-start gap-4 min-w-0">
                             <div className="p-2.5 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-lg shrink-0">
                               <Compass size={20} />
                             </div>
-                            <div>
-                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1">
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[10px] font-bold font-ui uppercase tracking-widest text-zinc-400 block mb-1.5">
                                 Key Gear Essentials
                               </span>
-                              <p className="text-base sm:text-lg font-serif font-semibold text-white">
-                                {formatInlineText(activePost.quickStats.keyGear)}
-                              </p>
+                              <div className="text-base sm:text-lg font-serif font-semibold text-white leading-relaxed break-words">
+                                {renderFormattedPointers(activePost.quickStats.keyGear, {
+                                  listClassName: "space-y-1.5 text-sm sm:text-base",
+                                  bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                                })}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -932,25 +947,36 @@ export const BlogArchive = memo(
                       </span>
                       <Compass size={15} className="text-amber-400" />
                     </div>
-                    <dl className="space-y-3 text-sm">
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-zinc-400 font-ui text-xs uppercase tracking-wider">Budget</dt>
-                        <dd className="text-white font-semibold text-right">
-                          {formatInlineText(activePost.quickStats.estimatedBudget)}
-                        </dd>
-                      </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-zinc-400 font-ui text-xs uppercase tracking-wider">Duration</dt>
-                        <dd className="text-white font-semibold text-right">
-                          {formatInlineText(activePost.quickStats.idealDuration)}
-                        </dd>
-                      </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-zinc-400 font-ui text-xs uppercase tracking-wider">Best Time</dt>
-                        <dd className="text-white font-semibold text-right">
-                          {formatInlineText(activePost.quickStats.bestMonths)}
-                        </dd>
-                      </div>
+                    <dl className="space-y-3.5 text-sm">
+                      {[
+                        { label: "Budget", value: activePost.quickStats.estimatedBudget },
+                        { label: "Duration", value: activePost.quickStats.idealDuration },
+                        { label: "Best Time", value: activePost.quickStats.bestMonths },
+                      ].map((row) => {
+                        const isMulti = Boolean(splitInlinePointers(row.value));
+                        return (
+                          <div
+                            key={row.label}
+                            className={isMulti ? "space-y-1.5" : "flex justify-between gap-3"}
+                          >
+                            <dt className="text-zinc-400 font-ui text-xs uppercase tracking-wider shrink-0">
+                              {row.label}
+                            </dt>
+                            <dd
+                              className={
+                                isMulti
+                                  ? "text-white font-semibold leading-relaxed"
+                                  : "text-white font-semibold text-right break-words"
+                              }
+                            >
+                              {renderFormattedPointers(row.value, {
+                                listClassName: "space-y-1 text-xs leading-relaxed",
+                                bulletClassName: "text-amber-400 shrink-0 select-none leading-relaxed",
+                              })}
+                            </dd>
+                          </div>
+                        );
+                      })}
                     </dl>
                   </div>
                 )}
@@ -1129,7 +1155,7 @@ export const BlogArchive = memo(
     // ==========================================================================
     return (
       <div className="min-h-screen bg-bg text-text-main pt-24 pb-32">
-        <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           {/* Header Navigation & Title */}
           <div className="mb-12">
             <button

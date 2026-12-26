@@ -461,7 +461,7 @@ export const ShopView = memo(
           dangerouslySetInnerHTML={{ __html: SHOP_JSON_LD_HTML }}
         />
 
-        <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           {/* Top bar */}
           <div className="flex justify-between items-center mb-10 pb-5 border-b border-border-main gap-4">
             <button
@@ -543,14 +543,14 @@ export const ShopView = memo(
           </div>
 
           {/* Category Tabs & Search */}
-          <div className="flex flex-col lg:flex-row gap-4 justify-between items-center bg-card-bg border border-border-main p-3 sm:p-4 rounded-xl mb-10">
-            <div className="flex flex-wrap gap-1.5 w-full lg:w-auto">
+          <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 justify-between items-stretch lg:items-center bg-card-bg border border-border-main p-3 sm:p-4 rounded-xl mb-8 sm:mb-10">
+            <div className="flex flex-nowrap sm:flex-wrap gap-1.5 w-full lg:w-auto overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
               {SHOP_CATEGORIES.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedCategory(tab.id)}
-                  className={`min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors font-ui cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] sm:min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors font-ui cursor-pointer whitespace-nowrap shrink-0 ${
                     selectedCategory === tab.id
                       ? "bg-accent text-zinc-950 font-bold"
                       : "bg-bg text-text-dim hover:text-text-main border border-border-main"
@@ -563,7 +563,7 @@ export const ShopView = memo(
 
             <div className="relative w-full lg:w-80">
               <Search
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim pointer-events-none"
                 size={15}
                 aria-hidden="true"
               />
@@ -572,16 +572,16 @@ export const ShopView = memo(
                 placeholder="Search guides, presets, formats..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full min-h-[40px] bg-bg border border-border-main focus:border-accent focus:outline-none py-2 pl-10 pr-9 text-sm font-sans text-text-main rounded-lg placeholder-text-dim/60 transition-colors"
+                className="w-full min-h-[44px] sm:min-h-[40px] bg-bg border border-border-main focus:border-accent focus:outline-none py-2 pl-10 pr-11 text-sm font-sans text-text-main rounded-lg placeholder-text-dim/60 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search query"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-dim hover:text-text-main cursor-pointer"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-text-dim hover:text-text-main cursor-pointer"
                 >
-                  <X size={14} />
+                  <X size={15} />
                 </button>
               )}
             </div>
@@ -730,6 +730,7 @@ export const ShopView = memo(
                     className="w-full h-full object-cover"
                     decoding="async"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
                   <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">

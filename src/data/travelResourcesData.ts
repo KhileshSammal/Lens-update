@@ -34,16 +34,16 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       { name: "Roti with Thai Milk Tea", desc: "Crispy flaky flatbread with sweet condensed milk" }
     ],
     packingChecklist: [
-      { category: "Documents", items: "Passport (6+ mo validity), Thailand e-Visa, travel insurance, digital boarding passes" },
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa), travel insurance, digital boarding passes" },
       { category: "Clothing", items: "Lightweight linen shirts, UV-protective swimwear, modest temple attire (covered knees/shoulders)" },
       { category: "Footwear", items: "Breathable slip-on sandals, water shoes for boat landings, walking sneakers" },
       { category: "Weather & Sun", items: "Reef-safe sunscreen SPF 50+, polarized sunglasses, wide-brim sun hat, compact rain shell" },
-      { category: "Tech & Gear", items: "15L waterproof dry bag, 20,000mAh power bank, waterproof phone pouch, Type C/G adapter" },
+      { category: "Tech & Gear", items: "15L waterproof dry bag, 20,000mAh power bank, waterproof phone pouch, Type A/B/C/O universal adapter" },
       { category: "Health", items: "Motion-sickness tablets (essential for speedboats), mosquito spray, electrolyte sachets" }
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book international flights to HKT and reserve central boutique stays in Old Phuket Town or Kata" },
-      { timeframe: "6–8 weeks", action: "Verify passport validity and apply for Thailand e-Visa / digital entry card" },
+      { timeframe: "6–8 weeks", action: "Verify passport validity and check live visa/exemption rules via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa); submit free [TDAC](https://tdac.immigration.go.th) within 72 hours before arrival" },
       { timeframe: "1 month", action: "Reserve early morning private longtail boat to Phang Nga Bay or Phi Phi to beat tour crowds" },
       { timeframe: "2 weeks", action: "Download Grab and Bolt apps; purchase comprehensive travel insurance covering water activities" },
       { timeframe: "On arrival", action: "Activate 5G eSIM at Phuket Airport, withdraw Thai Baht cash for night markets, confirm hotel transfer" }
@@ -701,7 +701,7 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
     ],
     planningChecklist: [
       { timeframe: "3 months out", action: "Book long-haul international flights and establish a realistic, unhurried multi-country itinerary route" },
-      { timeframe: "6–8 weeks", action: "Apply for all required e-Visas (Vietnam 90-day e-Visa, Thailand digital entry TDAC, Malaysia MDAC) strictly on official government portals" },
+      { timeframe: "6–8 weeks", action: "Apply for required visas (such as Vietnam 90-day e-Visa on [evisa.gov.vn](https://evisa.gov.vn/)) and submit free digital arrival cards (Thailand [TDAC](https://tdac.immigration.go.th), Malaysia [MDAC](https://imigresen-online.imi.gov.my/mdac/main)) strictly on official government portals" },
       { timeframe: "1 month", action: "Notify your home banks of overseas travel dates to prevent automated card security freezes" },
       { timeframe: "2 weeks", action: "Install and set up Grab, Bolt, 12Go Asia, Google Maps (offline downloads), and Google Translate" },
       { timeframe: "On arrival", action: "Activate local 5G eSIM at airport terminal, withdraw local cash from major bank ATM without currency conversion" }
@@ -718,6 +718,598 @@ export const TRAVEL_RESOURCES_BY_POST: Record<string, PremiumTravelResource> = {
       "Use ride-hailing apps like Grab and Bolt to avoid street taxi meter scams, language barriers, and inflated tourist pricing.",
       "Drink only sealed bottled or purified water; avoid tap water and raw unwashed produce with non-peelable skin.",
       "Buy country-specific local eSIM packages online via Airalo or Maya Mobile before departure for immediate connectivity upon touchdown."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 18. DELHI HERITAGE, FOOD, METRO & SAFETY GUIDES
+  // --------------------------------------------------------------------------
+  "top-10-places-to-visit-in-delhi": {
+    topFoods: [
+      { name: "Chole Bhature", desc: "Fluffy fried bhature with spicy dark chickpeas—iconic morning breakfast at [Sita Ram Diwan Chand, Paharganj](https://www.google.com/maps/search/?api=1&query=Sita+Ram+Diwan+Chand+Paharganj+New+Delhi)" },
+      { name: "[Old Famous Jalebi](https://www.google.com/maps/search/?api=1&query=Old+Famous+Jalebi+Wala+Chandni+Chowk+Delhi)", desc: "Thick, crisp ghee-fried jalebis soaked in warm syrup at [Dariba Kalan, Chandni Chowk](https://www.google.com/maps/search/?api=1&query=Dariba+Kalan+Chandni+Chowk+Delhi)" },
+      { name: "[Natraj Dahi Bhalle](https://www.google.com/maps/search/?api=1&query=Natraj+Dahi+Bhalle+Corner+Chandni+Chowk+Delhi)", desc: "Soft lentil dumplings with cool spiced curd and tangy tamarind chutney in [Chandni Chowk](https://www.google.com/maps/search/?api=1&query=Chandni+Chowk+Old+Delhi)" },
+      { name: "[United Coffee House](https://www.google.com/maps/search/?api=1&query=United+Coffee+House+Connaught+Place+New+Delhi) & [Wenger's](https://www.google.com/maps/search/?api=1&query=Wengers+Deli+Connaught+Place+New+Delhi)", desc: "Classic filter coffee, keema samosas, and bakery puffs in [Connaught Place](https://www.google.com/maps/search/?api=1&query=Connaught+Place+New+Delhi)" },
+      { name: "Kada Prasad & Langar", desc: "Warm ghee-and-wheat sweet prasad and free community meal served at [Gurudwara Bangla Sahib](https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+New+Delhi)" }
+    ],
+    packingChecklist: [
+      { category: "Documents & Transit", items: "Valid photo ID (Aadhaar / Passport), [Delhi Metro](https://www.delhimetrorail.com) Smart Card or UPI app for instant QR tickets" },
+      { category: "Clothing", items: "Breathable cottons for warm days, modest attire covering shoulders/knees for [Akshardham](https://www.google.com/maps/search/?api=1&query=Swaminarayan+Akshardham+Temple+New+Delhi), [Bangla Sahib](https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+New+Delhi) & [Jama Masjid](https://www.google.com/maps/search/?api=1&query=Jama+Masjid+Old+Delhi)" },
+      { category: "Footwear", items: "Cushioned walking sneakers for monuments and slip-on comfort for easy removal at shrines" },
+      { category: "Weather & Air Prep", items: "Light layers & N95/KF94 mask for winter smog (Nov–Jan); sunglasses, cap & sealed water for summer (Apr–Jun)" },
+      { category: "Shrine Essentials", items: "Light scarf/rumaal to cover your head inside gurudwaras (free scarves also available at [Bangla Sahib](https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+New+Delhi))" },
+      { category: "Tech & Safety", items: "Cross-body zip bag for crowded markets, power bank, small INR cash notes (₹20–₹100) for e-rickshaws & stalls" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–4 weeks out", action: "Book flights/trains to New Delhi ([DEL](https://www.google.com/maps/search/?api=1&query=Indira+Gandhi+International+Airport+New+Delhi) / [NDLS](https://www.google.com/maps/search/?api=1&query=New+Delhi+Railway+Station)) and stay near [Central Delhi](https://www.google.com/maps/search/?api=1&query=Connaught+Place+Central+Delhi), [Karol Bagh](https://www.google.com/maps/search/?api=1&query=Karol+Bagh+New+Delhi), or [Aerocity](https://www.google.com/maps/search/?api=1&query=Aerocity+New+Delhi) on a Metro line" },
+      { timeframe: "1 week", action: "Group sightseeing by zone (South, Central, Old & East Delhi) and keep Mondays free of [Red Fort](https://www.google.com/maps/search/?api=1&query=Red+Fort+Lal+Qila+Delhi), [Lotus Temple](https://www.google.com/maps/search/?api=1&query=Lotus+Temple+New+Delhi) & [Akshardham](https://www.google.com/maps/search/?api=1&query=Swaminarayan+Akshardham+Temple+New+Delhi)" },
+      { timeframe: "2–3 days", action: "Download [DMRC Momentum 2.0](https://www.delhimetrorail.com) / Google Maps and check live Delhi AQI or summer heat forecast before packing" },
+      { timeframe: "1 day before", action: "Install Uber, Ola, or Rapido for short last-mile rides and confirm early opening times ([Qutub Minar](https://www.google.com/maps/search/?api=1&query=Qutub+Minar+Mehrauli+New+Delhi) 7:00 AM)" },
+      { timeframe: "On arrival", action: "Take the [Airport Express Metro (Orange Line)](https://www.delhimetrorail.com) from [IGI Airport T3](https://www.google.com/maps/search/?api=1&query=Indira+Gandhi+International+Airport+Terminal+3+New+Delhi) to [New Delhi Station](https://www.google.com/maps/search/?api=1&query=New+Delhi+Railway+Station+Metro) in ~20 min; get a Metro Smart Card" }
+    ],
+    culturalEtiquette: [
+      "Cover your head at [Gurudwara Bangla Sahib](https://www.google.com/maps/search/?api=1&query=Gurudwara+Bangla+Sahib+New+Delhi) (free scarves are provided outside) and remove shoes before stepping onto the marble courtyard.",
+      "Dress modestly with covered shoulders and knees at [Swaminarayan Akshardham Temple](https://www.google.com/maps/search/?api=1&query=Swaminarayan+Akshardham+Temple+New+Delhi), [Jama Masjid](https://www.google.com/maps/search/?api=1&query=Jama+Masjid+Old+Delhi), and [Lotus Temple](https://www.google.com/maps/search/?api=1&query=Lotus+Temple+New+Delhi).",
+      "Leave mobile phones, cameras, smartwatches, power banks, and large bags at [Akshardham](https://www.google.com/maps/search/?api=1&query=Swaminarayan+Akshardham+Temple+New+Delhi)'s free guarded cloakroom counter before entry.",
+      "Maintain quiet silence inside the [Lotus Temple](https://www.google.com/maps/search/?api=1&query=Lotus+Temple+New+Delhi) prayer hall and follow posted photography rules at heritage shrines.",
+      "Receive Kada Prasad with both hands cupped as a gesture of respect."
+    ],
+    practicalTips: [
+      "Use the [Delhi Metro](https://www.delhimetrorail.com) (Yellow, Blue, Violet & Airport Express lines) to skip traffic; avoid weekday peak rush (8:30–10:30 AM & 5:30–8:00 PM).",
+      "Politely walk past auto drivers or street helpers near railway stations and [Connaught Place](https://www.google.com/maps/search/?api=1&query=Connaught+Place+New+Delhi) claiming your hotel or street is closed.",
+      "Eat only at busy high-turnover food stalls served piping hot, and stick to sealed bottled water.",
+      "Keep emergency numbers saved: 112 (all-India police/medical) and 1363 (24×7 Incredible India Tourist Helpline)."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 19. NORTHERN THAILAND (CHIANG MAI & CHIANG RAI)
+  // --------------------------------------------------------------------------
+  "northern-thailand-chiang-mai-chiang-rai": {
+    topFoods: [
+      { name: "Khao Soi", desc: "Northern Thai golden coconut curry noodle soup topped with crispy egg noodles, lime, and shallots" },
+      { name: "Sai Ua", desc: "Fragrant grilled northern pork sausage packed with lemongrass, kaffir lime leaf, and galangal" },
+      { name: "Nam Prik Ong / Num", desc: "Classic tomato-pork or roasted green chili dips served with sticky rice and steamed vegetables" },
+      { name: "Gaeng Hang Lay", desc: "Slow-braised Burmese-influenced pork belly curry with ginger, tamarind, and garlic" },
+      { name: "Single-Origin Lanna Pour-Over", desc: "Shade-grown northern Thai highland coffee roasted in Chiang Mai's Nimman and Old City cafes" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa), travel insurance" },
+      { category: "Clothing", items: "Breathable cotton layers for afternoons, light jacket/fleece for cool morning peaks (Doi Inthanon / Nov–Jan), modest temple wear" },
+      { category: "Footwear", items: "Supportive walking sneakers for Old City alleys and forest trails; easy slip-on sandals for temples" },
+      { category: "Weather & Air Prep", items: "Compact rain jacket (May–Oct), sunglasses, and N95 mask if visiting during northern burning season (Feb–Apr)" },
+      { category: "Tech & Gear", items: "Type A/B/C/O universal adapter, 20,000mAh power bank, reusable water bottle" },
+      { category: "Health", items: "Mosquito repellent, electrolyte sachets, motion-sickness tablets for mountain switchbacks" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–3 months out", action: "Book flights into Chiang Mai (CNX) and reserve Old City or Nimman boutique stays (book early for Yi Peng / Loi Krathong)" },
+      { timeframe: "1 month", action: "Pre-book Greenbus VIP coach between Chiang Mai and Chiang Rai plus an ethical no-riding elephant sanctuary" },
+      { timeframe: "2 weeks", action: "Check live northern AQI forecasts if travelling between February and April; download Grab and Bolt apps" },
+      { timeframe: "72 hours prior", action: "Submit free [TDAC](https://tdac.immigration.go.th) online and save digital hotel & return ticket copies" },
+      { timeframe: "On arrival", action: "Pick up Thai 5G SIM/eSIM at CNX airport, withdraw THB cash for night markets and temple entry fees" }
+    ],
+    culturalEtiquette: [
+      "Cover shoulders and knees at Wat Phra That Doi Suthep, Wat Chedi Luang, and Chiang Rai's White Temple (Wat Rong Khun).",
+      "Remove shoes before entering temple prayer halls and never point your feet toward Buddha statues or monks.",
+      "Women should not touch monks or hand items directly to them—place offerings gently on the cloth or table provided.",
+      "Choose strictly observation-only ethical elephant sanctuaries with zero riding or bathing tricks."
+    ],
+    practicalTips: [
+      "Visit Doi Suthep and the White Temple right after opening to photograph golden/white details in soft light without tour buses.",
+      "Use red songthaews (negotiate 30–50 THB in town) or Grab/Bolt for easy hops between Old City and Nimman.",
+      "Carry small THB notes for Chiang Mai's Sunday Walking Street Market and local Khao Soi shophouses.",
+      "Doi Inthanon summit sits above 2,500m and feels genuinely chilly at sunrise even in warm months—bring a warm layer."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 20. BANGKOK, PATTAYA & KOH CHANG (EASTERN THAILAND)
+  // --------------------------------------------------------------------------
+  "thailand-bangkok-pattaya-koh-chang": {
+    topFoods: [
+      { name: "Pad Kra Pao", desc: "Wok-tossed holy basil stir-fry with minced chicken or pork, chili, garlic, and crispy fried egg" },
+      { name: "Yaowarat Grilled River Prawns", desc: "Charcoal-seared seafood and peppery noodles along Bangkok's Chinatown night lane" },
+      { name: "Mango Sticky Rice", desc: "Warm coconut-glazed glutinous rice topped with ripe honey mango" },
+      { name: "Koh Chang Fresh Seafood BBQ", desc: "Grilled squid, red snapper, and crab along Kai Bae and Bang Bao pier restaurants" },
+      { name: "Boat Noodles (Kuay Teow Reua)", desc: "Rich small-bowl spiced rice noodles sold around Victory Monument and Bangkok alleys" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa), ferry/hotel vouchers" },
+      { category: "Clothing", items: "Light breathable linens, modest temple attire for Grand Palace & Sanctuary of Truth, swimwear for Koh Chang" },
+      { category: "Footwear", items: "Comfortable sneakers for Bangkok BTS/MRT walks, slip-on sandals and water shoes for Koh Chang reefs" },
+      { category: "Beach & Rain", items: "Reef-safe SPF 50+ sunscreen, sunglasses, compact umbrella, 15L waterproof dry bag" },
+      { category: "Tech & Gear", items: "Type A/B/C/O universal adapter, 20,000mAh power bank, waterproof phone pouch" },
+      { category: "Health", items: "Motion-sickness tablets for highway vans and Ao Thammachat ferry, mosquito repellent, ORS sachets" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–3 months out", action: "Book flights into Bangkok (BKK or DMK) and stays near BTS/MRT in Bangkok plus White Sand/Kai Bae on Koh Chang" },
+      { timeframe: "1 month", action: "Plan overland transfer from Ekkamai Bus Terminal or Suvarnabhumi (Bus 392) to Trat piers for Koh Chang" },
+      { timeframe: "2 weeks", action: "Install Grab and Bolt apps; check Sanctuary of Truth tickets and Koh Chang ferry timings" },
+      { timeframe: "72 hours prior", action: "Submit free [TDAC](https://tdac.immigration.go.th) online and confirm travel insurance covers marine activities" },
+      { timeframe: "On arrival", action: "Use Airport Rail Link from BKK to central Bangkok; keep THB cash ready for Koh Chang ferries and national park fees" }
+    ],
+    culturalEtiquette: [
+      "Dress strictly modestly (covered shoulders, knees, no sheer clothing) for Bangkok's Grand Palace, Wat Pho, and Pattaya's Sanctuary of Truth.",
+      "Remove shoes before stepping into temple prayer halls and traditional Thai eateries.",
+      "Show respect to Buddhist monks and Thai Royal Family imagery in all public spaces.",
+      "Never touch or step on live coral during Koh Chang snorkeling trips."
+    ],
+    practicalTips: [
+      "Take the Bangkok BTS Skytrain and MRT to beat heavy central road traffic—reserve Grab/Bolt for late evenings.",
+      "Ao Thammachat Ferry has the shortest crossing to Koh Chang (~30 min); leave early on holidays to avoid car queue delays.",
+      "Koh Chang's west-coast roads have very steep hairpin curves—only ride a scooter if you hold a valid motorcycle license and IDP.",
+      "Exchange INR/USD at SuperRich branches in central Bangkok rather than airport arrival booths for far better THB rates."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 21. AYUTTHAYA DAY TRIP FROM BANGKOK
+  // --------------------------------------------------------------------------
+  "ayutthaya-day-trip-from-bangkok": {
+    topFoods: [
+      { name: "Roti Sai Mai", desc: "Ayutthaya's signature wispy spun sugar candy floss wrapped inside soft pandan crepes" },
+      { name: "Ayutthaya Boat Noodles", desc: "Savory dark broth rice noodles traditionally served in quick-bite bowls" },
+      { name: "Grilled Giant River Prawns", desc: "Fresh local freshwater prawns split and charcoal-grilled with spicy green seafood sauce" },
+      { name: "Thai Iced Milk Tea (Cha Yen)", desc: "Sweet chilled amber tea over crushed ice to cool down between temple ruins" },
+      { name: "Khao Kluk Kapi", desc: "Shrimp-paste fried rice served with sweet pork, green mango, egg strips, and lime" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport copy/ID, return SRT train ticket, free [TDAC confirmation](https://tdac.immigration.go.th) for Thailand entry" },
+      { category: "Clothing", items: "Light long pants or midi skirt and sleeved tops covering shoulders and knees for active temple ruins" },
+      { category: "Footwear", items: "Supportive cushioned walking sneakers (easy to slip off inside active wat halls)" },
+      { category: "Heat & Sun", items: "Wide-brim sun hat, SPF 50+ sunscreen, polarized sunglasses, cooling towel, refillable water bottle" },
+      { category: "Tech & Gear", items: "Type A/B/C/O universal adapter, 10,000mAh power bank, lightweight daypack" },
+      { category: "Health", items: "Electrolyte sachets (ruins are exposed to full sun) and mosquito spray for sunset river areas" }
+    ],
+    planningChecklist: [
+      { timeframe: "2 weeks out", action: "Map key ruins: Wat Mahathat, Wat Phra Si Sanphet, Wat Ratchaburana, and sunset at Wat Chaiwatthanaram" },
+      { timeframe: "1 week", action: "Check morning train departures from Bangkok's Krung Thep Aphiwat Central Terminal (SRT North Line)" },
+      { timeframe: "1 day before", action: "Bring small THB cash notes (20, 50, 100 THB) for per-temple admission tickets (~50 THB each)" },
+      { timeframe: "On arrival", action: "Rent a bicycle near the ferry pier or agree upfront on a fixed hourly rate with a licensed tuk-tuk driver" }
+    ],
+    culturalEtiquette: [
+      "Keep shoulders and knees covered even at outdoor ruins—active temple sections enforce modest dress codes.",
+      "Always crouch lower than the famous Buddha head entwined in tree roots at Wat Mahathat when taking photos.",
+      "Never climb on ancient brick walls, chedis, or Buddha statues.",
+      "Speak softly and remove footwear where signs indicate active prayer spaces."
+    ],
+    practicalTips: [
+      "Catch a train before 8:00 AM from Bangkok to explore Wat Mahathat before peak midday heat hits.",
+      "Save Wat Chaiwatthanaram for late afternoon golden hour—west-facing river light lights up the sandstone prangs beautifully.",
+      "Agree clearly on total price, hours, and exact temple list before boarding a tuk-tuk outside Ayutthaya Station.",
+      "Pack a light umbrella for both harsh midday sun and sudden tropical afternoon showers."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 22. KRABI & ISLAND HOPPING
+  // --------------------------------------------------------------------------
+  "krabi-travel-guide": {
+    topFoods: [
+      { name: "Southern Thai Gaeng Som", desc: "Bold sour-and-spicy turmeric fish curry brimming with fresh local vegetables" },
+      { name: "Grilled Andaman Sea Bass", desc: "Whole fish stuffed with lemongrass and grilled over charcoal at Ao Nang night stalls" },
+      { name: "Pad Thai & Roti Pancakes", desc: "Crisp street roti with banana and condensed milk along Ao Nang and Krabi Town night markets" },
+      { name: "Fresh Coconut Smoothie", desc: "Blended young coconut flesh and ice to beat coastal humidity" },
+      { name: "Massaman Chicken Curry", desc: "Rich mild coconut curry with potatoes, cinnamon, and roasted peanuts" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa), hotel & boat vouchers" },
+      { category: "Clothing", items: "Quick-dry swimwear, UV rash guard, light linens, modest wrap for Tiger Cave Temple" },
+      { category: "Footwear", items: "Water shoes for rocky longtail landings, slip-on sandals, sturdy sneakers for Tiger Cave Temple steps" },
+      { category: "Sun & Water", items: "Reef-safe SPF 50+ sunscreen, sunglasses, 15L waterproof dry bag, microfiber towel" },
+      { category: "Tech & Gear", items: "Type A/B/C/O universal adapter, waterproof phone pouch, 20,000mAh power bank" },
+      { category: "Health", items: "Motion-sickness tablets for boat chop, mosquito repellent, electrolyte packs" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–3 months out", action: "Book flights into Krabi Airport (KBV) and pick your base: Ao Nang (boats), Railay (cliffs), or Krabi Town (markets)" },
+      { timeframe: "1 month", action: "Plan 4-Island (Poda/Chicken/Tup) or Hong Island tours early in the morning via Ao Nang / Noppharat Thara Pier" },
+      { timeframe: "2 weeks", action: "Download Grab and Bolt apps; check weather forecasts for monsoon wave advisories (May–Oct)" },
+      { timeframe: "72 hours prior", action: "Submit free [TDAC](https://tdac.immigration.go.th) online and pack cash THB for national marine park entry fees" },
+      { timeframe: "On arrival", action: "Take the fixed-rate airport shuttle bus (~150 THB) from KBV to Ao Nang or Krabi Town" }
+    ],
+    culturalEtiquette: [
+      "Pay official marine national park fees directly at ranger booths on islands like Hong and Poda and keep your ticket.",
+      "Cover shoulders and knees before climbing the 1,260 steps to Tiger Cave Temple (Wat Tham Suea).",
+      "Wear shirts and shorts away from the beach sand—avoid walking into towns or temples in swimwear.",
+      "Never touch coral reefs or feed fish during snorkeling stops."
+    ],
+    practicalTips: [
+      "For Railay Beach, catch official cooperative longtail boats from Ao Nang or Ao Nam Mao—fixed posted fares apply.",
+      "Start the Tiger Cave Temple climb at sunrise to avoid severe heat and keep snacks/bottles zipped away from monkeys.",
+      "Compare longtail boats (scenic, slower, closer to cliffs) versus speedboats (faster for distant Phi Phi/Hong trips).",
+      "Carry cash THB notes for longtail tickets, night market stalls, and national park marine fees."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 23. KOH SAMUI (GULF COAST)
+  // --------------------------------------------------------------------------
+  "koh-samui-travel-guide": {
+    topFoods: [
+      { name: "Southern Yellow Curry", desc: "Fragrant turmeric-coconut curry served with fresh reef fish or tender chicken" },
+      { name: "Fisherman's Village Night Market Eats", desc: "Grilled skewers, fresh pad thai, and mango sticky rice along Bophut waterfront" },
+      { name: "Fresh Koh Samui Coconut", desc: "Naturally sweet coconuts straight from the island's historic palm groves" },
+      { name: "Tom Kha Gai", desc: "Creamy galangal and coconut milk chicken soup balanced with kaffir lime" },
+      { name: "Grilled Calamari with Chili Lime", desc: "Lightly charred squid drizzled with zesty garlic-lime-fish sauce dressing" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [TDAC confirmation](https://tdac.immigration.go.th) & visa/exemption check via [Thai Embassy New Delhi](https://newdelhi.thaiembassy.org/en/page/visa), ferry/flight tickets" },
+      { category: "Clothing", items: "Breathable beach linens, UV swimwear, modest cover-up for Big Buddha & Wat Plai Laem" },
+      { category: "Footwear", items: "Beach sandals, water shoes for marine park landings, walking shoes for waterfall hikes" },
+      { category: "Sun & Water", items: "Reef-safe SPF 50+ sunscreen, sunglasses, waterproof dry bag, wide-brim hat" },
+      { category: "Tech & Gear", items: "Type A/B/C/O universal adapter, 20,000mAh power bank, waterproof phone pouch" },
+      { category: "Health", items: "Motion-sickness tablets for ferry crossings and Ang Thong boats, mosquito spray, ORS" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–3 months out", action: "Book direct flights to USM (Samui Airport) or budget flights to Surat Thani (URT) + Donsak ferry combo" },
+      { timeframe: "1 month", action: "Choose your base: Bophut/Fisherman's Village (calm dining), Chaweng (lively), or Lamai (relaxed)" },
+      { timeframe: "2 weeks", action: "Remember Gulf Coast weather peaks rainy Oct–Dec (opposite of Phuket/Krabi); confirm Ang Thong Marine Park opening dates" },
+      { timeframe: "72 hours prior", action: "Submit free [TDAC](https://tdac.immigration.go.th) online and withdraw THB cash before boarding island ferries" }
+    ],
+    culturalEtiquette: [
+      "Dress modestly (covered shoulders and knees) at Wat Phra Yai (Big Buddha) and Wat Plai Laem.",
+      "Remove shoes before entering temple grounds and indoor pavilions.",
+      "Keep beaches clean and avoid standing on coral around Ang Thong National Marine Park."
+    ],
+    practicalTips: [
+      "Direct flights to USM save 4–5 hours over the Surat Thani bus + Donsak ferry combo, though the combo cuts airfare sharply.",
+      "Songthaews (red shared pickup trucks) run along the main ring road—confirm the fare before stepping in.",
+      "Only ride a scooter on Koh Samui if experienced and holding a motorcycle license plus valid IDP.",
+      "Visit Fisherman's Village Walking Street (typically Monday/Wednesday/Friday evenings) for the island's best street food walk."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 24. CAMERON HIGHLANDS (MALAYSIA HIGHLANDS)
+  // --------------------------------------------------------------------------
+  "cameron-highlands-tea-plantations-guide": {
+    topFoods: [
+      { name: "BOH Highland Tea & Scones", desc: "Freshly plucked Cameron black tea served with warm butter scones, strawberry jam, and cream" },
+      { name: "Highland Steamboat (Hotpot)", desc: "Simmering herbal or tom yam broth with ultra-fresh local highland vegetables and tofu for cool nights" },
+      { name: "Fresh Strawberries & Cream", desc: "Hand-picked local berries served fresh or blended into chilled milkshakes" },
+      { name: "Sweet Corn (Pearl Corn)", desc: "Crisp steamed highland corn kernels brushed with light butter and sea salt" },
+      { name: "Indian Banana Leaf Rice", desc: "Hearty warm rice with spiced vegetable dishes and papadam in Tanah Rata" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main) confirmation, coach/hotel vouchers" },
+      { category: "Warm Clothing", items: "Warm fleece or light sweater (evenings dip to 14°C), long trousers, waterproof windbreaker/rain shell" },
+      { category: "Footwear", items: "Grippy hiking shoes or trail sneakers for muddy Mossy Forest boardwalks and tea ridge trails" },
+      { category: "Weather & Rain", items: "Compact travel umbrella, spare pair of socks, lightweight daypack with rain cover" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, 10,000mAh power bank, light microfiber cloth for mist on lenses" },
+      { category: "Health", items: "Doctor-advised motion-sickness tablets for winding Simpang Pulai / Tapah mountain curves, lip balm" }
+    ],
+    planningChecklist: [
+      { timeframe: "1–2 months out", action: "Book a cottage or hotel in Tanah Rata (walkable cafes) or Brinchang (closer to BOH Sungei Palas)" },
+      { timeframe: "2–3 weeks", action: "Plan weekday travel (Mon–Thu) to avoid severe weekend holiday traffic on the single main highway; book bus from Ipoh (2h) or KL TBS (3.5–4h)" },
+      { timeframe: "1 week", action: "Check BOH Sungei Palas Tea Centre opening hours (tea estates often close Mondays) and reserve a guided 4WD Mossy Forest tour" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online before flying" }
+    ],
+    culturalEtiquette: [
+      "Stay strictly on marked wooden boardwalks inside the fragile Mossy Forest cloud ecosystem—never step on rare moss or pitcher plants.",
+      "Do not pick tea leaves or trespass into fenced plantation plots during factory walks.",
+      "Dress modestly in town markets and respect Malaysian multicultural norms across Malay, Chinese, and Indian-run shops."
+    ],
+    practicalTips: [
+      "The approach from Ipoh via Simpang Pulai is wider, smoother, and far less steep than the older winding Tapah road.",
+      "Do not drive standard low-clearance cars up the narrow Mossy Forest summit track—book a licensed local 4WD guide.",
+      "Arrive at BOH Sungei Palas right at morning opening for misty valley views and short café lines.",
+      "Carry small MYR cash notes for strawberry farms, night markets, and small Tanah Rata eateries."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 25. IPOH, MALACCA & KL / PENINSULAR CIRCUIT
+  // --------------------------------------------------------------------------
+  "ipoh-caves-and-food-guide": {
+    topFoods: [
+      { name: "Ipoh White Coffee", desc: "Rich roasted coffee brewed smooth with condensed milk at Old Town coffee shops" },
+      { name: "Bean Sprout Chicken (Nga Choi Kai)", desc: "Poached silky chicken paired with plump crunchy local bean sprouts and soy-sesame broth" },
+      { name: "Tau Fu Fah", desc: "Silky warm soybean curd pudding drizzled with fragrant ginger or palm sugar syrup" },
+      { name: "Salt-Baked Chicken", desc: "Aromatic herbal chicken wrapped in parchment and slow-baked in coarse sea salt" },
+      { name: "Egg Tart & Heong Peng", desc: "Flaky warm caramelized puff pastries baked fresh along Old Town lanes" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main) confirmation, KTM ETS e-ticket" },
+      { category: "Clothing", items: "Light breathable cottons plus modest temple wear (covered shoulders/knees) for cave temples" },
+      { category: "Footwear", items: "Grippy sneakers for limestone cave stairs and Concubine Lane walks; slip-on option for shrines" },
+      { category: "Weather & Sun", items: "Compact umbrella for afternoon showers, sunglasses, refillable water bottle" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, 10,000mAh power bank" },
+      { category: "Health", items: "Mosquito spray for cave gardens, hydration salts" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–4 weeks out", action: "Book KTM ETS train tickets (~2h) from KL Sentral to Ipoh Railway Station via [ktmb.com.my](https://www.ktmb.com.my)" },
+      { timeframe: "1 week", action: "Download Grab app to hop easily between Old Town, Kek Lok Tong, Perak Tong, and Mirror Lake (Tasik Cermin)" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online" },
+      { timeframe: "On arrival", action: "Start with Old Town murals and coffee before 10:00 AM, then visit cave temples in the cooler late morning" }
+    ],
+    culturalEtiquette: [
+      "Dress modestly when entering active Buddhist and Hindu cave temples (Kek Lok Tong, Sam Poh Tong, Perak Tong).",
+      "Speak softly inside prayer caverns and remove shoes where posted.",
+      "Do not feed wild monkeys or touch stalactites and ancient cave shrines."
+    ],
+    practicalTips: [
+      "Old Town Ipoh is compact and walkable—save Grab for limestone cave temples outside the center.",
+      "Many iconic Ipoh breakfast shops sell out before early afternoon; go early for white coffee and egg tarts.",
+      "Carry small MYR cash for Concubine Lane stalls and cave temple donations."
+    ]
+  },
+
+  "malacca-heritage-walking-route": {
+    topFoods: [
+      { name: "Chicken Rice Balls", desc: "Fragrant bite-sized pandan chicken rice balls served with poached chicken and ginger-chili dip" },
+      { name: "Nyonya Asam Laksa", desc: "Rich Peranakan spicy coconut-tamarind noodle broth topped with prawns and egg" },
+      { name: "Gula Melaka Cendol", desc: "Shaved ice dessert drenched in coconut milk and deep smoky Malacca palm sugar" },
+      { name: "Satay Celup", desc: "Assorted skewers dipped into bubbling communal peanut-chili satay sauce" },
+      { name: "Pineapple Tarts", desc: "Buttery crumbly Peranakan pastry filled with tangy slow-cooked pineapple jam" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main) confirmation, TBS express coach ticket" },
+      { category: "Clothing", items: "Breathable cottons, modest attire for Cheng Hoon Teng Temple, Kampung Kling Mosque & Sri Poyatha Temple" },
+      { category: "Footwear", items: "Comfortable cushioned walking sneakers for cobblestone Dutch Square & St. Paul's Hill" },
+      { category: "Weather & Sun", items: "Compact umbrella, SPF 50+ sunscreen, sunglasses, hand fan" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, 10,000mAh power bank" },
+      { category: "Health", items: "Water bottle, electrolyte sachets, mosquito repellent for evening river walks" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–4 weeks out", action: "Plan Fri–Sun if you want the famous Jonker Street Night Market; book TBS (KL) to Melaka Sentral coach (~2h)" },
+      { timeframe: "1 week", action: "Reserve a heritage shophouse stay near Jonker Street or the Malacca Riverfront" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online" },
+      { timeframe: "On arrival", action: "Take a Grab car (10–15 min) from Melaka Sentral bus terminal straight into Dutch Square / Jonker Walk" }
+    ],
+    culturalEtiquette: [
+      "Dress respectfully and remove shoes before entering Kampung Kling Mosque, Hindu shrines, and inner temple halls along Harmony Street.",
+      "Ask politely before photographing elderly residents or heritage artisans inside open shophouses.",
+      "Use your right hand when paying or receiving food."
+    ],
+    practicalTips: [
+      "Walk Dutch Square, A Famosa, and St. Paul's Hill before 9:30 AM to beat harsh midday sun and day-trip buses.",
+      "Take the Malacca River walk or boat cruise at dusk when riverside murals and lanterns light up.",
+      "Carry small MYR notes for Jonker Street stalls and heritage museums."
+    ]
+  },
+
+  "kuala-lumpur-free-things-to-do": {
+    topFoods: [
+      { name: "Nasi Lemak", desc: "Malaysia's national dish: coconut milk rice, spicy sambal, egg, crispy anchovies, and peanuts" },
+      { name: "Roti Canai & Teh Tarik", desc: "Flaky griddled flatbread paired with pulled frothy milk tea at 24-hour mamak stalls" },
+      { name: "Petaling Street Hokkien Mee", desc: "Smoky dark-soy braised thick noodles cooked over fierce charcoal heat in Chinatown" },
+      { name: "Brickfields Banana Leaf Rice", desc: "Traditional South Indian vegetarian meal served on fresh banana leaves near KL Sentral" },
+      { name: "Cendol & Ais Kacang", desc: "Chilled shaved ice desserts ideal after walking Merdeka Square in afternoon heat" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main) confirmation, return flight proof" },
+      { category: "Clothing", items: "Breathable tropical wear plus covered shoulders/knees for Batu Caves, Thean Hou Temple & National Mosque" },
+      { category: "Footwear", items: "Supportive walking sneakers for KLCC Park, Merdeka Square, and the 272 rainbow steps at Batu Caves" },
+      { category: "Weather & Rain", items: "Compact pocket umbrella for sudden afternoon equatorial rainstorms, sunglasses" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, Touch 'n Go card, 10,000mAh power bank" },
+      { category: "Health", items: "Refillable water bottle, hydration salts, mosquito spray for park dusk hours" }
+    ],
+    planningChecklist: [
+      { timeframe: "1–2 months out", action: "Book flights into KUL and stay near KL Sentral, Bukit Bintang, or Pasar Seni for direct rail access" },
+      { timeframe: "2 weeks", action: "Install Grab and Touch 'n Go eWallet apps; download offline Kuala Lumpur map" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online" },
+      { timeframe: "On arrival", action: "Take KLIA Ekspres (28 min) or airport coach to KL Sentral; use MRT/LRT/KTM Komuter to Batu Caves" }
+    ],
+    culturalEtiquette: [
+      "Cover shoulders and knees before climbing Batu Caves or entering Masjid Negara / Masjid Jamek (free robes available at major mosques).",
+      "Remove shoes where posted and keep belongings zipped tightly around Batu Caves monkeys.",
+      "Use your right hand when giving or receiving items and point with your thumb rather than index finger."
+    ],
+    practicalTips: [
+      "Visit Batu Caves around 7:30 AM to beat intense midday heat and crowded stair lines.",
+      "Time the free Lake Symphony fountain show at KLCC Park in the evening for lit-up Petronas Twin Towers reflections.",
+      "Check free walk loops linking Pasar Seni, Petaling Street, Merdeka Square, and the River of Life at blue hour."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 26. SABAH (MALAYSIAN BORNEO)
+  // --------------------------------------------------------------------------
+  "sabah-travel-planning-guide": {
+    topFoods: [
+      { name: "Tuaran Mee", desc: "Golden springy egg noodles pan-fried with egg rolls and fresh greens—a Sabah classic" },
+      { name: "Hinava", desc: "Traditional Kadazan-Dusun raw white fish marinated in lime juice, ginger, chili, and shallot" },
+      { name: "Kota Kinabalu Night Market Seafood", desc: "Fresh grilled lobster, stingray, and tiger prawns cooked to order at the waterfront market" },
+      { name: "Tenom Coffee", desc: "Bold local Borneo coffee traditionally roasted over wood fire" },
+      { name: "Beaufort Mee", desc: "Smoky handmade noodles served with crisp pork or chicken and leafy greens" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity—mandatory even for domestic flights from KL/Penang into Sabah!), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main)" },
+      { category: "Clothing", items: "Quick-dry neutral colors for wildlife cruises, light fleece for Kundasang/Kinabalu cool air, rain poncho" },
+      { category: "Footwear", items: "Trail shoes with deep grip for forest walks, water sandals for Tunku Abdul Rahman marine park boats" },
+      { category: "Wildlife & Sun", items: "Binoculars, reef-safe SPF 50+ sunscreen, wide-brim hat, DEET/Picaridin insect repellent" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, 20,000mAh power bank, waterproof dry bag for river safaris" },
+      { category: "Health", items: "Motion-sickness meds, hydration salts, doctor-advised outdoor first-aid basics" }
+    ],
+    planningChecklist: [
+      { timeframe: "4–6 months out", action: "Reserve Mount Kinabalu climbing permits & Laban Rata mountain huts early (strict daily quota)" },
+      { timeframe: "2–3 months", action: "Book flights from KUL to Kota Kinabalu (BKI) and/or Sandakan (SDK) plus licensed Kinabatangan River lodges" },
+      { timeframe: "2 weeks", action: "Install Grab for Kota Kinabalu rides; double-check passport immigration entry stamp upon landing in Sabah" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online" }
+    ],
+    culturalEtiquette: [
+      "Keep quiet voices and avoid flash photography on Kinabatangan River wildlife cruises and at Sepilok Orangutan Centre.",
+      "Always keep your passport handy—Sabah operates distinct Malaysian regional immigration entry control.",
+      "Dress modestly in rural villages and respect indigenous Kadazan-Dusun traditions."
+    ],
+    practicalTips: [
+      "Pack muted earthy colors (olive, brown, beige) for better wildlife spotting along Kinabatangan River.",
+      "Check Tunku Abdul Rahman marine park jetty fees and buy tickets directly at Jesselton Point official counters.",
+      "Bring extra cash MYR for Sandakan/Kinabatangan lodges where ATM access is limited."
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 27. HO CHI MINH CITY, DA NANG, NINH BINH & SAPA
+  // --------------------------------------------------------------------------
+  "ho-chi-minh-city-first-time-guide": {
+    topFoods: [
+      { name: "Cơm Tấm", desc: "Saigon's signature broken rice topped with charcoal-grilled pork chop, egg meatloaf, and scallions" },
+      { name: "Bánh Mì Sài Gòn", desc: "Airy crisp baguette stuffed with cold cuts, pâté, pickled carrots, cucumber, and chili" },
+      { name: "Hủ Tiếu Nam Vang", desc: "Sweet savory southern pork-and-shrimp rice noodle soup popular at breakfast" },
+      { name: "Cà Phê Sữa Đá", desc: "Bold dark Vietnamese iced coffee poured over rich sweetened condensed milk" },
+      { name: "Bánh Xèo Southern Style", desc: "Large crispy turmeric rice pancake loaded with shrimp, pork, and bean sprouts" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), printed Vietnam e-Visa PDF from [evisa.gov.vn](https://evisa.gov.vn/), return flight proof" },
+      { category: "Clothing", items: "Ultra-light quick-dry cottons/linens for tropical Saigon heat, modest attire for Jade Emperor Pagoda & War Remnants Museum" },
+      { category: "Footwear", items: "Comfortable cushioned walking sneakers for District 1 & 3 sidewalks" },
+      { category: "Weather & Sun", items: "Compact umbrella (May–Nov afternoon downpours), sunglasses, SPF 50+ sunscreen" },
+      { category: "Tech & Safety", items: "Cross-body zip sling worn in front (prevents motorbike phone snatches), Type A/C adapter, 10,000mAh power bank" },
+      { category: "Health", items: "Electrolyte sachets, mosquito repellent, activated charcoal" }
+    ],
+    planningChecklist: [
+      { timeframe: "4–6 weeks out", action: "Apply for Vietnam e-Visa strictly at [evisa.gov.vn](https://evisa.gov.vn/) with Tan Son Nhat (SGN) as entry port" },
+      { timeframe: "2–4 weeks", action: "Book a District 1 or quieter leafy District 3 boutique hotel; reserve Cu Chi Tunnels morning tour" },
+      { timeframe: "1 week", action: "Install Grab app and download offline Ho Chi Minh City Google Maps + Vietnamese Translate pack" },
+      { timeframe: "On arrival", action: "Take official Airport Bus 109 or GrabCar from SGN (never unmetered touts outside arrivals); get Viettel SIM/eSIM" }
+    ],
+    culturalEtiquette: [
+      "Keep a quiet, respectful demeanor inside the War Remnants Museum and Cu Chi Tunnels.",
+      "Cover shoulders and knees when entering Jade Emperor Pagoda and local religious shrines.",
+      "Use both hands when paying cash or accepting coffee from local elders."
+    ],
+    practicalTips: [
+      "Never hold your phone loosely near the curb while walking—always step indoors or hold it securely away from passing motorbikes.",
+      "Use GrabCar/GrabBike or metered green Mai Linh / white Vinasun taxis exclusively.",
+      "Keep small VND notes (10k, 20k, 50k) ready for cafés, iced coffee stalls, and Bus 109."
+    ]
+  },
+
+  "da-nang-beach-and-city-guide": {
+    topFoods: [
+      { name: "Mì Quảng", desc: "Central Vietnam's signature turmeric rice noodles with pork/shrimp, peanuts, and crispy rice cracker" },
+      { name: "Bánh Xèo & Nem Lụi", desc: "Sizzling savory pancakes and lemongrass pork skewers wrapped in rice paper with fresh herbs" },
+      { name: "Bún Chả Cá", desc: "Light sweet tomato-and-pineapple broth loaded with Da Nang fried fish cakes" },
+      { name: "Coconut Coffee (Cà Phê Cốt Dừa)", desc: "Icy blended coconut cream swirled into strong Vietnamese espresso" },
+      { name: "Fresh My Khe Seafood", desc: "Grilled clams, prawns, and red snapper chosen straight from coastal tanks" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), printed Vietnam e-Visa PDF from [evisa.gov.vn](https://evisa.gov.vn/), return flight details" },
+      { category: "Clothing", items: "Beachwear, UV rash guard, modest covered attire for Marble Mountains caves & Lady Buddha pagoda" },
+      { category: "Footwear", items: "Beach sandals plus grippy walking shoes for Marble Mountains stone steps" },
+      { category: "Sun & Rain", items: "SPF 50+ sunscreen, polarized sunglasses, compact rain shell (especially Sep–Dec wet season)" },
+      { category: "Tech & Gear", items: "Type A/C adapter, 10,000mAh power bank, waterproof phone pouch" },
+      { category: "Health", items: "Mosquito spray, electrolyte packs, reef-safe aloe gel" }
+    ],
+    planningChecklist: [
+      { timeframe: "4–6 weeks out", action: "Apply for Vietnam e-Visa at [evisa.gov.vn](https://evisa.gov.vn/) listing DAD (or your arrival port)" },
+      { timeframe: "2–4 weeks", action: "Book flights to Da Nang (DAD) and stay near My Khe Beach (breezy coastal walks) or Han River (central dining)" },
+      { timeframe: "1 week", action: "Schedule Dragon Bridge fire-and-water show (typically Saturday & Sunday at 9:00 PM); install Grab" },
+      { timeframe: "On arrival", action: "Use GrabCar from DAD (10–15 min to beach); check daily swimming safety flags along My Khe" }
+    ],
+    culturalEtiquette: [
+      "Dress modestly at Linh Ung Pagoda (Lady Buddha) and Marble Mountains sanctuaries.",
+      "Always obey lifeguard zones and red warning flags at My Khe Beach during strong currents.",
+      "Use both hands when handling cash or temple offerings."
+    ],
+    practicalTips: [
+      "My Khe Beach is best around 5:30–7:00 AM when locals gather for calm sunrise swims before midday heat.",
+      "Combine Da Nang with Hoi An (40–45 min south by GrabCar) to skip packing/unpacking if you have limited days.",
+      "Check central Vietnam's typhoon/heavy rain window (September–November) before locking beach plans."
+    ]
+  },
+
+  "ninh-binh-day-trip-guide": {
+    topFoods: [
+      { name: "Dê Núi Ninh Bình", desc: "Specialty tender mountain goat cooked with lemongrass, ginger, and sesame" },
+      { name: "Cơm Cháy (Crispy Scorched Rice)", desc: "Golden puffed rice crisps topped with savory meat floss or rich goat dipping sauce" },
+      { name: "Miến Lươn", desc: "Flavorful glass noodle soup served with crispy fried eel and fresh herbs" },
+      { name: "Ốc Núi", desc: "Seasonal herb-scented limestone mountain snails steamed with lemongrass and chili" },
+      { name: "Vietnamese Iced Coffee", desc: "Strong slow-drip coffee enjoyed overlooking karst rice paddies in Tam Coc" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport copy, Vietnam e-Visa copy, return train or limousine bus ticket to Hanoi" },
+      { category: "Clothing", items: "Breathable quick-dry clothes, light sweater (Nov–Mar), modest covered wear for Bich Dong & Hoa Lu temples" },
+      { category: "Footwear", items: "Grippy sneakers essential for Hang Mua Peak's ~500 steep stone steps" },
+      { category: "Weather & Sun", items: "Wide-brim sun hat, SPF 50+ sunscreen, compact umbrella/poncho (boat rides are open-air)" },
+      { category: "Tech & Gear", items: "10,000mAh power bank, light dry pouch for phone/camera on sampan boats" },
+      { category: "Health", items: "Mosquito spray, refillable water bottle, hydration salts" }
+    ],
+    planningChecklist: [
+      { timeframe: "2–3 weeks out", action: "Choose Trang An (long limestone cave loops Routes 1–3) or Tam Coc (rice paddies) plus Hang Mua Peak" },
+      { timeframe: "1 week", action: "Book morning Reunification Express train (~2h from Hanoi) or door-to-door limousine van from the Old Quarter" },
+      { timeframe: "1 day before", action: "Pack small VND cash for boat tickets, temple parking, and snacks" },
+      { timeframe: "On arrival", action: "Arrive at Trang An pier before 8:00 AM to beat tour buses and glide through quiet water caves" }
+    ],
+    culturalEtiquette: [
+      "Always wear your life jacket while riding sampans inside Trang An and Tam Coc.",
+      "Cover shoulders and knees when stepping ashore at pagoda stops along the river loop.",
+      "Never litter in the rice fields or river water—carry all bottles back to shore."
+    ],
+    practicalTips: [
+      "Save Hang Mua Peak (~500 steps) for late afternoon golden hour for dramatic views over Tam Coc's winding river.",
+      "Rent a bicycle in flat Tam Coc village lanes to explore Bich Dong Pagoda at a slow pace.",
+      "Bring a sun hat and water before boarding—sampan boat trips last 2 to 3 hours with minimal shade."
+    ]
+  },
+
+  "sapa-trekking-planning-guide": {
+    topFoods: [
+      { name: "Thắng Cố / Mountain Hotpot", desc: "Hearty herb-spiced Highland broth bubbling with local greens and mushrooms for cold nights" },
+      { name: "Salmon & Sturgeon Hotpot", desc: "Fresh cold-water mountain fish simmered with sour bamboo shoots and dill" },
+      { name: "Sapa Night Market Skewers", desc: "Charcoal-grilled pork, sticky bamboo rice (cơm lam), and eggs along town lanes" },
+      { name: "Hmong Corn Wine (Optional)", desc: "Traditional warming mountain spirit shared modestly in homestays" },
+      { name: "Artisan Vietnamese Ginger Tea", desc: "Steaming fresh honey-ginger tea ideal after misty ridge treks" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport, Vietnam e-Visa PDF, sleeper bus/train ticket to Lao Cai, travel insurance covering trekking" },
+      { category: "Warm & Rain Layers", items: "Warm fleece/down jacket (winter dips near 0–5°C), breathable base layers, waterproof rain shell & dry bag" },
+      { category: "Footwear", items: "Waterproof hiking boots or deep-lug trail shoes (rice-terrace trails get very muddy) + extra wool socks" },
+      { category: "Trek Gear", items: "Compact headlamp, lightweight trekking poles, refillable water bottle" },
+      { category: "Tech & Power", items: "Type A/C adapter, 20,000mAh power bank (cold drains batteries fast), lens cloth for fog" },
+      { category: "Health", items: "Blister plasters, insect repellent, basic outdoor first-aid, motion-sickness tablets for mountain passes" }
+    ],
+    planningChecklist: [
+      { timeframe: "1–2 months out", action: "Check rice season (golden harvest Sep–early Oct, lush green Jun–Aug, crisp mist Dec–Feb) and book homestay in Ta Van / Lao Chai" },
+      { timeframe: "2–3 weeks", action: "Book express limousine/sleeper bus (~5.5h from Hanoi) or overnight train to Lao Cai + short mountain shuttle" },
+      { timeframe: "1 week", action: "Hire a licensed local Hmong or Red Dao village guide for safe back-valley trekking trails" },
+      { timeframe: "2 days before", action: "Check mountain fog/rain forecasts before buying Fansipan cable car tickets (visibility drops to zero in dense cloud)" }
+    ],
+    culturalEtiquette: [
+      "Always ask polite permission before photographing local Hmong, Dao, or Tay villagers and children.",
+      "Avoid buying goods from young school-age children during school hours—support licensed adult artisans and cooperatives instead.",
+      "Stay strictly on trekking paths to protect terraced rice bunds and family crops."
+    ],
+    practicalTips: [
+      "Check live Fansipan summit webcam/weather the same morning before paying for the cable car.",
+      "Wear deep-lug shoes you don't mind getting muddy—clay paths along Lao Chai and Ta Van become very slick after rain.",
+      "Carry small VND cash notes as village homestays and trailside stalls rarely accept cards."
+    ]
+  },
+  "malaysia-kl-malacca-ipoh-itinerary": {
+    topFoods: [
+      { name: "Nasi Lemak & Roti Canai", desc: "Kuala Lumpur staples from morning stalls and 24-hour mamak eateries near KL Sentral & Bukit Bintang" },
+      { name: "Chicken Rice Balls (Malacca)", desc: "Savory ginger-poached chicken served with hand-rolled fragrant rice balls off Jonker Street" },
+      { name: "Cendol with Gula Melaka", desc: "Shaved ice topped with coconut milk, pandan jelly, and rich Melaka palm sugar" },
+      { name: "Ipoh Hor Fun & Bean Sprouts", desc: "Silky rice noodles in light prawn-and-chicken broth paired with crisp local taugeh" },
+      { name: "Ipoh White Coffee & Egg Tarts", desc: "Margarine-roasted aromatic coffee and flaky warm custard tarts around Ipoh Old Town" }
+    ],
+    packingChecklist: [
+      { category: "Documents", items: "Passport (6+ mo validity), free [MDAC](https://imigresen-online.imi.gov.my/mdac/main) confirmation, return ticket & hotel bookings" },
+      { category: "Clothing", items: "Breathable tropical wear plus covered shoulders/knees for Batu Caves, National Mosque & Ipoh cave temples" },
+      { category: "Footwear", items: "Cushioned walking sneakers for Jonker Street, KLCC Park, and Ipoh's limestone temple steps" },
+      { category: "Weather & Rain", items: "Compact pocket umbrella for sudden equatorial afternoon showers, UV sunglasses" },
+      { category: "Tech & Gear", items: "Type G (UK 3-pin) power adapter, Touch 'n Go card/eWallet, 10,000mAh power bank" },
+      { category: "Health", items: "Refillable water bottle, hydration salts, mosquito spray for riverside dusk walks" }
+    ],
+    planningChecklist: [
+      { timeframe: "1–2 months out", action: "Book flights to KUL and stays in KL Sentral/Bukit Bintang, Melaka Old Town, and Ipoh Old Town" },
+      { timeframe: "3–4 weeks", action: "Reserve [KTM ETS train](https://www.ktmb.com.my) seats between KL Sentral and Ipoh early for weekend departures" },
+      { timeframe: "2 weeks", action: "Install Grab and Touch 'n Go eWallet; plan express coaches from TBS (Terminal Bersepadu Selatan) to Melaka Sentral" },
+      { timeframe: "Within 3 days prior", action: "Submit free [Malaysia Digital Arrival Card (MDAC)](https://imigresen-online.imi.gov.my/mdac/main) online" },
+      { timeframe: "On arrival", action: "Take KLIA Ekspres (28 min) to KL Sentral, then keep MYR cash handy for small hawker stalls in Malacca and Ipoh" }
+    ],
+    culturalEtiquette: [
+      "Cover shoulders and knees at Batu Caves, Masjid Negara, Cheng Hoon Teng Temple, and Ipoh's limestone cave temples (Kek Lok Tong, Perak Cave).",
+      "Remove shoes where posted and use your right hand when giving or receiving items.",
+      "Keep bags zipped around Batu Caves monkeys and point with your right thumb rather than your index finger."
+    ],
+    practicalTips: [
+      "Travel KL to Malacca on weekdays if possible—Friday–Sunday traffic around Jonker Street Night Market builds quickly.",
+      "Book morning KTM ETS trains to Ipoh (~2 hr 15 min–2 hr 40 min) so you arrive ready for lunch in Old Town before afternoon rain.",
+      "Use Grab for short hops from Melaka Sentral into the historic core and between Ipoh's limestone cave temples.",
+      "Pack light so overhead racks on ETS trains and intercity coaches stay effortless."
     ]
   }
 };
@@ -753,6 +1345,7 @@ export const SINGLE_TOPIC_NO_FALLBACK_POST_IDS = new Set<string>([
   "slow-travel-philosophy",
   "tomorrowland-thailand-2026-guide",
   "edc-thailand-2026-phuket-guide",
+  "songkran-festival-2027-thailand-guide",
   "thailand-trip-cost-from-india",
   "thailand-ferry-booking-guide",
   "thailand-temple-etiquette-for-visitors",
@@ -784,7 +1377,13 @@ export const SINGLE_TOPIC_NO_FALLBACK_POST_IDS = new Set<string>([
   "vietnam-photography-itinerary",
   "best-sunrise-spots-in-vietnam",
   "best-coffee-cities-in-vietnam",
-  "vietnam-travel-mistakes-to-avoid"
+  "vietnam-travel-mistakes-to-avoid",
+  "bangkok-to-koh-chang-round-trip-cheapest",
+  "bangkok-to-phuket-round-trip-cheapest",
+  "bangkok-to-koh-samui-round-trip-cheapest",
+  "bangkok-to-pattaya-round-trip-cheapest",
+  "hanoi-to-ha-long-bay-round-trip-cheapest",
+  "kuala-lumpur-to-langkawi-round-trip-cheapest"
 ]);
 
 export function isFocusedUtilityPost(postId: string): boolean {
@@ -807,45 +1406,86 @@ export function getTravelResourcesForPost(postId: string, title?: string, tag?: 
     return TRAVEL_RESOURCES_BY_POST[postId];
   }
 
-  // Fallback matching by postId, title, or tag keywords
+  // Exact curated alias mappings so city/region guides never inherit a mismatched country or climate checklist
+  const DIRECT_ALIASES: Record<string, string> = {
+    "best-food-to-try-in-delhi": "top-10-places-to-visit-in-delhi",
+    "how-to-travel-efficiently-in-delhi": "top-10-places-to-visit-in-delhi",
+    "things-to-be-aware-of-in-delhi": "top-10-places-to-visit-in-delhi",
+    "hanoi-old-quarter-walking-guide": "hanoi-old-quarter-diaries",
+    "krabi-island-hopping-guide": "krabi-travel-guide",
+    "koh-chang-travel-guide": "thailand-bangkok-pattaya-koh-chang",
+    "langkawi-island-hopping-guide": "penang-to-langkawi-guide",
+    "phuket-secret-beaches-local-guide": "phuket-expedition-guide",
+    "thailand-island-hopping-guide": "phuket-expedition-guide",
+    "malaysia-for-first-time-visitors": "malaysia-expedition-2025",
+    "vietnam-for-first-time-visitors": "vietnam-secrets-2025",
+  };
+  if (DIRECT_ALIASES[postId] && TRAVEL_RESOURCES_BY_POST[DIRECT_ALIASES[postId]]) {
+    return TRAVEL_RESOURCES_BY_POST[DIRECT_ALIASES[postId]];
+  }
+
+  // Specific keyword fallback matching by destination before returning null (never leak an unrelated country)
   const lowerAll = `${postId} ${title || ""} ${tag || ""}`.toLowerCase();
   const lowerTitle = (title || "").toLowerCase();
 
-  if (
-    lowerAll.includes("vietnam") ||
-    lowerAll.includes("hanoi") ||
-    lowerAll.includes("ho chi minh") ||
-    lowerAll.includes("saigon") ||
-    lowerAll.includes("hoi an") ||
-    lowerAll.includes("da nang") ||
-    lowerAll.includes("ninh binh") ||
-    lowerAll.includes("ha long") ||
-    lowerAll.includes("sapa")
-  ) {
+  if (lowerAll.includes("delhi")) {
+    return TRAVEL_RESOURCES_BY_POST["top-10-places-to-visit-in-delhi"];
+  }
+  if (lowerAll.includes("sapa")) {
+    return TRAVEL_RESOURCES_BY_POST["sapa-trekking-planning-guide"];
+  }
+  if (lowerAll.includes("ninh binh")) {
+    return TRAVEL_RESOURCES_BY_POST["ninh-binh-day-trip-guide"];
+  }
+  if (lowerAll.includes("da nang")) {
+    return TRAVEL_RESOURCES_BY_POST["da-nang-beach-and-city-guide"];
+  }
+  if (lowerAll.includes("ho chi minh") || lowerAll.includes("saigon")) {
+    return TRAVEL_RESOURCES_BY_POST["ho-chi-minh-city-first-time-guide"];
+  }
+  if (lowerAll.includes("hanoi")) {
+    return TRAVEL_RESOURCES_BY_POST["hanoi-old-quarter-diaries"];
+  }
+  if (lowerAll.includes("vietnam") || lowerAll.includes("hoi an") || lowerAll.includes("ha long")) {
     return TRAVEL_RESOURCES_BY_POST["vietnam-secrets-2025"];
   }
-  if (
-    lowerAll.includes("phuket") ||
-    lowerAll.includes("thailand") ||
-    lowerAll.includes("thai") ||
-    lowerAll.includes("krabi") ||
-    lowerAll.includes("samui") ||
-    lowerAll.includes("koh chang") ||
-    lowerAll.includes("ayutthaya") ||
-    lowerAll.includes("chiang mai")
-  ) {
+  if (lowerAll.includes("chiang mai") || lowerAll.includes("chiang rai")) {
+    return TRAVEL_RESOURCES_BY_POST["northern-thailand-chiang-mai-chiang-rai"];
+  }
+  if (lowerAll.includes("ayutthaya")) {
+    return TRAVEL_RESOURCES_BY_POST["ayutthaya-day-trip-from-bangkok"];
+  }
+  if (lowerAll.includes("krabi")) {
+    return TRAVEL_RESOURCES_BY_POST["krabi-travel-guide"];
+  }
+  if (lowerAll.includes("koh samui") || lowerAll.includes("samui")) {
+    return TRAVEL_RESOURCES_BY_POST["koh-samui-travel-guide"];
+  }
+  if (lowerAll.includes("koh chang") || lowerAll.includes("bangkok") || lowerAll.includes("pattaya")) {
+    return TRAVEL_RESOURCES_BY_POST["thailand-bangkok-pattaya-koh-chang"];
+  }
+  if (lowerAll.includes("phuket") || lowerAll.includes("thailand") || lowerAll.includes("thai")) {
     return TRAVEL_RESOURCES_BY_POST["phuket-expedition-guide"];
   }
-  if (
-    lowerAll.includes("malaysia") ||
-    lowerAll.includes("penang") ||
-    lowerAll.includes("langkawi") ||
-    lowerAll.includes("kuala lumpur") ||
-    lowerAll.includes("ipoh") ||
-    lowerAll.includes("malacca") ||
-    lowerAll.includes("cameron") ||
-    lowerAll.includes("sabah")
-  ) {
+  if (lowerAll.includes("cameron")) {
+    return TRAVEL_RESOURCES_BY_POST["cameron-highlands-tea-plantations-guide"];
+  }
+  if (lowerAll.includes("sabah") || lowerAll.includes("borneo")) {
+    return TRAVEL_RESOURCES_BY_POST["sabah-travel-planning-guide"];
+  }
+  if (lowerAll.includes("langkawi")) {
+    return TRAVEL_RESOURCES_BY_POST["penang-to-langkawi-guide"];
+  }
+  if (lowerAll.includes("ipoh")) {
+    return TRAVEL_RESOURCES_BY_POST["ipoh-caves-and-food-guide"];
+  }
+  if (lowerAll.includes("malacca") || lowerAll.includes("melaka")) {
+    return TRAVEL_RESOURCES_BY_POST["malacca-heritage-walking-route"];
+  }
+  if (lowerAll.includes("kuala lumpur")) {
+    return TRAVEL_RESOURCES_BY_POST["kuala-lumpur-free-things-to-do"];
+  }
+  if (lowerAll.includes("malaysia") || lowerAll.includes("penang")) {
     return TRAVEL_RESOURCES_BY_POST["malaysia-expedition-2025"];
   }
   if (lowerTitle.includes("amritsar") || lowerTitle.includes("punjab")) {
@@ -876,6 +1516,6 @@ export function getTravelResourcesForPost(postId: string, title?: string, tag?: 
     return TRAVEL_RESOURCES_BY_POST["slow-travel-philosophy"];
   }
 
-  // Default Southeast Asia DIY
-  return TRAVEL_RESOURCES_BY_POST["first-timer-diy-guide-se-asia"];
+  // Never show an unrelated country's checklist on an unmatched post
+  return null;
 }

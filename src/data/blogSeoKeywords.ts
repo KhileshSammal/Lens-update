@@ -236,6 +236,99 @@ export const BLOG_SEO_KEYWORDS: Record<string, BlogSeoEnrichment> = {
       "thailand edm festival guide"
     ]
   },
+  "songkran-festival-2027-thailand-guide": {
+    seoTitle: "Songkran Festival 2027 Guide: Dates & Tips | Lens & Latitude",
+    keywords: [
+      "songkran festival 2027",
+      "songkran 2027 dates thailand",
+      "thailand water festival 2027",
+      "best place for songkran 2027",
+      "bangkok songkran 2027 silom khao san",
+      "chiang mai songkran 2027 tha phae gate",
+      "pattaya wan lai 2027 dates",
+      "songkran 2027 budget from india",
+      "what to wear and pack for songkran",
+      "songkran festival safety tips thailand"
+    ]
+  },
+  "bangkok-to-koh-chang-round-trip-cheapest": {
+    seoTitle: "Bangkok to Koh Chang: Cheapest Bus & Ferry Guide",
+    keywords: [
+      "bangkok to koh chang cheapest route",
+      "bangkok to koh chang 12go bus ferry",
+      "bangkok to koh chang local bus 999",
+      "bangkok to koh chang round trip cost",
+      "ekkamai to koh chang bus ferry",
+      "koh chang to bangkok return bus",
+      "trat ao thammachat ferry price",
+      "bangkok to koh chang cheap transfer"
+    ]
+  },
+  "bangkok-to-phuket-round-trip-cheapest": {
+    seoTitle: "Bangkok to Phuket: Cheapest Bus Round-Trip Guide",
+    keywords: [
+      "bangkok to phuket cheapest bus",
+      "bangkok to phuket 12go bus",
+      "bangkok to phuket local bus operators",
+      "bangkok to phuket round trip bus cost",
+      "sai tai mai to phuket bus 999",
+      "phuket to bangkok return overnight bus",
+      "bangkok to phuket bus vs flight",
+      "vip 24 bus bangkok to phuket"
+    ]
+  },
+  "bangkok-to-koh-samui-round-trip-cheapest": {
+    seoTitle: "Bangkok to Koh Samui: Cheapest Bus & Ferry Guide",
+    keywords: [
+      "bangkok to koh samui cheapest route",
+      "bangkok to koh samui 12go bus ferry",
+      "bangkok to koh samui local operators",
+      "bangkok to koh samui round trip cost",
+      "lomprayah vs raja ferry koh samui",
+      "koh samui to bangkok bus ferry return",
+      "surat thani donsak ferry to samui",
+      "bangkok to koh samui train and ferry"
+    ]
+  },
+  "bangkok-to-pattaya-round-trip-cheapest": {
+    seoTitle: "Bangkok to Pattaya: Ekkamai vs Mo Chit Bus Guide",
+    keywords: [
+      "bangkok to pattaya cheapest bus",
+      "ekkamai vs mo chit pattaya bus",
+      "roong reuang coach bangkok pattaya",
+      "bangkok to pattaya round trip cost",
+      "pattaya to bangkok return bus last bus",
+      "suvarnabhumi to pattaya direct bus",
+      "bangkok to pattaya 12go vs counter",
+      "pattaya 10 baht baht bus guide"
+    ]
+  },
+  "hanoi-to-ha-long-bay-round-trip-cheapest": {
+    seoTitle: "Hanoi to Ha Long Bay: Cheapest Bus & Limousine Guide",
+    keywords: [
+      "hanoi to ha long bay cheapest bus",
+      "hanoi to halong bay round trip cost",
+      "hanoi to ha long limousine vs local bus",
+      "my dinh gia lam to bai chay bus",
+      "hanoi to ha long bay vexere 12go",
+      "tuan chau marina bus return to hanoi",
+      "ha long international cruise port transfer",
+      "cheap transfer hanoi to ha long bay"
+    ]
+  },
+  "kuala-lumpur-to-langkawi-round-trip-cheapest": {
+    seoTitle: "KL to Langkawi: Cheapest Bus, Ferry & Flight Guide",
+    keywords: [
+      "kuala lumpur to langkawi cheapest route",
+      "kl to langkawi bus and ferry round trip",
+      "tbs to kuala perlis bus langkawi ferry",
+      "kuala perlis vs kuala kedah ferry",
+      "langkawi ferry line ticket price",
+      "kl to langkawi bus ferry vs flight",
+      "ktm ets arau to langkawi",
+      "langkawi to kuala lumpur return ferry"
+    ]
+  },
   "phuket-secret-beaches-local-guide": {
     seoTitle: "7 Hidden Beaches & Secret Spots in Phuket | Lens & Latitude",
     keywords: [
@@ -1230,6 +1323,68 @@ export const BLOG_SEO_KEYWORDS: Record<string, BlogSeoEnrichment> = {
       "mandatory arrival forms thailand malaysia vietnam",
       "official government travel form portals india",
       "avoid fake visa arrival card websites"
+    ]
+  },
+
+  // Delhi Hub Articles
+  "top-10-places-to-visit-in-delhi": {
+    seoTitle: "Top 10 Places to Visit in Delhi (2026) | Lens & Latitude",
+    keywords: [
+      "top 10 places to visit in delhi",
+      "best places to visit in delhi",
+      "places to visit in delhi in 2 days",
+      "qutub minar akshardham bangla sahib",
+      "delhi sightseeing itinerary",
+      "things to do in new delhi",
+      "india gate humayun tomb lotus temple",
+      "connaught place delhi guide",
+      "red fort and jama masjid old delhi",
+      "delhi travel guide for first timers"
+    ]
+  },
+  "best-food-to-try-in-delhi": {
+    seoTitle: "Best Food to Try in Delhi: Street & Cafes | Lens & Latitude",
+    keywords: [
+      "best food to try in delhi",
+      "famous street food in delhi",
+      "chandni chowk food guide",
+      "connaught place best cafes",
+      "best chole bhature in delhi",
+      "united coffee house connaught place",
+      "karims jama masjid old delhi",
+      "paranthe wali gali delhi",
+      "dolma aunty momos lajpat nagar",
+      "majnu ka tila cafes delhi"
+    ]
+  },
+  "how-to-travel-efficiently-in-delhi": {
+    seoTitle: "How to Travel Efficiently in Delhi (Metro) | Lens & Latitude",
+    keywords: [
+      "how to travel efficiently in delhi",
+      "delhi metro guide for tourists",
+      "delhi airport express line metro",
+      "delhi metro tourist smart card",
+      "best way to travel in delhi",
+      "delhi sightseeing route by metro",
+      "uber ola auto in delhi",
+      "delhi peak traffic hours to avoid",
+      "how to reach qutub minar by metro",
+      "how to reach akshardham by metro"
+    ]
+  },
+  "things-to-be-aware-of-in-delhi": {
+    seoTitle: "Things to Be Aware Of in Delhi (Tips) | Lens & Latitude",
+    keywords: [
+      "things to be aware of in delhi",
+      "delhi travel tips for first timers",
+      "delhi tourist scams to avoid",
+      "is delhi safe for tourists",
+      "akshardham no phone locker rule",
+      "bangla sahib dress code etiquette",
+      "delhi winter smog aqi travel tips",
+      "best time to visit delhi weather",
+      "delhi tourist helpline 1363",
+      "things to know before visiting delhi"
     ]
   }
 };

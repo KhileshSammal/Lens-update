@@ -42,22 +42,22 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
   const visiblePosts = PREVIEW_BY_FILTER[filter];
 
   return (
-    <section id="blog" className="py-16 md:py-32 px-4 sm:px-6 lg:px-8 w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
+    <section id="blog" className="py-12 md:py-32 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
       <motion.div
-        initial={{ y: 20 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8 md:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 md:gap-6"
       >
-        <div>
+        <div className="min-w-0">
           <h2 id="journal-heading" className="text-3xl md:text-4xl font-serif mb-2">
             The Travel Journal
           </h2>
           <p className="text-accent text-xs md:text-sm italic font-ui font-medium">
             Clear travel guides, packing notes, and day-by-day trip plans with reading times.
           </p>
-          <div className="flex flex-wrap items-center gap-2 mt-5" role="tablist" aria-label="Filter journal entries">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mt-4 md:mt-5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter journal entries">
             {[
               { id: "all" as const, label: "Featured Mix" },
               { id: "posts" as const, label: "Blog Posts" },
@@ -71,7 +71,7 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`min-h-[44px] px-4 py-2 text-[11px] uppercase tracking-widest font-ui font-bold border transition-all cursor-pointer rounded-sm ${
+                  className={`min-h-[44px] px-4 py-2 text-[11px] uppercase tracking-widest font-ui font-bold border transition-all cursor-pointer rounded-sm whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-accent text-black border-accent"
                       : "bg-card-bg text-text-dim border-border-main hover:border-accent/40 hover:text-text-main"
@@ -91,13 +91,13 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
           }}
           aria-label="Explore all travel guides and itineraries in the Journal Archive"
           title="Explore All Travel Guides & Itineraries in the Journal Archive"
-          className="min-h-[44px] inline-flex items-center text-text-dim hover:text-accent font-ui font-bold text-xs uppercase tracking-widest border border-border-main hover:border-accent/40 px-5 py-2.5 transition-all w-fit cursor-pointer"
+          className="min-h-[44px] inline-flex items-center justify-center text-text-dim hover:text-accent font-ui font-bold text-xs uppercase tracking-widest border border-border-main hover:border-accent/40 px-5 py-2.5 transition-all w-full sm:w-fit cursor-pointer"
         >
           Explore All Travel Guides
         </a>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-10 md:gap-14 xl:gap-16">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-14 xl:gap-16">
         {visiblePosts.map((post, idx) => {
           const postHref = routeToPath("blog-archive", post.id);
           const isoDate = toIsoDateString(post.date);
@@ -109,12 +109,12 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
 
           return (
             <motion.article
-              key={post.id}
+              key={`${filter}-${post.id}`}
               onClick={() => onSelectPost(post.id)}
-              initial={{ y: 24 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, delay: idx * 0.1, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="group cursor-pointer focus:outline-none"
             >
               <div className="aspect-video overflow-hidden mb-5 rounded-sm bg-card-bg border border-border-main relative">
@@ -187,7 +187,7 @@ export const BlogSection = memo(({ onSelectPost }: BlogSectionProps) => {
                 }}
                 aria-label={`Read ${isItinerary ? "travel itinerary" : post.tag + " guide"} (${readLabel}): ${post.title}`}
                 title={`Read ${post.title} (${readLabel})`}
-                className="text-[10px] uppercase tracking-widest font-bold border-b-2 border-border-main pb-1 group-hover:text-accent group-hover:border-accent inline-flex items-center gap-2 font-ui transition-all"
+                className="min-h-[40px] text-[11px] sm:text-[10px] uppercase tracking-widest font-bold border-b-2 border-border-main pb-1 group-hover:text-accent group-hover:border-accent inline-flex items-center gap-2 font-ui transition-all"
               >
                 Read {isItinerary ? "Itinerary" : `${post.tag} Guide`}
                 <span className="sr-only">: {post.title}</span>

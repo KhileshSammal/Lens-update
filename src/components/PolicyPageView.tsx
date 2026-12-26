@@ -97,8 +97,8 @@ export const PolicyPageView = memo(({ policyType, onNavigate }: PolicyPageViewPr
   }, [policyType]);
 
   return (
-    <div className="min-h-screen bg-bg text-text-main font-sans pt-24 pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-bg text-text-main font-sans pt-24 pb-20">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumbs" className="flex items-center gap-2 text-xs text-text-dim mb-8 font-ui">

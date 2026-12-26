@@ -68,11 +68,11 @@ const ExpeditionHub = ({ cartItems = [], onAddToCart, onOpenCheckout }: Expediti
 
       {/* Main Section Title & Editorial Subtitle */}
       <motion.div
-        initial={{ y: 20 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 mb-8 md:mb-14"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-8 md:mb-14"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10">
           <div>

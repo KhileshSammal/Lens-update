@@ -26,7 +26,7 @@ import { SocialShareButtons } from "./SocialShareButtons";
 import { TripCopyBanner } from "./TripCopyBanner";
 import { TripUtilityBar } from "./TripUtilityBar";
 import { DestinationBlogLinkCard } from "./DestinationBlogLinkCard";
-import { formatInlineText } from "../utils/formatText";
+import { formatInlineText, renderFormattedPointers } from "../utils/formatText";
 
 /** Fixed conversion rate specified for this expedition: 1 THB = ₹2.78 INR */
 const THB_TO_INR_RATE = 2.78;
@@ -485,13 +485,13 @@ const EXPENSE_SUMMARY_ROWS: ExpenseCategory[] = [
   },
   {
     category: "Hotels & Stays (7 Nights)",
-    note: "[Royal River](https://www.google.com/maps/search/?api=1&query=The+Royal+River+Hotel+Bangkok) (₹7,700) + [Thai Garden Hill](https://www.google.com/maps/search/?api=1&query=Koh+Chang+Thai+Garden+Hill+Resort) (₹8,350) + [XQ Pattaya](https://www.google.com/maps/search/?api=1&query=XQ+Pattaya+Hotel) (₹3,570) + [Silom Heritage](https://www.google.com/maps/search/?api=1&query=Silom+Heritage+Hotel+Bangkok) (₹2,730)",
+    note: "[Royal River](https://www.google.com/maps/search/?api=1&query=The+Royal+River+Hotel+Bangkok) (₹7,700) • [Thai Garden Hill](https://www.google.com/maps/search/?api=1&query=Koh+Chang+Thai+Garden+Hill+Resort) (₹8,350) • [XQ Pattaya](https://www.google.com/maps/search/?api=1&query=XQ+Pattaya+Hotel) (₹3,570) • [Silom Heritage](https://www.google.com/maps/search/?api=1&query=Silom+Heritage+Hotel+Bangkok) (₹2,730)",
     amountInr: TOTAL_STAYS_INR,
     icon: Building,
   },
   {
     category: "Intercity Transfers & Ferry",
-    note: "[12Go](https://12go.asia/) Van+Ferry (₹5,200) + Tuk-Tuk (₹167) + Koh Chang→Pattaya (₹4,170) + Pattaya→BKK (₹801)",
+    note: "[12Go](https://12go.asia/) Van+Ferry (₹5,200) • Tuk-Tuk (₹167) • Koh Chang→Pattaya (₹4,170) • Pattaya→BKK (₹801)",
     amountInr: TOTAL_TRANSFERS_INR,
     icon: Bus,
   },
@@ -503,7 +503,7 @@ const EXPENSE_SUMMARY_ROWS: ExpenseCategory[] = [
   },
   {
     category: "Activities & Scooty Rental",
-    note: "Massage (₹1,668) + Day 1 & 3 Scooty (₹1,112) + 3/4 Island Snorkeling (₹4,170)",
+    note: "Massage (₹1,668) • Day 1 & 3 Scooty (₹1,112) • 3/4 Island Snorkeling (₹4,170)",
     amountInr: TOTAL_ACTIVITIES_INR,
     icon: Waves,
   },
@@ -563,7 +563,7 @@ export const ThailandDec2026ExpeditionView = memo(
 
     return (
       <div className="min-h-screen bg-bg text-text-main relative overflow-hidden font-sans selection:bg-accent selection:text-black pt-24 pb-32 transition-colors duration-300">
-        <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
           {/* Navigation Back Header */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -573,7 +573,7 @@ export const ThailandDec2026ExpeditionView = memo(
             <button
               type="button"
               onClick={onBackToHome}
-              className="inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
             >
               <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
               Back to Journeys
@@ -594,7 +594,9 @@ export const ThailandDec2026ExpeditionView = memo(
               alt="Tropical island bay and crystal waters along the Thailand coastal route"
               title="Thailand Dec 2026 Expedition — Bangkok, Koh Chang & Pattaya"
               className="w-full h-full object-cover brightness-[0.7]"
-              decoding="async"
+              loading="eager"
+          decoding="async"
+          fetchPriority="high"
               referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none" />
@@ -798,26 +800,30 @@ export const ThailandDec2026ExpeditionView = memo(
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 rounded-2xl bg-bg border border-border-main flex items-start gap-3">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-bg border border-border-main flex items-start gap-3 min-w-0">
                     <Clock size={16} className="text-accent shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[10px] uppercase tracking-wider text-text-dim font-ui font-bold block">
                         Transit &amp; Logistics
                       </span>
-                      <p className="text-xs text-text-main font-mono mt-1 leading-relaxed">
-                        {formatInlineText(activeDay.transferNote)}
-                      </p>
+                      <div className="text-xs sm:text-[13px] text-text-main font-mono mt-1.5 leading-relaxed break-words">
+                        {renderFormattedPointers(activeDay.transferNote, {
+                          listClassName: "space-y-1.5",
+                        })}
+                      </div>
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-bg border border-border-main flex items-start gap-3">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-bg border border-border-main flex items-start gap-3 min-w-0">
                     <UtensilsCrossed size={16} className="text-accent shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[10px] uppercase tracking-wider text-text-dim font-ui font-bold block">
                         Planned Food Stop
                       </span>
-                      <p className="text-xs text-text-main font-sans mt-1 leading-relaxed">
-                        {formatInlineText(activeDay.foodNote)}
-                      </p>
+                      <div className="text-xs sm:text-[13px] text-text-main font-sans mt-1.5 leading-relaxed break-words">
+                        {renderFormattedPointers(activeDay.foodNote, {
+                          listClassName: "space-y-1.5",
+                        })}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -957,22 +963,16 @@ export const ThailandDec2026ExpeditionView = memo(
                 </h2>
               </div>
 
-              <div className="bg-card-bg border border-border-main rounded-2xl px-5 py-3 flex items-center gap-3">
-                <Receipt size={18} className="text-accent shrink-0" />
-                <div className="text-xs font-mono">
-                  <span className="text-text-dim block">Dec 15 Return Flights</span>
-                  <span className="text-text-main font-bold">
-                    7:00 AM BKK → CCU |{" "}
-                    <a
-                      href="https://www.airindia.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline"
-                    >
-                      Air India
-                    </a>{" "}
-                    BKK → Delhi
-                  </span>
+              <div className="bg-card-bg border border-border-main rounded-2xl px-5 py-3 flex items-start gap-3 w-full md:w-auto">
+                <Receipt size={18} className="text-accent shrink-0 mt-0.5" />
+                <div className="text-xs font-mono min-w-0 flex-1">
+                  <span className="text-text-dim block mb-1">Dec 15 Return Flights</span>
+                  <div className="text-text-main font-bold">
+                    {renderFormattedPointers(
+                      "7:00 AM BKK → CCU | [Air India](https://www.airindia.com/) BKK → Delhi",
+                      { listClassName: "space-y-1" }
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1009,9 +1009,9 @@ export const ThailandDec2026ExpeditionView = memo(
                           item.label
                         )}
                       </h3>
-                      <p className="text-xs text-text-dim leading-relaxed mb-3">
-                        {formatInlineText(item.detail)}
-                      </p>
+                      <div className="text-xs text-text-dim leading-relaxed mb-3 break-words">
+                        {renderFormattedPointers(item.detail, { listClassName: "space-y-1.5" })}
+                      </div>
                       <p className="text-[11px] font-mono text-text-dim mb-3">
                         {item.perPersonLabel}
                       </p>
@@ -1063,9 +1063,9 @@ export const ThailandDec2026ExpeditionView = memo(
                             <h3 className="text-sm font-serif font-bold text-text-main">
                               {row.category}
                             </h3>
-                            <p className="text-xs text-text-dim font-sans leading-relaxed">
-                              {formatInlineText(row.note)}
-                            </p>
+                            <div className="text-xs text-text-dim font-sans leading-relaxed mt-1 break-words">
+                              {renderFormattedPointers(row.note, { listClassName: "space-y-1.5" })}
+                            </div>
                           </div>
                         </div>
                         <span className="text-sm md:text-base font-mono font-bold text-accent whitespace-nowrap shrink-0">
@@ -1215,7 +1215,7 @@ export const ThailandDec2026ExpeditionView = memo(
             <button
               type="button"
               onClick={onBackToHome}
-              className="inline-flex items-center gap-2 border border-border-main hover:border-accent hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest text-text-main transition-all cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 border border-border-main hover:border-accent hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest text-text-main transition-all cursor-pointer"
             >
               <ArrowLeft size={14} /> Back to Journeys
             </button>

@@ -120,7 +120,7 @@ export const SocialShareButtons = memo(({
 
   if (variant === "minimal") {
     return (
-      <div className={`flex items-center gap-2 ${className}`}>
+      <div className={`flex flex-wrap items-center gap-2 ${className}`}>
         <span className="text-[10px] uppercase font-bold tracking-widest text-text-dim font-ui mr-1">
           Share:
         </span>
@@ -129,11 +129,11 @@ export const SocialShareButtons = memo(({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="p-2 rounded-full bg-card-bg border border-border-main hover:border-accent hover:text-accent text-text-main transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-full bg-card-bg border border-border-main hover:border-accent hover:text-accent text-text-main transition-colors cursor-pointer"
             aria-label="Share via device share sheet"
             title="Native Share"
           >
-            <Share2 size={13} />
+            <Share2 size={14} />
           </button>
         )}
 
@@ -141,7 +141,7 @@ export const SocialShareButtons = memo(({
           href={twitterShareUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-2 rounded-full bg-card-bg border border-border-main hover:border-amber-400 hover:text-amber-400 text-text-main transition-colors"
+          className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-full bg-card-bg border border-border-main hover:border-amber-400 hover:text-amber-400 text-text-main transition-colors"
           aria-label={`Share "${title}" on X (Twitter)`}
           title={`Share "${title}" on X (Twitter)`}
         >
@@ -153,7 +153,7 @@ export const SocialShareButtons = memo(({
           href={whatsappShareUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-2 rounded-full bg-card-bg border border-border-main hover:border-emerald-500 hover:text-emerald-500 text-text-main transition-colors"
+          className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-full bg-card-bg border border-border-main hover:border-emerald-500 hover:text-emerald-500 text-text-main transition-colors"
           aria-label={`Share "${title}" on WhatsApp`}
           title={`Share "${title}" on WhatsApp`}
         >
@@ -166,7 +166,7 @@ export const SocialShareButtons = memo(({
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleInstagramClick}
-          className="p-2 rounded-full bg-card-bg border border-border-main hover:border-pink-500 hover:text-pink-500 text-text-main transition-colors cursor-pointer"
+          className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-full bg-card-bg border border-border-main hover:border-pink-500 hover:text-pink-500 text-text-main transition-colors cursor-pointer"
           aria-label="Copy link and open Instagram"
           title="Share on Instagram"
         >
@@ -176,7 +176,7 @@ export const SocialShareButtons = memo(({
         <button
           type="button"
           onClick={handleCopy}
-          className="p-2 rounded-full bg-card-bg border border-border-main hover:border-accent hover:text-accent text-text-main transition-colors cursor-pointer"
+          className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-full bg-card-bg border border-border-main hover:border-accent hover:text-accent text-text-main transition-colors cursor-pointer"
           aria-label="Copy link to clipboard"
           title="Copy Link"
         >

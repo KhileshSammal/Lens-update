@@ -13,6 +13,7 @@ export type AppView =
   | "disclaimer"
   | "shipping-policy"
   | "return-policy"
+  | "faq"
   | "thailand-diaries"
   | "thailand-2026-expedition"
   | "malaysia-expedition"
@@ -20,6 +21,7 @@ export type AppView =
   | "kerala-expedition"
   | "patal-bhuvaneshwar-expedition"
   | "rishikesh-expedition"
+  | "delhi-expedition"
   | "goa-expedition"
   | "vietnam-expedition"
   | "mulki-expedition"
@@ -72,6 +74,7 @@ export const INDIA_EXPEDITION_KEYS = new Set<string>([
   "kerala-expedition",
   "patal-bhuvaneshwar-expedition",
   "rishikesh-expedition",
+  "delhi-expedition",
   "goa-expedition",
   "mulki-expedition",
   "andaman-expedition",
@@ -85,7 +88,7 @@ export const ASIA_EXPEDITION_KEYS = new Set<string>([
   "nepal-expedition",
 ]);
 const BRAND_SUFFIX = " | Lens & Latitude";
-export const SITE_TODAY_ISO = "2026-12-18";
+export const SITE_TODAY_ISO = "2026-12-26";
 const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const NOINDEX_ROBOTS = "noindex, nofollow";
 
@@ -134,6 +137,34 @@ export const HOME_FAQS = [
   {
     q: "Collaboration requests?",
     a: "Yes, Lens & Latitude welcomes tourism boards, boutique stays, outdoor brands, and camera makers for real story work. Partners can write to khileshsammal.business@gmail.com or open the Contact page to plan a trip campaign. Every joint project keeps honest storytelling and clear reader value at its core."
+  },
+  {
+    q: "How should I handle currency exchange and payments abroad?",
+    a: "Avoid airport exchange counters for large sums since their rates carry the widest markup. Carry a small amount of local cash for first transfers, exchange the rest at reputed city counters (like SuperRich in Bangkok or gold shops in Vietnam), and keep a zero-forex debit or credit card as backup. Always choose to pay in the local currency rather than INR when a card terminal offers conversion, and carry small notes for street food, buses, and tuk-tuks."
+  },
+  {
+    q: "What visa and entry rules should I check before flying?",
+    a: "Entry rules vary by destination and change often, so always verify official government portals before booking. Make sure your passport has at least 6 months of validity and 2 blank pages, keep a confirmed return or onward ticket, and carry proof of accommodation and funds. For Southeast Asia, remember required digital arrival forms—such as the Thailand Digital Arrival Card (TDAC) and Malaysia Digital Arrival Card (MDAC)—and apply for Vietnam e-Visas at least 7–10 working days before departure."
+  },
+  {
+    q: "Should I buy a local SIM or an eSIM before landing?",
+    a: "If your phone supports eSIM, installing a regional data plan before you fly lets you land with maps, ride-hailing apps, and hotel pins working right away. For heavier daily data or local phone numbers, buying a tourist SIM inside the city (or at official airport kiosks) is usually cheaper. Keep your home SIM active only for incoming bank OTPs with data roaming switched off."
+  },
+  {
+    q: "Do I need travel insurance and medical coverage for Asia trips?",
+    a: "Yes—always carry travel insurance that covers emergency medical care, hospital evacuation, flight delays, and baggage loss. If you plan to rent a scooter, hike at altitude, or snorkel offshore, verify that those activities are explicitly covered and carry a valid driving license plus an International Driving Permit (IDP) for scooters. Save offline PDF copies of your policy, passport, and visas on your phone and in cloud email."
+  },
+  {
+    q: "What photography gear and drone rules should travellers follow?",
+    a: "Pack camera bodies, drones, and lithium batteries in your cabin bag—airlines prohibit loose power banks and spare batteries in checked luggage. Power banks over 100Wh (roughly 27,000mAh) typically need airline approval, and many heritage temples, museums, and indoor sites ban tripods, flash, or drones. Always ask permission before photographing locals up close, dress modestly in sacred spaces, and register drones ahead of time where countries require permits (Thailand, Vietnam, and Malaysia all enforce strict drone rules)."
+  },
+  {
+    q: "How do I back up photos and protect gear on rainy or coastal trips?",
+    a: "Carry a lightweight dry bag or zip-lock pouch for phone and camera protection during boat transfers, ferry crossings, and monsoon downpours. Back up photos every night to cloud storage over hotel Wi-Fi or onto a small SSD/OTG drive so a lost phone never wipes a whole trip. Bring a universal travel adapter, a compact 10,000–20,000mAh power bank, and a microfiber cloth for sea spray and lens fog."
+  },
+  {
+    q: "How do I pack under 7kg for budget flights?",
+    a: "Low-cost carriers across India and Southeast Asia weigh carry-on bags strictly at the gate, so aim for a 30–40L soft backpack rather than a heavy hard-shell trolley. Pack 4–5 quick-dry tops, 2 lightweight bottoms, one versatile jacket or rain shell, and wear your bulkiest shoes on the flight. Keep toiletries under 100ml in a clear zip bag and skip extra gadgets you will not use every day."
   }
 ];
 
@@ -284,6 +315,8 @@ export const DESTINATION_SLUGS: Record<string, AppView> = {
   "patal-bhuvneswar": "patal-bhuvaneshwar-expedition",
   "rishikesh": "rishikesh-expedition",
   "rishikesh-expedition": "rishikesh-expedition",
+  "delhi": "delhi-expedition",
+  "delhi-expedition": "delhi-expedition",
   "goa": "goa-expedition",
   "goa-expedition": "goa-expedition",
   "vietnam": "vietnam-expedition",
@@ -309,6 +342,7 @@ export const REVERSE_DESTINATION_SLUGS: Record<AppView, string> = {
   "disclaimer": "disclaimer",
   "shipping-policy": "shipping-policy",
   "return-policy": "return-policy",
+  "faq": "faq",
   "bio": "bio",
   "portfolio": "portfolio",
   "destinations": "destinations",
@@ -319,6 +353,7 @@ export const REVERSE_DESTINATION_SLUGS: Record<AppView, string> = {
   "kerala-expedition": "destination/kerala",
   "patal-bhuvaneshwar-expedition": "destination/patal-bhuvaneshwar",
   "rishikesh-expedition": "destination/rishikesh",
+  "delhi-expedition": "destination/delhi",
   "goa-expedition": "destination/goa",
   "vietnam-expedition": "destination/vietnam",
   "mulki-expedition": "destination/mulki",
@@ -469,6 +504,23 @@ export const DESTINATION_SEO_DATA: Record<string, DestinationSeoEntry> = {
       { q: "Where can you watch evening Ganga Aarti in Rishikesh?", a: "Evening Ganga Aarti is attended at Triveni Ghat on Day 1 after an afternoon Mansa Devi stopover in Haridwar." }
     ]
   },
+  "delhi-expedition": {
+    title: "Delhi Heritage & Food Trail Guide | Lens & Latitude",
+    heading: "Delhi Heritage & Food Trail — Akshardham, Qutub Minar & CP",
+    description: "2–3 day Metro-friendly Delhi itinerary covering Swaminarayan Akshardham, Qutub Minar, Gurudwara Bangla Sahib, Connaught Place cafes, Humayun's Tomb, and Chandni Chowk.",
+    image: `${DOMAIN}/assets/aistudio/delhi_akshardham.jpg`,
+    keywords: ["delhi itinerary 2 days", "places to visit in delhi", "akshardham qutub minar bangla sahib", "connaught place cafes delhi", "delhi street food and metro guide"],
+    duration: "P3D",
+    budgetInr: "8500",
+    routeSummary: "Gurudwara Bangla Sahib → Connaught Place → Qutub Minar → Humayun's Tomb → Akshardham → Chandni Chowk & India Gate",
+    highlights: ["Swaminarayan Akshardham Temple", "Qutub Minar & Humayun's Tomb", "Gurudwara Bangla Sahib", "Connaught Place & United Coffee House"],
+    geo: { countryCode: "IN", region: "IN-DL", placename: "New Delhi, India", latitude: 28.6139, longitude: 77.2090 },
+    faqs: [
+      { q: "What are the top stops on the Delhi Heritage & Food Trail?", a: "The route covers Gurudwara Bangla Sahib, Connaught Place (United Coffee House & Wenger's Deli), Qutub Minar, Humayun's Tomb, Lodhi Garden, Swaminarayan Akshardham Temple, Red Fort, Jama Masjid, Chandni Chowk, and India Gate." },
+      { q: "What is the easiest way to travel between Delhi landmarks?", a: "Use the Delhi Metro (Yellow, Blue, Violet, and Airport Express lines) for long hops and short e-rickshaws or Uber autos for the last kilometer." },
+      { q: "Which Delhi attractions close on Mondays?", a: "Red Fort, Lotus Temple, and Swaminarayan Akshardham Temple stay closed on Mondays; keep Mondays for Bangla Sahib, Connaught Place, Lodhi Garden, and India Gate." }
+    ]
+  },
   "goa-expedition": {
     title: "Jagannath Puri & Goa Circuit 2024 | Lens & Latitude",
     heading: "Jagannath Puri to Sea 2024 — Odisha & Goa Dual-Coast Loop",
@@ -594,6 +646,8 @@ const KNOWN_STATIC_PATHS = new Set([
   "/portfolio",
   "/gallery",
   "/blog",
+  "/faq",
+  "/faqs",
   "/destinations",
   "/expeditions",
   "/trips",
@@ -706,6 +760,10 @@ export function parseCurrentRoute(pathname: string, hash: string = ""): RouteSta
     return { view: "return-policy", activeBlogPostId: null };
   }
 
+  if (cleanPath === "/faq" || cleanPath === "/faqs") {
+    return { view: "faq", activeBlogPostId: null };
+  }
+
   if (cleanPath === "/shop") {
     return { view: "shop", activeBlogPostId: null };
   }
@@ -799,6 +857,7 @@ export function routeToPath(view: AppView, activeBlogPostId: string | null): str
   if (view === "disclaimer") return "/disclaimer";
   if (view === "shipping-policy") return "/shipping-policy";
   if (view === "return-policy") return "/return-policy";
+  if (view === "faq") return "/faq";
   if (view === "bio") return "/bio";
   if (view === "portfolio") return "/portfolio";
   if (view === "destinations") return "/destinations";
@@ -891,6 +950,19 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
       "addressRegion": "Uttarakhand",
       "addressCountry": "IN"
     },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.2183,
+      "longitude": 79.5130
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Haldwani" },
+      { "@type": "State", "name": "Uttarakhand" },
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "Thailand" },
+      { "@type": "Country", "name": "Vietnam" },
+      { "@type": "Country", "name": "Malaysia" }
+    ],
     "logo": {
       "@type": "ImageObject",
       "@id": `${DOMAIN}/#logo`,
@@ -971,7 +1043,7 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
           "inLanguage": "en-US",
           "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": ["h1", "h2", "#about p", "#faq"]
+            "cssSelector": ["h1", "h2", "#about p"]
           }
         },
         {
@@ -980,20 +1052,6 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` }
           ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": `${DOMAIN}/#faq`,
-          "url": `${DOMAIN}/#faq`,
-          "inLanguage": "en-US",
-          "mainEntity": HOME_FAQS.map((faq) => ({
-            "@type": "Question",
-            "name": faq.q,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.a
-            }
-          }))
         }
       ]
     };
@@ -1218,6 +1276,44 @@ export function getSeoMetadata(pathnameOrView: string | AppView, activeBlogPostI
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
             { "@type": "ListItem", "position": 2, "name": "Return Policy", "item": `${DOMAIN}/return-policy` }
+          ]
+        }
+      ]
+    };
+  } else if (view === "faq") {
+    title = "Frequently Asked Questions | Lens & Latitude";
+    description = "Plain answers on currency exchange, visa requirements, digital arrival cards, photography gear rules, drones, packing, and trip planning.";
+    heading = "Frequently Asked Questions";
+    summary = description;
+    keywords = ["travel faq", "currency exchange tips", "visa requirements india", "photography gear rules", "drone rules southeast asia", "7kg packing tips"];
+    schemaData = {
+      "@context": "https://schema.org",
+      "@graph": [
+        orgSchema,
+        {
+          "@type": "FAQPage",
+          "@id": `${DOMAIN}/faq#faq`,
+          "url": `${DOMAIN}/faq`,
+          "name": "Lens & Latitude — Frequently Asked Questions",
+          "description": description,
+          "inLanguage": "en-US",
+          "isPartOf": { "@id": `${DOMAIN}/#website` },
+          "publisher": { "@id": `${DOMAIN}/#organization` },
+          "mainEntity": HOME_FAQS.map((faq) => ({
+            "@type": "Question",
+            "name": faq.q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.a
+            }
+          }))
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${DOMAIN}/faq#breadcrumb`,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+            { "@type": "ListItem", "position": 2, "name": "FAQs", "item": `${DOMAIN}/faq` }
           ]
         }
       ]

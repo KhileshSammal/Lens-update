@@ -48,14 +48,14 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5 }}
-          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all"
+          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-5 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all min-w-0"
         >
-          <div>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/80">
-              <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+              <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
                 <Utensils size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
                   Top foods to try
                 </h3>
@@ -65,18 +65,17 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-col gap-2.5">
               {resources.topFoods.map((food, idx) => (
-                <div 
+                <div
                   key={idx}
-                  className="w-full sm:w-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-900/90 border border-zinc-700/60 hover:border-amber-400/50 transition-all"
+                  className="w-full flex flex-col gap-1 px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700/60 hover:border-amber-400/50 transition-all min-w-0"
                 >
-                  <span className="text-amber-400 font-semibold font-ui text-xs sm:text-sm shrink-0">
-                    {food.name}
+                  <span className="text-amber-400 font-semibold font-ui text-[13px] sm:text-sm leading-snug break-words">
+                    {formatInlineText(food.name)}
                   </span>
-                  <span className="text-zinc-500 font-light text-xs">•</span>
-                  <span className="text-zinc-300 font-sans text-xs sm:text-sm font-light">
-                    {food.desc}
+                  <span className="text-zinc-300 font-sans text-[13px] sm:text-sm font-light leading-relaxed break-words">
+                    {formatInlineText(food.desc)}
                   </span>
                 </div>
               ))}
@@ -90,14 +89,14 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all"
+          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-5 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all min-w-0"
         >
-          <div>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/80">
-              <div className="w-9 h-9 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+              <div className="w-9 h-9 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
                 <CheckCircle2 size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
                   Planning checklist
                 </h3>
@@ -109,11 +108,11 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
 
             <div className="space-y-4">
               {resources.planningChecklist.map((step, idx) => (
-                <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm leading-relaxed">
+                <div key={idx} className="flex items-start gap-3 text-[13px] sm:text-sm leading-relaxed min-w-0">
                   <span className="mt-0.5 text-emerald-400 shrink-0">
                     <Check size={16} strokeWidth={2.5} />
                   </span>
-                  <div className="font-sans text-zinc-300">
+                  <div className="font-sans text-zinc-300 min-w-0 break-words">
                     <strong className="text-zinc-100 font-semibold font-ui">{step.timeframe}</strong> — {formatInlineText(step.action)}
                   </div>
                 </div>
@@ -128,14 +127,14 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all"
+          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-5 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all min-w-0"
         >
-          <div>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/80">
-              <div className="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+              <div className="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0">
                 <Luggage size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
                   Packing checklist
                 </h3>
@@ -147,11 +146,11 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
 
             <div className="divide-y divide-zinc-800/70 space-y-3 pt-1">
               {resources.packingChecklist.map((cat, idx) => (
-                <div key={idx} className="pt-3 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
-                  <div className="sm:col-span-4 font-ui font-semibold text-xs text-zinc-200 uppercase tracking-wider">
+                <div key={idx} className="pt-3 first:pt-0 flex flex-col gap-1 min-w-0">
+                  <div className="font-ui font-semibold text-[11px] sm:text-xs text-zinc-200 uppercase tracking-wider break-words">
                     {cat.category}
                   </div>
-                  <div className="sm:col-span-8 font-sans font-light text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  <div className="font-sans font-light text-[13px] sm:text-sm text-zinc-300 leading-relaxed min-w-0 break-words">
                     {formatInlineText(cat.items)}
                   </div>
                 </div>
@@ -166,14 +165,14 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all"
+          className="bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-5 sm:p-8 shadow-xl flex flex-col justify-between hover:border-amber-400/30 transition-all min-w-0"
         >
-          <div>
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/80">
-              <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+              <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
                 <Globe size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
                   Cultural etiquette
                 </h3>
@@ -185,9 +184,9 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
 
             <ul className="space-y-3.5">
               {resources.culturalEtiquette.map((rule, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm leading-relaxed text-zinc-300 font-sans">
+                <li key={idx} className="flex items-start gap-3 text-[13px] sm:text-sm leading-relaxed text-zinc-300 font-sans min-w-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
-                  <span>{formatInlineText(rule)}</span>
+                  <span className="min-w-0 break-words">{formatInlineText(rule)}</span>
                 </li>
               ))}
             </ul>
@@ -200,13 +199,13 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="lg:col-span-2 bg-gradient-to-br from-zinc-950 via-zinc-900/60 to-zinc-950 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-xl hover:border-amber-400/30 transition-all"
+          className="lg:col-span-2 bg-gradient-to-br from-zinc-950 via-zinc-900/60 to-zinc-950 border border-zinc-800/90 rounded-2xl p-5 sm:p-8 shadow-xl hover:border-amber-400/30 transition-all min-w-0"
         >
-          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/80">
-            <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+          <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+            <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
               <Lightbulb size={18} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
                 Practical travel tips
               </h3>
@@ -216,16 +215,16 @@ export const PremiumTravelResourcesSection = memo(({ resources, locationName }: 
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
             {resources.practicalTips.map((tip, idx) => (
               <div 
                 key={idx}
-                className="bg-zinc-900/40 border border-zinc-800/60 rounded-xl p-4 sm:p-5 flex items-start gap-3"
+                className="bg-zinc-900/40 border border-zinc-800/60 rounded-xl p-4 sm:p-5 flex items-start gap-3 min-w-0"
               >
                 <div className="w-6 h-6 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5">
                   {idx + 1}
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-zinc-300 font-sans leading-relaxed min-w-0 break-words">
                   {formatInlineText(tip)}
                 </p>
               </div>

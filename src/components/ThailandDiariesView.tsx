@@ -25,7 +25,7 @@ import { SocialShareButtons } from "./SocialShareButtons";
 import { TripCopyBanner } from "./TripCopyBanner";
 import { TripUtilityBar } from "./TripUtilityBar";
 import { DestinationBlogLinkCard } from "./DestinationBlogLinkCard";
-import { formatInlineText } from "../utils/formatText";
+import { formatInlineText, renderFormattedPointers } from "../utils/formatText";
 
 interface DayItinerary {
   day: number;
@@ -101,7 +101,7 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
 
   return (
     <div className="min-h-screen bg-bg text-text-main relative overflow-hidden font-sans selection:bg-amber-400 selection:text-black pt-24 pb-32 transition-colors duration-300">
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         
         {/* Navigation back Header */}
         <motion.div 
@@ -111,7 +111,7 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
         >
           <button 
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             Back to Journeys
@@ -129,7 +129,9 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
             alt="Emerald waters and towering limestone sea cliffs in Phuket, Thailand" 
             title="Phang Nga Bay Limestone Cliffs & Andaman Sea — Phuket Expedition"
             className="w-full h-full object-cover brightness-[0.75]"
-            decoding="async"
+            loading="eager"
+          decoding="async"
+          fetchPriority="high"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none" />
@@ -143,7 +145,7 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
               <div className="h-[1px] w-8 bg-amber-400/60"></div>
             </div>
 
-            <h1 className="text-5xl md:text-8xl font-bold font-serif text-white tracking-tight leading-none mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-8xl font-bold font-serif text-white tracking-tight leading-tight md:leading-none mb-5 md:mb-6">
               Phuket <br/> <span className="text-amber-200 font-normal italic">Expedition</span>
             </h1>
 
@@ -375,9 +377,9 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
                               {l.cost}
                             </span>
                           </div>
-                          <p className="text-xs text-text-dim font-medium italic">
-                            {formatInlineText(l.sub)}
-                          </p>
+                          <div className="text-xs text-text-dim font-medium italic leading-relaxed min-w-0 break-words">
+                            {renderFormattedPointers(l.sub, { listClassName: "space-y-1.5" })}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -495,7 +497,7 @@ export const ThailandDiariesView = memo(({ onBackToHome, onOpenBlog }: ThailandD
         <div className="mt-16 pt-8 border-t border-border-main flex flex-col sm:flex-row justify-between items-center gap-6">
           <button 
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 border border-border-main text-text-main hover:border-amber-400 hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest transition-all cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 border border-border-main text-text-main hover:border-amber-400 hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest transition-all cursor-pointer"
           >
             <ArrowLeft size={14} /> Back to Journeys
           </button>

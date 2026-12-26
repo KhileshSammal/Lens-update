@@ -146,7 +146,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[105] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[105] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
         >
           <motion.div
             role="dialog"
@@ -158,7 +158,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             className={`w-full ${
               activeTab === "analytics" ? "max-w-5xl" : "max-w-3xl"
-            } max-h-[90vh] bg-card-bg border border-border-main rounded-2xl shadow-2xl overflow-hidden flex flex-col text-text-main transition-[max-width] duration-200`}
+            } max-h-[92dvh] sm:max-h-[90vh] bg-card-bg border border-border-main rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col text-text-main pb-[env(safe-area-inset-bottom)] sm:pb-0 transition-[max-width] duration-200`}
           >
             {/* Header */}
             <div className="p-5 sm:p-6 border-b border-border-main flex items-center justify-between gap-4">
@@ -186,7 +186,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close database and account modal"
-                className="w-10 h-10 rounded-lg border border-border-main flex items-center justify-center text-text-dim hover:text-text-main hover:border-accent transition-colors cursor-pointer shrink-0"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg border border-border-main flex items-center justify-center text-text-dim hover:text-text-main hover:border-accent transition-colors cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
@@ -283,7 +283,9 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                           alt={user.displayName || "Explorer avatar"}
                           className="w-11 h-11 rounded-full object-cover border border-accent/40 shrink-0"
                           referrerPolicy="no-referrer"
-                        />
+                    loading="lazy"
+                    decoding="async"
+                  />
                       ) : (
                         <div className="w-11 h-11 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-serif font-bold shrink-0">
                           {(user.displayName || "E").slice(0, 1).toUpperCase()}
@@ -316,7 +318,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                   </div>
 
                   {/* Tabs */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1">
                     {[
                       { id: "saved" as const, label: `Saved Routes (${savedRoutes.length})`, icon: Bookmark },
                       { id: "inquiries" as const, label: `Inquiries (${inquiries.length})`, icon: Mail },
@@ -332,7 +334,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                         key={t.id}
                         type="button"
                         onClick={() => setActiveTab(t.id)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-ui font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                        className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-ui font-bold uppercase tracking-wider border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           activeTab === t.id
                             ? "bg-accent text-black border-accent"
                             : "bg-bg border-border-main text-text-dim hover:text-text-main hover:border-accent/40"

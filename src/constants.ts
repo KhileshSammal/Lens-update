@@ -49,6 +49,7 @@ export const TRIPS = [
   { id: 2, category: "international", title: "The Malaysia Expedition - 2025", subtitle: "Kuala Lumpur & Langkawi (Jul 2025)", img: "https://images.unsplash.com/photo-1580496297468-1e05179cfd81?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/malaysia" },
   { id: 3, category: "india", title: "Amritsar Grace - 2025", subtitle: "Punjab Heritage Trail", img: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/amritsar" },
   { id: 6, category: "india", title: "Rishikesh - 2025", subtitle: "Uttarakhand & Mussoorie", img: "https://images.unsplash.com/photo-1716573260891-23ad993e8833?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/rishikesh" },
+  { id: 15, category: "india", title: "Delhi Heritage & Food Trail - 2025", subtitle: "Akshardham, Qutub Minar, Bangla Sahib & CP", img: "/assets/aistudio/delhi_akshardham.jpg", link: "/destination/delhi" },
   { id: 5, category: "india", title: "Patal Bhuvaneshwar - 2025", subtitle: "Uttarakhand Cave Loop", img: "https://images.unsplash.com/photo-1714744715493-ad89b7ff503e?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/patal-bhuvaneshwar" },
   { id: 9, category: "india", title: "Nainital Heights - 2025", subtitle: "Kumaon Lakes Circuit", img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/blog/nainital-heights-2025" },
   { id: 1, category: "international", title: "Thailand Diaries - 2025", subtitle: "Phuket & Phi Phi (Apr 2025)", img: "https://images.unsplash.com/photo-1681459878397-14dc6d270fe4?auto=format&fit=crop&w=600&q=80&fm=webp", link: "/destination/thailand" },
@@ -77,6 +78,7 @@ export const TRIP_ID_TO_VIEW_MAP: Record<number, string> = {
   12: "philippines-expedition",
   13: "nepal-expedition",
   14: "thailand-2026-expedition",
+  15: "delhi-expedition",
 };
 
 /**
@@ -172,6 +174,41 @@ export const FAQS = [
     category: "Copyright & Collaborations",
     q: "Collaboration requests?", 
     a: "Yes, Lens & Latitude welcomes tourism boards, boutique stays, outdoor brands, and camera makers for real story work. Partners can write to khileshsammal.business@gmail.com or open the Contact page to plan a trip campaign. Every joint project keeps honest storytelling and clear reader value at its core." 
+  },
+  { 
+    category: "Travel Preparation",
+    q: "How should I handle currency exchange and payments abroad?", 
+    a: "Avoid airport exchange counters for large sums since their rates carry the widest markup. Carry a small amount of local cash for first transfers, exchange the rest at reputed city counters (like SuperRich in Bangkok or gold shops in Vietnam), and keep a zero-forex debit or credit card as backup. Always choose to pay in the local currency rather than INR when a card terminal offers conversion, and carry small notes for street food, buses, and tuk-tuks." 
+  },
+  { 
+    category: "Travel Preparation",
+    q: "What visa and entry rules should I check before flying?", 
+    a: "Entry rules vary by destination and change often, so always verify official government portals before booking. Make sure your passport has at least 6 months of validity and 2 blank pages, keep a confirmed return or onward ticket, and carry proof of accommodation and funds. For Southeast Asia, remember required digital arrival forms—such as the Thailand Digital Arrival Card (TDAC) and Malaysia Digital Arrival Card (MDAC)—and apply for Vietnam e-Visas at least 7–10 working days before departure." 
+  },
+  { 
+    category: "Travel Preparation",
+    q: "Should I buy a local SIM or an eSIM before landing?", 
+    a: "If your phone supports eSIM, installing a regional data plan before you fly lets you land with maps, ride-hailing apps, and hotel pins working right away. For heavier daily data or local phone numbers, buying a tourist SIM inside the city (or at official airport kiosks) is usually cheaper. Keep your home SIM active only for incoming bank OTPs with data roaming switched off." 
+  },
+  { 
+    category: "Travel Preparation",
+    q: "Do I need travel insurance and medical coverage for Asia trips?", 
+    a: "Yes—always carry travel insurance that covers emergency medical care, hospital evacuation, flight delays, and baggage loss. If you plan to rent a scooter, hike at altitude, or snorkel offshore, verify that those activities are explicitly covered and carry a valid driving license plus an International Driving Permit (IDP) for scooters. Save offline PDF copies of your policy, passport, and visas on your phone and in cloud email." 
+  },
+  { 
+    category: "Photography & Gear",
+    q: "What photography gear and drone rules should travellers follow?", 
+    a: "Pack camera bodies, drones, and lithium batteries in your cabin bag—airlines prohibit loose power banks and spare batteries in checked luggage. Power banks over 100Wh (roughly 27,000mAh) typically need airline approval, and many heritage temples, museums, and indoor sites ban tripods, flash, or drones. Always ask permission before photographing locals up close, dress modestly in sacred spaces, and register drones ahead of time where countries require permits (Thailand, Vietnam, and Malaysia all enforce strict drone rules)." 
+  },
+  { 
+    category: "Photography & Gear",
+    q: "How do I back up photos and protect gear on rainy or coastal trips?", 
+    a: "Carry a lightweight dry bag or zip-lock pouch for phone and camera protection during boat transfers, ferry crossings, and monsoon downpours. Back up photos every night to cloud storage over hotel Wi-Fi or onto a small SSD/OTG drive so a lost phone never wipes a whole trip. Bring a universal travel adapter, a compact 10,000–20,000mAh power bank, and a microfiber cloth for sea spray and lens fog." 
+  },
+  { 
+    category: "Travel Preparation",
+    q: "How do I pack under 7kg for budget flights?", 
+    a: "Low-cost carriers across India and Southeast Asia weigh carry-on bags strictly at the gate, so aim for a 30–40L soft backpack rather than a heavy hard-shell trolley. Pack 4–5 quick-dry tops, 2 lightweight bottoms, one versatile jacket or rain shell, and wear your bulkiest shoes on the flight. Keep toiletries under 100ml in a clear zip bag and skip extra gadgets you will not use every day." 
   },
 ];
 

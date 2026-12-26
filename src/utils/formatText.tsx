@@ -73,3 +73,71 @@ export function formatInlineText(text?: string | null): React.ReactNode {
 
   return elements.length === 1 && typeof elements[0] === "string" ? elements[0] : elements;
 }
+
+// Splits inline multi-item lists separated by bullet (•), middot (·), or pipe (|) with surrounding whitespace.
+const INLINE_POINTER_SPLIT_REGEX = /\s+(?:•|·|\|)\s+/;
+
+export interface FormattedPointersOptions {
+  /** Classes applied to the <ul> list wrapper when multiple items are present */
+  listClassName?: string;
+  /** Classes applied to each <li> row */
+  itemClassName?: string;
+  /** Classes applied to the leading bullet dot */
+  bulletClassName?: string;
+  /** Classes applied to the single-item fallback wrapper (if provided) */
+  singleClassName?: string;
+}
+
+/**
+ * Splits a string on inline pointer delimiters (` • `, ` · `, ` | `) when it holds
+ * multiple items. Returns null when the string is a single item or empty.
+ */
+export function splitInlinePointers(text?: string | null): string[] | null {
+  if (!text) return null;
+  const parts = text
+    .split(INLINE_POINTER_SPLIT_REGEX)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return parts.length > 1 ? parts : null;
+}
+
+/**
+ * Renders inline delimiter-separated items (` • `, ` · `, ` | `) as a clean,
+ * responsive hanging-indent bullet list (`• Item 1`, `• Item 2`, ...).
+ * Single items render directly via `formatInlineText` without a redundant bullet.
+ */
+export function renderFormattedPointers(
+  text?: string | null,
+  options: FormattedPointersOptions = {}
+): React.ReactNode {
+  if (!text) return null;
+  const items = splitInlinePointers(text);
+
+  if (!items) {
+    const content = formatInlineText(text);
+    return options.singleClassName ? (
+      <span className={options.singleClassName}>{content}</span>
+    ) : (
+      content
+    );
+  }
+
+  const listClassName = options.listClassName ?? "space-y-1.5";
+  const itemClassName = options.itemClassName ?? "flex items-start gap-2 min-w-0";
+  const bulletClassName =
+    options.bulletClassName ?? "text-accent shrink-0 select-none leading-relaxed";
+
+  return (
+    <ul className={listClassName}>
+      {items.map((item, idx) => (
+        <li key={idx} className={itemClassName}>
+          <span aria-hidden="true" className={bulletClassName}>
+            •
+          </span>
+          <span className="min-w-0 flex-1 break-words">{formatInlineText(item)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+

@@ -6,11 +6,11 @@ import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Directory } from "./components/Directory";
 import { PortfolioGallery } from "./components/PortfolioGallery";
-import ExpeditionHub from "./components/ExpeditionHub";
 import { BlogSection } from "./components/BlogSection";
 import { FAQSection } from "./components/FAQSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
+import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -101,6 +101,9 @@ const PatalBhuvaneshwarExpeditionView = ssrLazy(() =>
 );
 const RishikeshExpeditionView = ssrLazy(() =>
   import("./components/RishikeshExpeditionView").then((m) => ({ default: m.RishikeshExpeditionView }))
+);
+const DelhiExpeditionView = ssrLazy(() =>
+  import("./components/DelhiExpeditionView").then((m) => ({ default: m.DelhiExpeditionView }))
 );
 const GoaExpeditionView = ssrLazy(() =>
   import("./components/GoaExpeditionView").then((m) => ({ default: m.GoaExpeditionView }))
@@ -230,6 +233,9 @@ export async function preloadRouteModule(pathname: string, hash: string = ""): P
       break;
     case "rishikesh-expedition":
       await RishikeshExpeditionView.preload();
+      break;
+    case "delhi-expedition":
+      await DelhiExpeditionView.preload();
       break;
     case "goa-expedition":
       await GoaExpeditionView.preload();
@@ -559,7 +565,7 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
   const homeBreadcrumbNav = (
     <nav
       aria-label="Breadcrumb"
-      className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-[11px] font-ui uppercase tracking-widest text-text-dim"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-6 text-[11px] font-ui uppercase tracking-widest text-text-dim"
     >
       <ol className="flex flex-wrap items-center gap-2">
         <li>
@@ -660,6 +666,9 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       case "rishikesh-expedition":
         return <RishikeshExpeditionView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
 
+      case "delhi-expedition":
+        return <DelhiExpeditionView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
+
       case "goa-expedition":
         return <GoaExpeditionView onBackToHome={handleBackToHome} onOpenBlog={handleSelectPost} />;
 
@@ -752,6 +761,9 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
       case "admin-newsletter":
         return <AdminNewsletterDashboard onBackToHome={handleBackToHome} />;
 
+      case "faq":
+        return <FAQSection asPage onBackToHome={handleBackToHome} />;
+
       case "home":
       default:
         return (
@@ -761,13 +773,7 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
             <About onReadBio={handleReadBio} />
             <Directory onSelectTrip={handleSelectTrip} />
             <PortfolioGallery />
-            <ExpeditionHub
-              cartItems={cart}
-              onAddToCart={handleAddToCart}
-              onOpenCheckout={handleOpenCheckout}
-            />
             <BlogSection onSelectPost={handleSelectPost} />
-            <FAQSection />
             <ContactSection onNavigate={handleNavigate} />
           </>
         );
@@ -776,6 +782,7 @@ function AppContent({ initialUrl }: { initialUrl?: string }) {
 
   return (
     <div className="min-h-screen bg-bg selection:bg-accent selection:text-black overflow-x-clip">
+      <ScrollProgressBar />
       <Header
         currentView={view}
         onNavigate={handleNavigate}

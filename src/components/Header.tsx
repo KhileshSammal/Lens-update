@@ -357,13 +357,18 @@ export const Header = memo(
       return () => window.removeEventListener("keydown", handleGlobalKeyDown);
     }, []);
 
-    // Auto-focus search field whenever overlay opens on desktop or mobile
+    // Auto-focus search field whenever overlay opens and lock background scroll on mobile
     useEffect(() => {
       if (!isMobileMenuOpen) return;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
       const focusTimer = window.setTimeout(() => {
         searchInputRef.current?.focus();
       }, 60);
-      return () => window.clearTimeout(focusTimer);
+      return () => {
+        window.clearTimeout(focusTimer);
+        document.body.style.overflow = previousOverflow;
+      };
     }, [isMobileMenuOpen]);
 
     const handleLinkClick = (e: React.MouseEvent, item: (typeof NAV_ITEMS)[number]) => {
@@ -391,7 +396,7 @@ export const Header = memo(
     return (
       <>
         <header
-          className={`fixed w-full z-50 px-3 sm:px-6 md:px-12 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 transition-all duration-500 ${
+          className={`fixed w-full z-50 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:pb-2.5 transition-all duration-500 ${
             isLightHeader
               ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-zinc-200"
               : isScrolled
@@ -399,7 +404,7 @@ export const Header = memo(
                 : "bg-gradient-to-b from-black/60 via-black/20 to-transparent md:py-5 always-dark text-white"
           }`}
         >
-          <div className="w-full max-w-[94%] 2xl:max-w-[1440px] mx-auto px-1 sm:px-4 lg:px-8 flex justify-between items-center gap-2">
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex justify-between items-center gap-1.5 sm:gap-2">
             <div
               onClick={handleLogoClick}
               aria-label="Lens & Latitude Home"
@@ -412,8 +417,11 @@ export const Header = memo(
               >
                 <img
                   src="/assets/aistudio/LENS___LATITUDE_Travel_Logo_b0b3620d.png"
+                  width={120}
+                  height={40}
                   alt="Lens & Latitude — Travel, Explore, Discover"
-                  className="h-7 sm:h-8 lg:h-10 w-auto object-contain select-none"
+                  className="h-6 sm:h-8 lg:h-10 w-auto object-contain select-none"
+                  loading="eager"
                   decoding="async"
                   fetchPriority="high"
                 />
@@ -461,7 +469,7 @@ export const Header = memo(
               })}
             </nav>
 
-            <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-4">
+            <div className="flex items-center space-x-1 sm:space-x-3 md:space-x-4 shrink-0">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
                 aria-label="Search trips, guides, and prints"
@@ -552,6 +560,8 @@ export const Header = memo(
                       height={22}
                       alt={user.displayName || "Explorer profile"}
                       className="w-5.5 h-5.5 rounded-full object-cover border border-accent/60"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
@@ -564,14 +574,14 @@ export const Header = memo(
                 aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 title={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                className={`lg:hidden min-h-[44px] flex items-center gap-2 text-[10px] font-bold font-ui tracking-widest backdrop-blur-sm px-3.5 py-2 rounded-sm border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center gap-2 text-[10px] font-bold font-ui tracking-widest backdrop-blur-sm px-2.5 sm:px-3.5 py-2 rounded-sm border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isLightHeader
                     ? "bg-white/90 border-zinc-200 text-zinc-900 active:bg-zinc-100"
                     : "bg-black/70 border-white/15 text-white active:bg-white/20"
                 }`}
               >
-                {isMobileMenuOpen ? <CloseIcon size={16} /> : <Menu size={16} />}
-                <span>{isMobileMenuOpen ? "CLOSE" : "MENU"}</span>
+                {isMobileMenuOpen ? <CloseIcon size={18} /> : <Menu size={18} />}
+                <span className="hidden sm:inline">{isMobileMenuOpen ? "CLOSE" : "MENU"}</span>
               </button>
             </div>
           </div>
@@ -580,27 +590,33 @@ export const Header = memo(
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
               onClick={(e) => {
-                // Allow clicking desktop backdrop outside modal dialog to dismiss
+                // Allow clicking desktop backdrop or mobile dimmed scrim outside sheet to dismiss
                 if (e.target === e.currentTarget) {
                   setIsMobileMenuOpen(false);
                 }
               }}
-              className={`fixed inset-0 z-40 flex flex-col justify-between lg:justify-center overflow-y-auto overscroll-contain pt-[calc(5.5rem+env(safe-area-inset-top))] pb-[calc(2.5rem+env(safe-area-inset-bottom))] lg:py-24 px-5 sm:px-8 md:px-12 no-scrollbar transition-colors ${
-                theme === "light" ? "bg-white lg:bg-black/60 lg:backdrop-blur-md" : "bg-black/98 lg:bg-black/80 lg:backdrop-blur-md"
+              className={`fixed inset-0 z-40 flex flex-col justify-end lg:justify-center overflow-y-auto overscroll-contain pt-[calc(4.75rem+env(safe-area-inset-top))] lg:py-24 px-0 lg:px-12 no-scrollbar transition-colors ${
+                theme === "light" ? "bg-black/45 backdrop-blur-sm lg:bg-black/60 lg:backdrop-blur-md" : "bg-black/75 backdrop-blur-sm lg:bg-black/80 lg:backdrop-blur-md"
               }`}
             >
-              {/* Centered Desktop Dialog Shell / Full-Screen Mobile Drawer */}
+              {/* Centered Desktop Dialog Shell / Bottom-Anchored One-Handed Mobile Sheet */}
               <div
-                className={`flex flex-col flex-1 lg:flex-initial w-full lg:max-w-4xl lg:mx-auto lg:rounded-2xl lg:border lg:p-8 lg:shadow-2xl lg:max-h-[82vh] lg:overflow-y-auto custom-scrollbar ${
+                className={`flex flex-col w-full max-h-[88dvh] overflow-y-auto rounded-t-3xl lg:rounded-2xl border-t lg:border px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-8 lg:p-8 shadow-2xl lg:max-w-4xl lg:mx-auto lg:max-h-[82vh] custom-scrollbar ${
                   theme === "light"
-                    ? "lg:bg-white lg:border-zinc-200"
-                    : "lg:bg-zinc-950/95 lg:border-white/15"
+                    ? "bg-white border-zinc-200"
+                    : "bg-zinc-950 border-white/15"
                 }`}
               >
+                {/* Mobile sheet grab handle */}
+                <div className="lg:hidden flex justify-center mb-3" aria-hidden="true">
+                  <div className={`w-10 h-1 rounded-full ${theme === "light" ? "bg-zinc-300" : "bg-white/20"}`} />
+                </div>
+
                 {/* Desktop Modal Header Bar with Escape Hint */}
                 <div className="hidden lg:flex items-center justify-between mb-4 pb-3 border-b border-border-main">
                   <div className="flex items-center gap-2 text-xs font-ui uppercase tracking-widest text-accent font-bold">
@@ -624,7 +640,7 @@ export const Header = memo(
                   </div>
                 </div>
 
-                <div className="mt-4 lg:mt-0 mb-6 relative">
+                <div className="mt-1 lg:mt-0 mb-4 lg:mb-6 relative">
                   <form
                     id="expedition-search-form"
                     name="searchExpeditions"
@@ -652,7 +668,7 @@ export const Header = memo(
                         setSearchQuery(e.target.value);
                         if (aiAdvice) setAiAdvice(null);
                       }}
-                      className={`w-full border rounded-sm py-3 pl-11 pr-10 text-sm placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors font-sans ${
+                      className={`w-full min-h-[46px] border rounded-sm py-3 pl-11 pr-12 text-sm placeholder-zinc-500 focus:outline-none focus:border-accent transition-colors font-sans ${
                         theme === "light"
                           ? "bg-zinc-100 border-zinc-200 text-zinc-900"
                           : "bg-white/5 border-white/10 text-white"
@@ -668,7 +684,7 @@ export const Header = memo(
                         }}
                         aria-label="Clear search query"
                         title="Clear search query"
-                        className={`absolute right-3.5 hover:scale-110 transition-transform cursor-pointer ${
+                        className={`absolute right-0.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer ${
                           theme === "light" ? "text-zinc-600 hover:text-zinc-900" : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -752,6 +768,8 @@ export const Header = memo(
                                 alt={post.title}
                                 title={`${post.title} — ${post.tag} Field Guide`}
                                 className="w-12 h-12 object-cover rounded-sm group-hover:scale-105 transition-transform shrink-0"
+                                loading="lazy"
+                                decoding="async"
                                 referrerPolicy="no-referrer"
                               />
                               <div className="flex-1 min-w-0">
@@ -805,12 +823,14 @@ export const Header = memo(
                                   height={48}
                                   alt={`Thumbnail of ${trip.title} - ${trip.subtitle}`}
                                   title={`${trip.title} — ${trip.subtitle} Expedition Diary`}
-                                  className="w-12 h-12 object-cover rounded-sm group-hover:scale-105 transition-transform"
+                                  className="w-12 h-12 object-cover rounded-sm group-hover:scale-105 transition-transform shrink-0"
+                                  loading="lazy"
+                                  decoding="async"
                                   referrerPolicy="no-referrer"
                                 />
-                                <div>
+                                <div className="min-w-0 flex-1">
                                   <p
-                                    className={`text-sm font-serif group-hover:text-accent transition-colors ${
+                                    className={`text-sm font-serif truncate group-hover:text-accent transition-colors ${
                                       theme === "light" ? "text-zinc-900" : "text-white"
                                     }`}
                                   >
@@ -857,12 +877,14 @@ export const Header = memo(
                                   height={48}
                                   alt={`Search item thumbnail for ${item.name}`}
                                   title={`${item.name} — Lens & Latitude Travel Shop`}
-                                  className="w-12 h-12 object-cover rounded-sm group-hover:scale-105 transition-transform"
+                                  className="w-12 h-12 object-cover rounded-sm group-hover:scale-105 transition-transform shrink-0"
+                                  loading="lazy"
+                                  decoding="async"
                                   referrerPolicy="no-referrer"
                                 />
-                                <div className="flex-1">
+                                <div className="flex-1 min-w-0">
                                   <p
-                                    className={`text-sm font-sans group-hover:text-accent transition-colors font-medium ${
+                                    className={`text-sm font-sans truncate group-hover:text-accent transition-colors font-medium ${
                                       theme === "light" ? "text-zinc-900" : "text-white"
                                     }`}
                                   >
@@ -880,19 +902,19 @@ export const Header = memo(
                     </div>
                   </div>
                 ) : (
-                  <nav className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-4 space-y-8 lg:space-y-0 text-2xl md:text-3xl lg:text-xl font-serif tracking-tight mt-2">
+                  <nav className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-4 space-y-1.5 lg:space-y-0 text-lg sm:text-xl lg:text-xl font-serif tracking-tight mt-1 sm:mt-2">
                     {NAV_ITEMS.map((item) => (
                       <a
                         key={item.name}
                         href={item.href}
                         onClick={(e) => handleLinkClick(e, item)}
-                        className={`flex items-center gap-4 font-semibold transition-colors cursor-pointer lg:p-3 lg:rounded-lg ${
+                        className={`min-h-[52px] lg:min-h-[48px] flex items-center gap-4 font-semibold transition-all cursor-pointer px-3.5 py-2.5 lg:p-3 rounded-xl lg:rounded-lg active:scale-[0.99] ${
                           theme === "light"
-                            ? "text-zinc-900 hover:text-accent lg:hover:bg-zinc-100"
-                            : "text-white hover:text-accent lg:hover:bg-white/5"
+                            ? "text-zinc-900 bg-zinc-50 hover:text-accent hover:bg-zinc-100 lg:bg-transparent lg:hover:bg-zinc-100"
+                            : "text-white bg-white/[0.04] hover:text-accent hover:bg-white/10 lg:bg-transparent lg:hover:bg-white/5"
                         }`}
                       >
-                        <item.icon size={20} className="text-accent" />
+                        <item.icon size={20} className="text-accent shrink-0" />
                         {item.name}
                       </a>
                     ))}
@@ -904,15 +926,15 @@ export const Header = memo(
                         setIsMobileMenuOpen(false);
                         onNavigate("checkout");
                       }}
-                      className={`flex items-center gap-4 font-semibold transition-colors cursor-pointer lg:p-3 lg:rounded-lg ${
+                      className={`min-h-[52px] lg:min-h-[48px] flex items-center gap-4 font-semibold transition-all cursor-pointer px-3.5 py-2.5 lg:p-3 rounded-xl lg:rounded-lg active:scale-[0.99] ${
                         currentView === "checkout"
-                          ? "text-accent"
+                          ? "text-accent bg-accent/10 lg:bg-transparent"
                           : theme === "light"
-                            ? "text-zinc-900 hover:text-accent lg:hover:bg-zinc-100"
-                            : "text-white hover:text-accent lg:hover:bg-white/5"
+                            ? "text-zinc-900 bg-zinc-50 hover:text-accent hover:bg-zinc-100 lg:bg-transparent lg:hover:bg-zinc-100"
+                            : "text-white bg-white/[0.04] hover:text-accent hover:bg-white/10 lg:bg-transparent lg:hover:bg-white/5"
                       }`}
                     >
-                      <ShoppingCart size={20} className="text-accent" />
+                      <ShoppingCart size={20} className="text-accent shrink-0" />
                       Shopping Cart ({totalCartItems})
                     </a>
 
@@ -923,33 +945,33 @@ export const Header = memo(
                           setIsMobileMenuOpen(false);
                           onOpenDatabaseConsole();
                         }}
-                        className={`flex items-center gap-4 font-semibold transition-colors cursor-pointer text-left lg:p-3 lg:rounded-lg ${
+                        className={`min-h-[52px] lg:min-h-[48px] flex items-center gap-4 font-semibold transition-all cursor-pointer text-left px-3.5 py-2.5 lg:p-3 rounded-xl lg:rounded-lg active:scale-[0.99] ${
                           theme === "light"
-                            ? "text-zinc-900 hover:text-accent lg:hover:bg-zinc-100"
-                            : "text-white hover:text-accent lg:hover:bg-white/5"
+                            ? "text-zinc-900 bg-zinc-50 hover:text-accent hover:bg-zinc-100 lg:bg-transparent lg:hover:bg-zinc-100"
+                            : "text-white bg-white/[0.04] hover:text-accent hover:bg-white/10 lg:bg-transparent lg:hover:bg-white/5"
                         }`}
                       >
-                        <UserIcon size={20} className="text-accent" />
+                        <UserIcon size={20} className="text-accent shrink-0" />
                         {isAdmin ? "Admin Console" : user ? "Saved Routes & Account" : "Sign In & Saved Routes"}
                       </button>
                     )}
 
                     <button
                       onClick={toggleTheme}
-                      className={`flex items-center gap-4 font-semibold transition-colors cursor-pointer text-left lg:p-3 lg:rounded-lg ${
+                      className={`min-h-[52px] lg:min-h-[48px] flex items-center gap-4 font-semibold transition-all cursor-pointer text-left px-3.5 py-2.5 lg:p-3 rounded-xl lg:rounded-lg active:scale-[0.99] ${
                         theme === "light"
-                          ? "text-zinc-900 hover:text-accent lg:hover:bg-zinc-100"
-                          : "text-white hover:text-accent lg:hover:bg-white/5"
+                          ? "text-zinc-900 bg-zinc-50 hover:text-accent hover:bg-zinc-100 lg:bg-transparent lg:hover:bg-zinc-100"
+                          : "text-white bg-white/[0.04] hover:text-accent hover:bg-white/10 lg:bg-transparent lg:hover:bg-white/5"
                       }`}
                     >
                       {theme === "light" ? (
                         <>
-                          <Moon size={20} className="text-zinc-800" />
+                          <Moon size={20} className="text-zinc-800 shrink-0" />
                           Switch to Dark Mode
                         </>
                       ) : (
                         <>
-                          <Sun size={20} className="text-accent" />
+                          <Sun size={20} className="text-accent shrink-0" />
                           Switch to Light Mode
                         </>
                       )}
@@ -958,13 +980,13 @@ export const Header = memo(
                 )}
 
                 <div
-                  className={`mt-12 lg:mt-8 pt-8 lg:pt-5 border-t flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 font-ui text-xs ${
+                  className={`mt-6 lg:mt-8 pt-5 border-t flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 font-ui text-xs ${
                     theme === "light" ? "border-zinc-200 text-zinc-500" : "border-white/10 text-zinc-500"
                   }`}
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+                  <div className="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-4 min-w-0">
                     <p
-                      className={`uppercase tracking-[0.3em] font-semibold ${
+                      className={`uppercase tracking-[0.22em] sm:tracking-[0.3em] font-semibold ${
                         theme === "light" ? "text-zinc-600" : "text-zinc-400"
                       }`}
                     >
@@ -973,28 +995,44 @@ export const Header = memo(
                     <a
                       href="mailto:khileshsammal.business@gmail.com"
                       title="Email Khilesh Sammal for brand collaborations and photography licensing"
-                      className={`transition-colors ${
+                      className={`transition-colors break-all sm:break-normal ${
                         theme === "light" ? "text-zinc-800 hover:text-accent" : "text-white hover:text-accent"
                       }`}
                     >
                       khileshsammal.business@gmail.com
                     </a>
                   </div>
-                  <div className="flex gap-4 mt-2 lg:mt-0">
-                    {SOCIAL_LINKS.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Follow Khilesh Sammal on ${link.label}`}
-                        title={`Follow Khilesh Sammal on ${link.label}`}
-                        className="text-zinc-500 hover:text-accent transition-colors"
-                      >
-                        <link.icon size={20} aria-hidden="true" />
-                        <span className="sr-only">Follow Khilesh Sammal on {link.label}</span>
-                      </a>
-                    ))}
+                  <div className="flex items-center justify-between lg:justify-end gap-2 mt-1 lg:mt-0">
+                    <div className="flex gap-1.5">
+                      {SOCIAL_LINKS.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Follow Khilesh Sammal on ${link.label}`}
+                          title={`Follow Khilesh Sammal on ${link.label}`}
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-zinc-500 hover:text-accent transition-colors"
+                        >
+                          <link.icon size={20} aria-hidden="true" />
+                          <span className="sr-only">Follow Khilesh Sammal on {link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+
+                    {/* One-handed thumb-zone dismiss button on mobile/tablet */}
+                    <button
+                      type="button"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`lg:hidden min-h-[44px] px-4 rounded-xl border text-[11px] font-ui font-bold uppercase tracking-widest flex items-center gap-2 transition-colors active:scale-95 cursor-pointer ${
+                        theme === "light"
+                          ? "bg-zinc-100 border-zinc-300 text-zinc-900"
+                          : "bg-white/10 border-white/15 text-white"
+                      }`}
+                    >
+                      <CloseIcon size={15} />
+                      Close
+                    </button>
                   </div>
                 </div>
               </div>

@@ -10,15 +10,16 @@
 - **Editorial Contact**: khileshsammal.business@gmail.com / khileshsammal.work@gmail.com
 
 ## Machine-Readable & AI Feeds
-- [Full Knowledge Base (Markdown)](https://lensandlattitude.in/llms-full.txt): Complete structured index of all 79 travel articles (with budgets, durations, routes, highlights, high-search-volume keywords), 13 destinations, and 10 FAQs.
+- [Full Knowledge Base (Markdown)](https://lensandlattitude.in/llms-full.txt): Complete structured index of all 92 travel articles (with budgets, durations, routes, highlights, high-search-volume keywords), 13 destinations, and 17 FAQs.
 - [Agentic Resource Discovery (ARD)](https://lensandlattitude.in/.well-known/ard.json): Schema v0.91 agentic discovery manifest.
 - [AI Resource Catalog](https://lensandlattitude.in/ai-catalog.json): Structured topic & query catalog.
-- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Canonical URL index across 104 pages.
+- [XML Sitemap](https://lensandlattitude.in/sitemap.xml): Canonical URL index across 113 pages.
 
 ## Core Sections & Documentation
 - [Destinations Directory](https://lensandlattitude.in/destinations): Slow travel itineraries India & Southeast Asia across Uttarakhand, Kerala, Punjab, Goa, Thailand, Malaysia, and Vietnam.
 - [Thailand Dec 2026 Expedition (Bangkok, Koh Chang & Pattaya)](https://lensandlattitude.in/destination/thailand-2026): 7-night Dec 8–15, 2026 circuit with THB-to-INR converter (1 THB = ₹2.78), Agoda eSIM (₹400/pax), flights, stays, and ferry logistics.
-- [Travel Journal & Blog](https://lensandlattitude.in/blog): 79 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
+- [Travel Journal & Blog](https://lensandlattitude.in/blog): 92 documentary field notes, country entry checklists, budgets, food guides, and route logistics.
+- [Frequently Asked Questions (FAQs)](https://lensandlattitude.in/faq): Dedicated guide covering currency exchange, visa requirements, TDAC/MDAC arrival cards, eSIM setup, travel insurance, 7kg packing, and photography gear/drone rules.
 - [Documentary Photography Portfolio](https://lensandlattitude.in/portfolio): Curated landscape & street photography across Asia.
 - [Patal Bhuvaneshwar Caves Guide](https://lensandlattitude.in/blog/patal-bhuvneswar-cave-secrets): Visitor guide to Uttarakhand's sacred subterranean limestone cave temple in Pithoragarh.
 - [Nainital & Kumaon Lakes Itinerary](https://lensandlattitude.in/blog/nainital-heights-2025): 5-day mountain route covering Nainital, Bhimtal, Sattal, and local logistics.
@@ -30,6 +31,12 @@
 - [Thailand Trip Cost from India](https://lensandlattitude.in/thailand-trip-cost-from-india): Three dated travel styles, flights, islands, and ferries.
 - [Thailand Entry Requirements for Indians](https://lensandlattitude.in/thailand-entry-requirements-for-indians): Official Thai Embassy and TDAC arrival readiness checklist.
 - [How to Get from Bangkok to Koh Chang](https://lensandlattitude.in/how-to-get-from-bangkok-to-koh-chang): Buses from Ekkamai & Suvarnabhumi, Trat Airport (TDX) flights, Ao Thammachat ferry piers, and songthaew fares.
+- [Bangkok to Koh Chang Round-Trip (Cheapest)](https://lensandlattitude.in/bangkok-to-koh-chang-round-trip-cheapest): Step-by-step 12Go bus+ferry vs local operator comparison to and back.
+- [Bangkok to Phuket Round-Trip (Cheapest)](https://lensandlattitude.in/bangkok-to-phuket-round-trip-cheapest): 12Go vs local overnight bus terminals, seat classes, and return guide.
+- [Bangkok to Koh Samui Round-Trip (Cheapest)](https://lensandlattitude.in/bangkok-to-koh-samui-round-trip-cheapest): Joint bus+ferry tickets, piers, and return comparison.
+- [Bangkok to Pattaya Round-Trip (Cheapest)](https://lensandlattitude.in/bangkok-to-pattaya-round-trip-cheapest): Ekkamai vs Mo Chit buses, baht bus transfers, and return steps.
+- [Hanoi to Ha Long Bay Round-Trip (Cheapest)](https://lensandlattitude.in/hanoi-to-ha-long-bay-round-trip-cheapest): Local express bus vs limousine van round-trip comparison and piers.
+- [Kuala Lumpur to Langkawi Round-Trip (Cheapest)](https://lensandlattitude.in/kuala-lumpur-to-langkawi-round-trip-cheapest): Bus+ferry vs budget flight comparison via Kuala Kedah/Kuala Perlis.
 - [Malaysia Trip Cost from India](https://lensandlattitude.in/malaysia-trip-cost-from-india): Peninsula rail, island, and Borneo budget comparisons.
 - [Malaysia Entry Requirements for Indians](https://lensandlattitude.in/malaysia-entry-requirements-for-indians): Malaysia Immigration visa rules and MDAC filing checklist.
 - [Vietnam Trip Cost from India](https://lensandlattitude.in/vietnam-trip-cost-from-india): Transparent north-only vs. north-to-south budgets.

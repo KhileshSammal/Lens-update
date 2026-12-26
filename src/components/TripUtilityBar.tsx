@@ -137,14 +137,14 @@ export const TripUtilityBar = memo(
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setShowChecklist((prev) => !prev)}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border-main bg-bg text-text-main hover:border-accent hover:text-accent transition-colors text-xs font-ui font-semibold cursor-pointer tabular-nums"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg border border-border-main bg-bg text-text-main hover:border-accent hover:text-accent transition-colors text-xs font-ui font-semibold cursor-pointer tabular-nums"
             >
-              <CheckSquare size={14} className="text-accent" aria-hidden="true" />
-              <span>
+              <CheckSquare size={14} className="text-accent shrink-0" aria-hidden="true" />
+              <span className="truncate">
                 Checklist ({completedCount}/{items.length})
               </span>
             </button>
@@ -152,10 +152,10 @@ export const TripUtilityBar = memo(
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-zinc-950 hover:opacity-90 transition-opacity text-xs font-ui font-bold cursor-pointer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-accent text-zinc-950 hover:opacity-90 transition-opacity text-xs font-ui font-bold cursor-pointer"
             >
-              <Printer size={14} aria-hidden="true" />
-              <span>Print / Save PDF</span>
+              <Printer size={14} className="shrink-0" aria-hidden="true" />
+              <span className="truncate">Print / Save PDF</span>
             </button>
           </div>
         </div>
@@ -174,7 +174,7 @@ export const TripUtilityBar = memo(
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="flex items-center gap-2 rounded-lg border border-border-main bg-bg px-3 py-2 focus-within:border-accent transition-colors">
+              <label className="min-h-[44px] flex items-center gap-2 rounded-lg border border-border-main bg-bg px-3 py-2 focus-within:border-accent transition-colors">
                 <span className="text-xs font-ui font-bold text-text-dim shrink-0">
                   {currency.symbol} {currency.code}
                 </span>
@@ -190,7 +190,7 @@ export const TripUtilityBar = memo(
                 />
               </label>
 
-              <label className="flex items-center gap-2 rounded-lg border border-border-main bg-bg px-3 py-2 focus-within:border-accent transition-colors">
+              <label className="min-h-[44px] flex items-center gap-2 rounded-lg border border-border-main bg-bg px-3 py-2 focus-within:border-accent transition-colors">
                 <span className="text-xs font-ui font-bold text-text-dim shrink-0">₹ INR</span>
                 <input
                   type="number"

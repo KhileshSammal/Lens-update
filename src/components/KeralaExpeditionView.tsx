@@ -175,7 +175,7 @@ export const KeralaExpeditionView = memo(({ onBackToHome, onOpenBlog }: KeralaEx
 
   return (
     <div className="min-h-screen bg-bg text-text-main relative overflow-hidden font-sans selection:bg-accent selection:text-black pt-24 pb-32 transition-colors duration-300">
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         
         {/* Navigation back Header */}
         <motion.div 
@@ -186,7 +186,7 @@ export const KeralaExpeditionView = memo(({ onBackToHome, onOpenBlog }: KeralaEx
           <button 
             type="button"
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             Back to Journeys
@@ -204,7 +204,9 @@ export const KeralaExpeditionView = memo(({ onBackToHome, onOpenBlog }: KeralaEx
             alt="Serene tropical palm groves and calm waters in the Kerala backwaters" 
             title="Kerala Backwaters & Palm Groves — December 2025 South India Expedition"
             className="w-full h-full object-cover brightness-[0.75]"
-            decoding="async"
+            loading="eager"
+          decoding="async"
+          fetchPriority="high"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none" />
@@ -218,7 +220,7 @@ export const KeralaExpeditionView = memo(({ onBackToHome, onOpenBlog }: KeralaEx
               <div className="h-[1px] w-8 bg-amber-400/60"></div>
             </div>
 
-            <h1 className="text-5xl md:text-8xl font-bold font-serif text-white tracking-tight leading-none mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-8xl font-bold font-serif text-white tracking-tight leading-tight md:leading-none mb-5 md:mb-6">
               Kerala &amp; <br/> <span className="text-amber-100 font-normal italic">Kanyakumari</span>
             </h1>
 
@@ -611,7 +613,7 @@ export const KeralaExpeditionView = memo(({ onBackToHome, onOpenBlog }: KeralaEx
           <button 
             type="button"
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 border border-border-main hover:border-accent hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest text-text-main transition-all cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 border border-border-main hover:border-accent hover:text-accent px-6 py-3 rounded-md text-xs font-bold font-ui uppercase tracking-widest text-text-main transition-all cursor-pointer"
           >
             <ArrowLeft size={14} /> Back to Journeys
           </button>

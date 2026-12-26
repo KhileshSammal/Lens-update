@@ -1,5 +1,5 @@
-import { memo } from "react";
-import { motion } from "motion/react";
+import { memo, useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { PenTool, ArrowRight } from "lucide-react";
 
 interface AboutProps {
@@ -7,19 +7,34 @@ interface AboutProps {
   onReadBio: () => void;
 }
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 /**
  * Editorial "About The Editor" homepage section introducing Khilesh Sammal.
  * Uses responsive order utilities so the portrait appears above the copy on mobile
  * and beside it on desktop screens.
  */
-export const About = memo(({ onReadBio }: AboutProps) => (
-  <section id="about" className="py-16 md:py-32 px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
+export const About = memo(({ onReadBio }: AboutProps) => {
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], [20, -20]);
+
+  return (
+  <section
+    ref={sectionRef}
+    id="about"
+    className="py-12 md:py-32 grid md:grid-cols-2 gap-7 md:gap-16 items-center w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12"
+  >
     {/* Left column (desktop): Author summary + link to full bio */}
     <motion.div 
-      initial={{ x: -20 }}
-      whileInView={{ x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
       className="order-2 md:order-1"
     >
       <span className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold mb-4 flex items-center gap-2 font-ui">
@@ -37,19 +52,20 @@ export const About = memo(({ onReadBio }: AboutProps) => (
           onReadBio();
         }}
         title="Read Khilesh Sammal's full bio and photography philosophy"
-        className="inline-flex items-center gap-2 border-b-2 border-accent pb-1 text-[10px] md:text-sm uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors cursor-pointer"
+        className="min-h-[44px] inline-flex items-center gap-2 border-b-2 border-accent pb-1 text-xs md:text-sm uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors cursor-pointer"
       >
         Read Full Bio <ArrowRight size={14} aria-hidden="true" />
       </a>
     </motion.div>
 
-    {/* Right column (desktop): Lazy-loaded editorial portrait with subtle hover zoom */}
+    {/* Right column (desktop): Lazy-loaded editorial portrait with subtle scroll parallax & hover zoom */}
     <motion.div 
-      initial={{ scale: 0.97 }}
-      whileInView={{ scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7 }}
-      className="relative order-1 md:order-2 overflow-hidden rounded-sm group"
+      initial={{ opacity: 0, scale: 0.96 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+      style={prefersReducedMotion ? undefined : { y: imageY }}
+      className="relative order-1 md:order-2 overflow-hidden rounded-sm group will-change-transform"
     >
       <img 
         src="/assets/aistudio/Khilesh_Sammal__Explore__Learn__Grow_7e517c2e.png" 
@@ -63,6 +79,7 @@ export const About = memo(({ onReadBio }: AboutProps) => (
       />
     </motion.div>
   </section>
-));
+  );
+});
 
 About.displayName = "About";

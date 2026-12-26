@@ -1037,4 +1037,70 @@
       <image:title>Thailand Dec 2026 Expedition — Bangkok, Koh Chang &amp; Pattaya Itinerary</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://lensandlattitude.in/faq</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/bangkok-to-koh-chang-round-trip-cheapest</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_bangkok_koh_chang.jpg</image:loc>
+      <image:title>Bangkok to Koh Chang: Cheapest Bus &amp; Ferry Round-Trip Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/bangkok-to-phuket-round-trip-cheapest</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_bangkok_phuket.jpg</image:loc>
+      <image:title>Bangkok to Phuket: Cheapest Bus Round-Trip Guide (12Go vs Local)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/bangkok-to-koh-samui-round-trip-cheapest</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_bangkok_koh_samui.jpg</image:loc>
+      <image:title>Bangkok to Koh Samui: Cheapest Bus &amp; Ferry Round-Trip Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/bangkok-to-pattaya-round-trip-cheapest</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_bangkok_pattaya.jpg</image:loc>
+      <image:title>Bangkok to Pattaya: Cheapest Bus Guide (Ekkamai vs Mo Chit)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/hanoi-to-ha-long-bay-round-trip-cheapest</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_hanoi_halong_bay.jpg</image:loc>
+      <image:title>Hanoi to Ha Long Bay: Cheapest Bus &amp; Limousine Round-Trip Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lensandlattitude.in/kuala-lumpur-to-langkawi-round-trip-cheapest</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://lensandlattitude.in/assets/aistudio/route_kl_langkawi.jpg</image:loc>
+      <image:title>Kuala Lumpur to Langkawi: Cheapest Bus, Ferry &amp; Flight Guide</image:title>
+    </image:image>
+  </url>
 </urlset>

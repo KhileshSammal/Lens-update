@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { motion } from "motion/react";
 import { AppView } from "../utils/routerSeo";
 
 interface FooterProps {
@@ -8,8 +9,9 @@ interface FooterProps {
   onOpenAccount?: () => void;
 }
 
-// Declarative list of footer policy pages so links stay consistent and easy to maintain
+// Declarative list of footer links so FAQ & legal pages stay consistent and easy to maintain
 const POLICY_LINKS: ReadonlyArray<{ view: AppView; href: string; label: string; title: string }> = [
+  { view: "faq", href: "/faq", label: "FAQs", title: "Frequently Asked Questions — Lens & Latitude" },
   { view: "privacy-policy", href: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy — Lens & Latitude" },
   { view: "terms-of-use", href: "/terms-of-use", label: "Terms of Use", title: "Terms of Use — Lens & Latitude" },
   { view: "disclaimer", href: "/disclaimer", label: "Disclaimer", title: "Travel & Photography Disclaimer — Lens & Latitude" },
@@ -22,8 +24,14 @@ const POLICY_LINKS: ReadonlyArray<{ view: AppView; href: string; label: string; 
  * and a quiet account/saved-routes trigger removed from the public top navigation bar.
  */
 export const Footer = memo(({ onNavigate, onOpenAccount }: FooterProps) => (
-  <footer className="bg-card-bg pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-border-main print:hidden">
-    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center text-[11px] text-text-dim uppercase tracking-widest font-ui font-semibold gap-4 text-center">
+  <footer className="bg-card-bg pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] border-t border-border-main print:hidden">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col md:flex-row justify-between items-center text-[11px] text-text-dim uppercase tracking-widest font-ui font-semibold gap-4 text-center"
+    >
       <p>
         &copy; <time dateTime="2026">2026</time> Khilesh Sammal · Lens &amp; Latitude
       </p>
@@ -53,7 +61,7 @@ export const Footer = memo(({ onNavigate, onOpenAccount }: FooterProps) => (
           </button>
         )}
       </nav>
-    </div>
+    </motion.div>
   </footer>
 ));
 

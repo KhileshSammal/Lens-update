@@ -5,6 +5,8 @@
 import { THAILAND_NEW_ARTICLES } from "./data/thailandArticles";
 import { MALAYSIA_NEW_ARTICLES } from "./data/malaysiaArticles";
 import { VIETNAM_NEW_ARTICLES } from "./data/vietnamArticles";
+import { DELHI_NEW_ARTICLES } from "./data/delhiArticles";
+import { ROUTE_TRANSIT_NEW_ARTICLES } from "./data/routeTransitArticles";
 import { BLOG_SEO_KEYWORDS } from "./data/blogSeoKeywords";
 import { calculatePostReadingTime } from "./utils/readingTime";
 
@@ -1981,7 +1983,7 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
       "title": "7-Day Malaysia Circuit Itinerary: Kuala Lumpur Skylines, Malacca History & Ipoh Food",
       "tag": "Itineraries",
       "read": "8 Min Read",
-      "date": "Dec 28, 2026",
+      "date": "Dec 19, 2026",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Stadthuys_Malacca_1.jpg/960px-Stadthuys_Malacca_1.jpg",
       "excerpt": "The ultimate overland circuit through Peninsular Malaysia: Kuala Lumpur's futuristic skyline, Malacca's colonial waterways, and Ipoh's limestone cave temples and coffee.",
       "author": "Khilesh Sammal",
@@ -2097,7 +2099,7 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
       "title": "Cameron Highlands Travel Guide: Emerald Tea Plantations, Mossy Forest Trails & Cool Escapes",
       "tag": "Expeditions",
       "read": "6 Min Read",
-      "date": "Jan 16, 2027",
+      "date": "Dec 20, 2026",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg/960px-Cameron_Bharat_Tea_Plantation%2C_Cameron_Highlands%2C_Malaysia%2C_20250829_1535_4120.jpg",
       "excerpt": "Escape the tropical humidity and breathe crisp mountain air at 1,500m: BOH Tea plantations, the mystical Mossy Forest, strawberry farms, and jungle hiking.",
       "author": "Khilesh Sammal",
@@ -2167,14 +2169,14 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
               "id": "tea-plantations",
               "title": "Visiting the BOH Tea Plantations & Teahouse",
               "subtitle": "The Iconic BOH Sungei Palas Experience",
-              "body": "Founded in 1929, [BOH (Best of Highlands)](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) is Malaysia's largest tea producer. The [BOH Sungei Palas Tea Centre](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys (note: estates often close Mondays—check current hours on Google Maps). Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
+              "body": "Founded in 1929 by J.A. Russell, [BOH Tea](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) is Malaysia's largest tea producer (the name comes from 'Bohea', a historic term for fine tea from China's Wuyi Mountains—not an acronym). The [BOH Sungei Palas Tea Centre](https://www.google.com/maps/search/?api=1&query=BOH+Sungei+Palas+Tea+Centre+Cameron+Highlands) features a stunning cantilevered glass tea cafe that juts out over emerald tea valleys (note: estates often close Mondays—check current hours on Google Maps). Tour the tea factory to see how fresh leaves are withered, rolled, fermented, and dried, then sit on the open deck with a pot of aromatic Cameron Highlands tea and warm scones with clotted cream."
           },
           {
               "type": "text",
               "id": "mossy-forest",
               "title": "Exploring the Ancient Mossy Forest of Gunung Brinchang",
-              "subtitle": "A Prehistoric Cloud Forest Above 2,000 Meters",
-              "body": "Located on the upper slopes of Mount Brinchang, the Mossy Forest is a mystical cloud forest estimated to be over 200 million years old. Low-hanging clouds and continuous moisture wrap every tree trunk and branch in thick sponges of moss, ferns, and wild orchids. Walk along the 200-meter elevated wooden boardwalk to observe carnivorous pitcher plants and rare highland birds."
+              "subtitle": "A High-Altitude Cloud Forest Above 2,000 Meters",
+              "body": "Located on the upper slopes of Mount Brinchang, the Mossy Forest is a fragile high-altitude montane cloud forest in the Titiwangsa Range (part of Peninsular Malaysia's ancient rainforest landscape, though individual mossy trees and plants regenerate naturally rather than being 200 million years old). Low-hanging clouds and continuous moisture wrap every tree trunk and branch in thick sponges of moss, ferns, and wild orchids. Walk along the elevated wooden boardwalk (around 600 meters when fully open—confirm live status with your operator or the Forestry Department, as weather or maintenance closures occur) to observe carnivorous pitcher plants and rare highland birds."
           },
           {
               "type": "bullet-list",
@@ -2199,10 +2201,116 @@ const RAW_DETAILED_BLOG_POSTS: BlogPost[] = [
   },
 
 
+  // --------------------------------------------------------------------------
+  // THAILAND: SONGKRAN FESTIVAL 2027 COMPLETE GUIDE
+  // --------------------------------------------------------------------------
+  {
+      "id": "songkran-festival-2027-thailand-guide",
+      "rootSlug": true,
+      "title": "Songkran Festival 2027 Thailand Guide: Dates, Best Cities & Tips",
+      "seoTitle": "Songkran Festival 2027 Guide: Dates & Tips | Lens & Latitude",
+      "tag": "Festivals & Events",
+      "read": "8 Min Read",
+      "date": "Dec 22, 2026",
+      "img": "/assets/aistudio/songkran_festival_2027.jpg",
+      "excerpt": "Plan Songkran Festival 2027 in Thailand (April 13–15): confirmed dates, Pattaya Wan Lai, best zones in Bangkok & Chiang Mai, budget, packing, and safety tips.",
+      "author": "Khilesh Sammal",
+      "authorRole": "Travel Photographer & Full-Stack Marketer",
+      "authorBio": "Khilesh Sammal is a travel photographer and full-stack marketer who documents slow-travel guides, verified route logistics, and field photography across India and Southeast Asia.",
+      "introSectionTitle": "Thailand's Biggest Water Festival — Plain First-Timer Plan",
+      "introHook": "Songkran is Thailand's traditional New Year celebration, turning major streets in Bangkok, Chiang Mai, Phuket, and Pattaya into three days of joyful water splashing, bright floral shirts, and warm street hospitality. In 2027, the official national holiday falls Tuesday to Thursday, April 13–15—making it one of the easiest mid-April trips to plan early before flights and hotels spike.",
+      "highlights": [
+          "Official Songkran 2027 dates: April 13 (Tuesday), April 14 (Wednesday), and April 15 (Thursday)—plus expected Pattaya Wan Lai finale on April 18–19.",
+          "Quick city picks: [Silom Road](https://www.google.com/maps/search/?api=1&query=Silom+Road+Bangkok) & [Khao San Road](https://www.google.com/maps/search/?api=1&query=Khao+San+Road+Bangkok) (Bangkok), [Tha Phae Gate](https://www.google.com/maps/search/?api=1&query=Tha+Phae+Gate+Chiang+Mai) (Chiang Mai), and [Bangla Road](https://www.google.com/maps/search/?api=1&query=Bangla+Road+Patong+Phuket) (Phuket).",
+          "Practical entry, packing, budget, and legal safety tips—including free [TDAC](https://tdac.immigration.go.th) filing, waterproof gear, and Thailand's Tourist Police helpline (1155)."
+      ],
+      "tableOfContents": [
+          { "id": "songkran-2027-dates", "title": "1. Official Songkran 2027 Dates & Wan Lai Schedule" },
+          { "id": "best-cities-zones", "title": "2. Best Cities & Water-Fight Zones (with Map Pins)" },
+          { "id": "sample-budget-entry", "title": "3. Realistic Budget, Flights & Entry Forms" },
+          { "id": "what-to-pack", "title": "4. What to Wear, Pack & Protect" },
+          { "id": "safety-etiquette", "title": "5. Songkran Etiquette, Safety & Local Laws" },
+          { "id": "logistics-stats", "title": "Songkran 2027 Quick Stats" }
+      ],
+      "sections": [
+          {
+              "type": "bullet-list",
+              "id": "songkran-2027-dates",
+              "title": "Official Songkran 2027 Dates & Extended Wan Lai Days",
+              "badge": "Confirmed Schedule",
+              "items": [
+                  "Tuesday, April 13, 2027 — Maha Songkran Day (National Holiday): The opening day of Thailand's New Year celebrations across the country.",
+                  "Wednesday, April 14, 2027 — Wan Nao (Family Day / National Holiday): Peak street celebrations alongside quieter family gatherings and traditional water blessings.",
+                  "Thursday, April 15, 2027 — Wan Payawan (New Year's Day / National Holiday): The final official nationwide holiday; main Bangkok zones typically wrap up water play by evening.",
+                  "Expected Pattaya Wan Lai 2027 Extension: Chonburi keeps celebrating after Bangkok stops—Naklua Wan Lai is expected Sunday, April 18, and the massive [Pattaya Beach Road](https://www.google.com/maps/search/?api=1&query=Pattaya+Beach+Road+Thailand) Wan Lai finale on Monday, April 19. Confirm exact street-closure announcements on the [Tourism Authority of Thailand (TAT)](https://www.tourismthailand.org/) site closer to April."
+              ]
+          },
+          {
+              "type": "callout",
+              "calloutType": "tip",
+              "title": "BOOKING TIP: Beat the April Price Jump",
+              "body": "Flights into [Suvarnabhumi (BKK)](https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok) and [Don Mueang (DMK)](https://www.google.com/maps/search/?api=1&query=Don+Mueang+International+Airport+Bangkok) plus hotels near Silom, Siam, and Chiang Mai's Old City rise sharply after January. Booking refundable stays 3–4 months ahead saves 30–50%."
+          },
+          {
+              "type": "bullet-list",
+              "id": "best-cities-zones",
+              "title": "Best Cities for Songkran 2027 (Pick Your Vibe)",
+              "badge": "Top Zones",
+              "items": [
+                  `Bangkok — High Energy & Easy Metro: [Silom Road](https://www.google.com/maps/search/?api=1&query=Silom+Road+Bangkok) (steps from BTS Sala Daeng / MRT Silom) draws massive friendly daytime crowds; [Khao San Road](https://www.google.com/maps/search/?api=1&query=Khao+San+Road+Bangkok) brings backpacker party vibes; [Siam Square](https://www.google.com/maps/search/?api=1&query=Siam+Square+Bangkok) and [CentralWorld](https://www.google.com/maps/search/?api=1&query=CentralWorld+Bangkok) stay cleaner, family-friendly, and alcohol-free.`,
+                  `Chiang Mai — Classic Moat Experience: The heart of traditional northern Songkran runs around [Tha Phae Gate](https://www.google.com/maps/search/?api=1&query=Tha+Phae+Gate+Chiang+Mai) and the Old City moat loop, where pickup trucks, music, and local markets stretch across multiple days.`,
+                  `Phuket — Beach + Street Party: [Bangla Road, Patong](https://www.google.com/maps/search/?api=1&query=Bangla+Road+Patong+Phuket) concentrates daytime and evening water play near the sea—easy to pair with morning island hops before the main splash starts.`,
+                  `Pattaya — Longest Party Window (Wan Lai): If you arrive late or miss April 13–15, head two hours south from Bangkok for the extended Wan Lai celebrations along [Pattaya Beach Road](https://www.google.com/maps/search/?api=1&query=Pattaya+Beach+Road+Thailand).`
+              ]
+          },
+          {
+              "type": "text",
+              "id": "sample-budget-entry",
+              "title": "Realistic Songkran 2027 Budget, Flights & Entry Forms",
+              "subtitle": "What First-Timers Should Plan For",
+              "body": "Expect mid-April to cost more than shoulder months, with typical daily spends around 1,800–3,500 THB (~₹4,400–₹8,500) covering mid-range stays booked early, local meals, BTS/MRT rides, and festival gear (water guns run 150–450 THB; waterproof phone pouches 50–150 THB). Before flying, submit the free [Thailand Digital Arrival Card (TDAC)](https://tdac.immigration.go.th) within 72 hours of arrival and confirm current visa or visa-exemption rules via the official [Royal Thai Embassy](https://newdelhi.thaiembassy.org/en/page/visa)."
+          },
+          {
+              "type": "bullet-list",
+              "id": "what-to-pack",
+              "title": "What to Wear, Pack & Protect (Zero Ruined Phones)",
+              "badge": "Packing List",
+              "items": [
+                  "Quick-Dry Outfit & Floral Shirt: Cotton dries slowly in 36–40°C April heat. Wear lightweight athletic shorts, a breathable floral Songkran shirt, and avoid sheer white tops.",
+                  "IPX8 Waterproof Phone Pouch & Dry Bag: Double-check the seal with tissue paper in your hotel sink before stepping outside. Leave passports, DSLR cameras, and laptops locked inside your hotel safe.",
+                  "Clear Protective Glasses & Secure Sandals: Cheap sunglasses or clear eye shields keep soapy water and splashes out of your eyes. Wear grippy strapped sandals rather than slippery flip-flops.",
+                  "Cash & Tech Prep: Keep small THB notes (20, 50, 100) inside your waterproof pouch, and carry a Type A/B/C/O universal adapter back at your hotel."
+              ]
+          },
+          {
+              "type": "callout",
+              "calloutType": "warning",
+              "title": "SAFETY, ETIQUETTE & LOCAL LAWS",
+              "body": "Thailand celebrates warmly, so keep it respectful: never splash elderly people, babies, monks, delivery riders, or anyone carrying dry electronics or wearing office/dry clothes. Avoid high-pressure PVC water guns and ice water, skip dirty moat water near eyes/mouth, never ride a motorbike after drinking (April sees strict police checkpoints), and leave all e-cigarettes/vapes at home—vapes are strictly illegal in Thailand. Save 1155 for Thailand's 24×7 Tourist Police."
+          }
+      ],
+      "quickStats": {
+          "estimatedBudget": "1,800 – 3,500 THB/day (~₹4,400–₹8,500, hotels booked early + meals & transit)",
+          "idealDuration": "4 to 6 Days (covers April 13–15, or extend through April 19 for Pattaya Wan Lai)",
+          "bestMonths": "April 13–15, 2027 (official nationwide Songkran; hot 35–40°C sunny days)",
+          "routeAccess": "Fly into Bangkok (BKK/DMK), Chiang Mai (CNX), or Phuket (HKT); use BTS/MRT to skip road closures",
+          "keyGear": "IPX8 waterproof phone pouch, clear protective eyewear, strapped sandals, quick-dry floral shirt, small THB cash"
+      },
+      "closingQuestion": "Where would you spend Songkran 2027—Silom Road in Bangkok, Chiang Mai's Old City moat, or Pattaya's Wan Lai finale?"
+  },
+
   ...THAILAND_NEW_ARTICLES,
   ...MALAYSIA_NEW_ARTICLES,
-  ...VIETNAM_NEW_ARTICLES
+  ...VIETNAM_NEW_ARTICLES,
+  ...DELHI_NEW_ARTICLES,
+  ...ROUTE_TRANSIT_NEW_ARTICLES
 ];
+
+function getPostTimestamp(dateStr?: string): number {
+  if (!dateStr) return 0;
+  const parsed = Date.parse(`${dateStr} UTC`);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
 
 export const DETAILED_BLOG_POSTS: BlogPost[] = RAW_DETAILED_BLOG_POSTS.map((post) => {
   const stats = calculatePostReadingTime(post);
@@ -2215,6 +2323,6 @@ export const DETAILED_BLOG_POSTS: BlogPost[] = RAW_DETAILED_BLOG_POSTS.map((post
     readingMinutes: stats.minutes,
     wordCount: stats.wordCount,
   };
-});
+}).sort((a, b) => getPostTimestamp(b.date) - getPostTimestamp(a.date));
 
 

@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useCallback, useEffect, memo } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { X, ChevronLeft, ChevronRight, Camera, MapPin, ZoomIn, Play } from "lucide-react";
 import { ALL_GALLERY_PHOTOS, ALL_CAPTURES_PHOTOS, GalleryItem, GALLERY_LOCATIONS } from "../gallery";
 
@@ -130,39 +130,59 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
 
   // Active photo metadata for lightbox
   const currentPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const glowLeftY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const glowRightY = useTransform(scrollYProgress, [0, 1], [28, -28]);
 
   return (
-    <section id="gallery" className="py-24 bg-[#07090b] relative overflow-hidden">
+    <section ref={sectionRef} id="gallery" className="py-14 md:py-24 bg-[#07090b] relative overflow-hidden">
       {/* JSON-LD for rich image indexing (pre-serialized once at module load) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: GALLERY_JSON_LD_HTML }}
       />
 
-      {/* Decorative ambient background glows */}
-      <div className="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] rounded-full bg-amber-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[35rem] h-[35rem] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none" />
+      {/* Decorative ambient background glows with gentle scroll parallax */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: glowLeftY }}
+        className="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] rounded-full bg-amber-500/5 blur-[120px] pointer-events-none will-change-transform"
+      />
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: glowRightY }}
+        className="absolute bottom-1/4 right-1/4 w-[35rem] h-[35rem] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none will-change-transform"
+      />
 
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-2xl mx-auto mb-8 md:mb-16"
+        >
           <div className="inline-flex items-center gap-2 mb-4 bg-zinc-900/80 border border-white/5 px-3 py-1.5 rounded-full">
             <Camera size={12} className="text-amber-400" />
             <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-amber-400 font-ui">
               Visual Chronicle
             </span>
           </div>
-          <HeadingTag id="gallery-suite-heading" className="text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-4 leading-tight">
+          <HeadingTag id="gallery-suite-heading" className="text-3xl sm:text-4xl md:text-5xl font-serif text-white font-bold tracking-tight mb-3 md:mb-4 leading-tight">
             Travel <span className="text-amber-50 font-normal italic">Photography</span> Suite
           </HeadingTag>
           <p className="text-slate-400 font-light text-sm md:text-base leading-relaxed">
             Real street frames, high peaks, and quiet coasts from our global expeditions.
           </p>
-        </div>
+        </motion.div>
 
         {/* Location Changing Bar — single-row scrollable on mobile, sticky on md+ */}
-        <div className="relative md:sticky md:top-20 z-30 flex justify-center mb-10 md:mb-12 px-1 sm:px-2">
-          <div className="backdrop-blur-md bg-zinc-950/90 border border-white/10 p-1.5 rounded-2xl shadow-2xl flex flex-nowrap md:flex-wrap gap-1 items-center justify-start md:justify-center max-w-full overflow-x-auto no-scrollbar">
+        <div className="relative md:sticky md:top-20 z-30 flex justify-center mb-7 md:mb-12 px-0 sm:px-2">
+          <div className="backdrop-blur-md bg-zinc-950/90 border border-white/10 p-1.5 rounded-2xl shadow-2xl flex flex-nowrap md:flex-wrap gap-1 items-center justify-start md:justify-center max-w-full overflow-x-auto snap-x snap-mandatory no-scrollbar">
             {FILTERS.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
@@ -189,7 +209,7 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
         {filteredPhotos.length > 0 && (
           <motion.div
             layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-w-6xl mx-auto"
           >
             <AnimatePresence mode="popLayout">
               {filteredPhotos.map((photo) => (
@@ -238,34 +258,34 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
                     )}
 
                     {/* Media Type Badge */}
-                    <div className="absolute top-3.5 left-3.5 z-20 flex gap-1.5">
+                    <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-20 flex gap-1.5">
                       {isVideo(photo) ? (
-                        <span className="flex items-center gap-1 px-2.5 py-1 bg-black/75 backdrop-blur-md border border-white/15 rounded-full text-[10px] font-bold text-red-400 uppercase tracking-wider font-ui shadow-md">
+                        <span className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 bg-black/75 backdrop-blur-md border border-white/15 rounded-full text-[9px] sm:text-[10px] font-bold text-red-400 uppercase tracking-wider font-ui shadow-md">
                           Video
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 px-2.5 py-1 bg-black/75 backdrop-blur-md border border-white/15 rounded-full text-[10px] font-bold text-amber-400 uppercase tracking-wider font-ui shadow-md">
+                        <span className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 bg-black/75 backdrop-blur-md border border-white/15 rounded-full text-[9px] sm:text-[10px] font-bold text-amber-400 uppercase tracking-wider font-ui shadow-md">
                           Photo
                         </span>
                       )}
                     </div>
 
                     {/* Hover Quick Action (visible affordance on touch devices) */}
-                    <div className="absolute top-3.5 right-3.5 bg-black/70 backdrop-blur-sm p-2.5 rounded-xl border border-white/15 opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 z-20 shadow-lg">
+                    <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-black/70 backdrop-blur-sm p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-white/15 opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 z-20 shadow-lg">
                       {isVideo(photo) ? (
-                        <Play size={15} className="text-white fill-white/30" />
+                        <Play size={13} className="text-white fill-white/30 sm:w-[15px] sm:h-[15px]" />
                       ) : (
-                        <ZoomIn size={15} className="text-white" />
+                        <ZoomIn size={13} className="text-white sm:w-[15px] sm:h-[15px]" />
                       )}
                     </div>
 
                     {/* Interactive Bottom Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
-                      <span className="text-[10px] uppercase tracking-widest text-amber-400 font-bold mb-1 flex items-center gap-1.5 font-ui">
-                        <MapPin size={11} className="shrink-0" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-85 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5">
+                      <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-amber-400 font-bold mb-0.5 sm:mb-1 flex items-center gap-1 sm:gap-1.5 font-ui">
+                        <MapPin size={10} className="shrink-0 sm:w-[11px] sm:h-[11px]" />
                         <span className="truncate">{photo.location}</span>
                       </span>
-                      <h3 id={`gallery-item-title-${photo.id}`} className="text-base font-serif font-semibold text-white leading-snug tracking-wide line-clamp-2">
+                      <h3 id={`gallery-item-title-${photo.id}`} className="text-xs sm:text-base font-serif font-semibold text-white leading-snug tracking-wide line-clamp-2">
                         {photo.title}
                       </h3>
                     </div>
@@ -294,7 +314,7 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
               type="button"
               id="close-lightbox-btn"
               onClick={handleCloseLightbox}
-              className="fixed top-[max(1rem,env(safe-area-inset-top))] right-4 md:top-6 md:right-6 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
+              className="fixed top-[max(1rem,env(safe-area-inset-top))] right-4 md:top-6 md:right-6 z-50 min-w-[48px] min-h-[48px] md:min-w-[44px] md:min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 active:scale-95 transition-all cursor-pointer shadow-lg flex items-center justify-center"
               aria-label="Close lightbox"
             >
               <X size={20} />
@@ -309,7 +329,7 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-8 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
+                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-8 z-50 min-w-[48px] min-h-[48px] md:min-w-[44px] md:min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 active:scale-95 transition-all cursor-pointer shadow-lg flex items-center justify-center"
                 aria-label="Previous media item"
               >
                 <ChevronLeft size={22} />
@@ -325,16 +345,26 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-8 z-50 min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg flex items-center justify-center"
+                className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-8 z-50 min-w-[48px] min-h-[48px] md:min-w-[44px] md:min-h-[44px] p-3 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/25 active:scale-95 transition-all cursor-pointer shadow-lg flex items-center justify-center"
                 aria-label="Next media item"
               >
                 <ChevronRight size={22} />
               </button>
             )}
 
+            {/* Mobile Lightbox Position Counter */}
+            {filteredPhotos.length > 1 && (
+              <div
+                aria-live="polite"
+                className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 md:hidden z-50 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-ui font-semibold text-white tabular-nums backdrop-blur-md"
+              >
+                {lightboxIndex + 1} / {filteredPhotos.length}
+              </div>
+            )}
+
             {/* Media Content Box */}
             <div
-              className="relative max-w-4xl max-h-[85vh] flex flex-col items-center justify-center"
+              className="relative w-full max-w-4xl max-h-[85vh] flex flex-col items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               {isVideo(currentPhoto) ? (
@@ -346,7 +376,7 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
                   transition={{ type: "spring", damping: 25, stiffness: 180 }}
                   src={currentPhoto.url}
                   poster={currentPhoto.thumbnailUrl}
-                  className="max-w-full max-h-[60vh] md:max-h-[65vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-zinc-950"
+                  className="max-w-full max-h-[52vh] md:max-h-[65vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-zinc-950"
                   controls
                   autoPlay
                   loop
@@ -366,29 +396,31 @@ export const PortfolioGallery = memo(({ headingAs = "h2" }: PortfolioGalleryProp
                   alt={currentPhoto.alt}
                   title={`${currentPhoto.title} — ${currentPhoto.location} Travel Photography`}
                   referrerPolicy="no-referrer"
-                  className="max-w-full max-h-[60vh] md:max-h-[65vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-zinc-950"
+                  className="max-w-full max-h-[52vh] md:max-h-[65vh] object-contain rounded-2xl border border-white/15 shadow-2xl bg-zinc-950"
                   onError={(e) => {
                     const target = e.currentTarget;
                     if (currentPhoto.fallbackUrl && target.src !== currentPhoto.fallbackUrl) {
                       target.src = currentPhoto.fallbackUrl;
                     }
                   }}
-                />
+                    loading="lazy"
+                    decoding="async"
+                  />
               )}
 
               {/* Lightbox Details */}
-              <div className="mt-5 text-center text-white max-w-xl bg-zinc-900/90 backdrop-blur-md p-5 rounded-2xl border border-white/10 shadow-2xl">
-                <div className="flex items-center justify-center gap-1.5 text-[11px] tracking-[0.2em] font-ui uppercase font-bold text-amber-400 mb-1.5">
+              <div className="mt-4 sm:mt-5 w-full text-center text-white max-w-xl bg-zinc-900/90 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border border-white/10 shadow-2xl">
+                <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.2em] font-ui uppercase font-bold text-amber-400 mb-1 sm:mb-1.5">
                   <MapPin size={12} />
                   <span>{currentPhoto.location}</span>
                 </div>
 
-                <h3 id="gallery-lightbox-title" className="text-lg md:text-xl font-serif text-white leading-tight font-semibold mb-2">
+                <h3 id="gallery-lightbox-title" className="text-base sm:text-lg md:text-xl font-serif text-white leading-tight font-semibold mb-1.5 sm:mb-2">
                   {currentPhoto.title}
                 </h3>
 
                 {currentPhoto.caption && (
-                  <p className="text-xs md:text-sm text-zinc-300 font-light leading-relaxed">
+                  <p className="text-xs md:text-sm text-zinc-300 font-light leading-relaxed line-clamp-3 md:line-clamp-none">
                     {currentPhoto.caption}
                   </p>
                 )}

@@ -28,7 +28,7 @@ export const ExploringSoonView = memo(({
 }: ExploringSoonViewProps) => {
   return (
     <div className="min-h-screen bg-bg text-text-main relative overflow-hidden font-sans selection:bg-amber-400 selection:text-black pt-24 pb-32 transition-colors duration-300">
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10">
         {/* Navigation Back Header */}
         <motion.div 
           initial={{ y: -8 }}
@@ -37,7 +37,7 @@ export const ExploringSoonView = memo(({
         >
           <button 
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 group text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             Back to Journeys
@@ -60,7 +60,9 @@ export const ExploringSoonView = memo(({
             alt={`Upcoming expedition preview for ${locationName} — ${subtitle}`} 
             title={`${locationName} — ${subtitle} Upcoming Expedition Preview`}
             className="w-full h-full object-cover brightness-[0.75]"
-            decoding="async"
+            loading="eager"
+          decoding="async"
+          fetchPriority="high"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
@@ -120,7 +122,7 @@ export const ExploringSoonView = memo(({
           <div className="pt-6 border-t border-border-main flex flex-col sm:flex-row justify-between items-center gap-4">
             <button 
               onClick={onBackToHome}
-              className="inline-flex items-center gap-2 text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 text-text-dim hover:text-accent font-ui font-semibold text-xs uppercase tracking-widest transition-colors cursor-pointer"
             >
               <ArrowLeft size={14} /> Back to Journeys
             </button>

@@ -178,7 +178,7 @@ export const ContactView = memo((_props: ContactViewProps) => {
   return (
     <div className="min-h-screen bg-bg text-text-main pt-24 pb-20 transition-colors duration-300">
       {/* 1. TOP HERO SECTION */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-16 md:mb-24">
+      <section className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-16 md:mb-24">
         {/* Background Atmospheric Card */}
         <div className="relative rounded-3xl md:rounded-[2.5rem] overflow-hidden border border-border-main bg-card-bg shadow-2xl p-6 sm:p-10 md:p-16">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-500/[0.04] via-transparent to-amber-500/[0.02] pointer-events-none" />
@@ -306,7 +306,7 @@ export const ContactView = memo((_props: ContactViewProps) => {
       </section>
 
       {/* 2. WHY LENS & LATITUDE? (TICKET CARDS SECTION) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
+      <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-20 md:mb-32">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-center">
           {/* Left Column: Heading & Narrative */}
           <div className="lg:col-span-5 space-y-6 text-left">
@@ -406,7 +406,7 @@ export const ContactView = memo((_props: ContactViewProps) => {
       </section>
 
       {/* 3. EXPEDITION & CONSULTATION PACKAGES (3-TIER PRICING CARDS - MATCHING REFERENCE SCREENSHOT 3 & 4) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
+      <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-20 md:mb-32">
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <span className="text-accent uppercase tracking-widest text-[10px] font-bold font-ui block mb-3">
             Tailored Blueprint Options
@@ -595,7 +595,7 @@ export const ContactView = memo((_props: ContactViewProps) => {
       </section>
 
       {/* 4. STORIES OF EXPLORERS / TESTIMONIALS (MATCHING REFERENCE SCREENSHOT 5) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-20 md:mb-32">
+      <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-20 md:mb-32">
         <div className="bg-card-bg border border-border-main rounded-3xl p-8 sm:p-12 md:p-16 shadow-2xl relative overflow-hidden">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-accent uppercase tracking-widest text-[10px] font-bold font-ui block mb-2">
@@ -661,7 +661,7 @@ export const ContactView = memo((_props: ContactViewProps) => {
       </section>
 
       {/* 5. INTERACTIVE CONTACT & INQUIRY FORM SECTION */}
-      <section id="contact-form-section" className="px-4 sm:px-6 lg:px-8 max-w-[92%] 2xl:max-w-[1440px] mx-auto mb-16">
+      <section id="contact-form-section" className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-16">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-14 items-start">
           {/* Left Column: Direct Studio Contact & Socials */}
           <div className="lg:col-span-5 space-y-8 text-left">

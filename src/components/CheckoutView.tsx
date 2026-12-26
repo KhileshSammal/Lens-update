@@ -325,7 +325,7 @@ export const CheckoutView = memo(
 
     return (
       <div className="min-h-screen bg-bg text-text-main pt-28 pb-24">
-        <div className="w-full max-w-[92%] 2xl:max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           <button
             type="button"
             onClick={onBackToHome}

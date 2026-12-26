@@ -128,14 +128,14 @@ const Ecosystem = ({
       />
 
       {/* Editorial Principles Divider Ribbon (replaces placeholder sponsor logos) */}
-      <div className="mb-16 md:mb-24">
+      <div className="mb-10 md:mb-24">
         <div className="relative flex overflow-hidden border-y border-border-main bg-card-bg">
           <motion.div
             animate={prefersReducedMotion ? undefined : { x: [0, -1440] }}
             transition={
               prefersReducedMotion ? undefined : { repeat: Infinity, duration: 32, ease: "linear" }
             }
-            className="flex items-center whitespace-nowrap py-5 md:py-6"
+            className="flex items-center whitespace-nowrap py-3.5 md:py-6"
           >
             {REPEATED_PRINCIPLES.map((item, i) => (
               <div
@@ -153,7 +153,7 @@ const Ecosystem = ({
       </div>
 
       {/* Digital Presets Card */}
-      <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
           <motion.div
             initial={{ x: -20 }}
@@ -229,7 +229,7 @@ const Ecosystem = ({
             transition={{ duration: 0.6 }}
             className="order-1 lg:order-2 relative"
           >
-            <div className="relative aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden border border-border-main shadow-lg always-dark">
+            <div className="relative aspect-[4/3] lg:aspect-[4/5] bg-zinc-900 rounded-2xl overflow-hidden border border-border-main shadow-lg always-dark">
               <img
                 src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80&fm=webp"
                 width={800}

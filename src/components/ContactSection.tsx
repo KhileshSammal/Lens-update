@@ -16,15 +16,15 @@ interface ContactSectionProps {
  * site navigation summary columns, and the footer newsletter signup form.
  */
 export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
-  <section id="contact" className="bg-bg py-16 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-border-main">
-    <div className="w-full max-w-[92%] 2xl:max-w-[1440px] mx-auto">
+  <section id="contact" className="bg-bg py-12 md:py-32 border-t border-border-main">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
       {/* Top Row: Editorial Intro & Collaboration Card (left) + Social Channel Cards (right) */}
       <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-start">
         <motion.div 
-          initial={{ x: -20 }}
-          whileInView={{ x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 flex flex-col justify-between"
         >
           <div>
@@ -59,10 +59,10 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
               target="_blank" 
               rel="noopener noreferrer"
               title={`${social.cta} — ${social.handle} on ${social.name}`}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="bg-card-bg border border-border-main p-6 sm:p-7 flex flex-col justify-between group rounded hover:border-accent hover:shadow-xl hover:shadow-black/5 transition-all duration-500 overflow-hidden relative"
             >
               <div>
@@ -137,7 +137,13 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
       </div>
 
       {/* Three-Column Summary Strip: Brand Summary, Quick Explore Links, Newsletter Signup */}
-      <div className="mt-16 md:mt-24 pt-12 border-t border-border-main/50 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-16 md:mt-24 pt-12 border-t border-border-main/50 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16"
+      >
         {/* Column 1: About Lens & Latitude */}
         <div className="space-y-4">
           <h3 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">About Lens &amp; Latitude</h3>
@@ -149,7 +155,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
         {/* Column 2: Explore Links (real hrefs for crawlers, smooth SPA scrolling on click) */}
         <div className="space-y-4">
           <h3 className="text-accent uppercase tracking-widest text-[10px] md:text-xs font-bold font-ui">Explore</h3>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 md:space-y-2.5 text-sm">
             <li>
               <a 
                 href="/destinations" 
@@ -160,7 +166,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                   }
                 }}
                 title="Browse India & Southeast Asia Expedition Destinations"
-                className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
+                className="min-h-[40px] md:min-h-0 inline-flex items-center text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
                 Expedition Destinations
               </a>
@@ -175,7 +181,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                   }
                 }}
                 title="Read Travel Journal Stories & Slow-Travel Guides"
-                className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
+                className="min-h-[40px] md:min-h-0 inline-flex items-center text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
                 Travel Journal &amp; Guides
               </a>
@@ -190,7 +196,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                   }
                 }}
                 title="Explore Documentary Travel Photography Portfolio"
-                className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
+                className="min-h-[40px] md:min-h-0 inline-flex items-center text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
                 Travel Photography Portfolio
               </a>
@@ -205,7 +211,7 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
                   }
                 }}
                 title="Read About Travel Photographer Khilesh Sammal"
-                className="text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
+                className="min-h-[40px] md:min-h-0 inline-flex items-center text-text-dim hover:text-accent font-sans transition-colors cursor-pointer"
               >
                 About Khilesh Sammal
               </a>
@@ -221,18 +227,18 @@ export const ContactSection = memo(({ onNavigate }: ContactSectionProps) => (
           </p>
           <NewsletterForm />
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom Contact Actions Bar */}
-      <div className="mt-16 pt-8 border-t border-border-main flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="mt-12 md:mt-16 pt-8 border-t border-border-main flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
         <div className="text-[10px] md:text-sm uppercase tracking-[0.2em] md:tracking-[0.4em] text-accent font-bold font-ui flex items-center gap-3">
           <Globe size={20} /> <span>Lens &amp; Latitude — <time dateTime="2026">2026</time></span>
         </div>
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-          <a href="mailto:khileshsammal.business@gmail.com" title="Send email inquiry to Khilesh Sammal" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 md:gap-8">
+          <a href="mailto:khileshsammal.business@gmail.com" title="Send email inquiry to Khilesh Sammal" className="min-h-[44px] md:min-h-0 inline-flex items-center text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
             Email Khilesh Sammal
           </a>
-          <a href="mailto:khileshsammal.business@gmail.com" title="Inquire about brand collaborations and photo licensing" className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
+          <a href="mailto:khileshsammal.business@gmail.com" title="Inquire about brand collaborations and photo licensing" className="min-h-[44px] md:min-h-0 inline-flex items-center text-[10px] uppercase tracking-widest font-bold font-ui hover:text-accent transition-colors text-text-main">
             Brand Collaborations &amp; Licensing
           </a>
         </div>

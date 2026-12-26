@@ -148,7 +148,7 @@ export const NewsletterPromptModal = memo(() => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={handleDismiss}
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45 backdrop-blur-[2px]"
         >
           <motion.div
             role="dialog"
@@ -160,7 +160,7 @@ export const NewsletterPromptModal = memo(() => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-md bg-card-bg border border-border-main rounded-xl shadow-2xl p-6 sm:p-7 text-text-main"
+            className="w-full max-w-md bg-card-bg border border-border-main rounded-t-2xl sm:rounded-xl shadow-2xl p-5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-7 text-text-main"
           >
             <div className="flex items-start justify-between gap-4 mb-3">
               <div className="flex items-center gap-2 text-xs text-text-dim font-sans">
@@ -175,7 +175,7 @@ export const NewsletterPromptModal = memo(() => {
                 onClick={handleDismiss}
                 aria-label="Dismiss newsletter invitation"
                 title="Close newsletter prompt"
-                className="-mt-1.5 -mr-1.5 w-10 h-10 flex items-center justify-center rounded-lg text-text-dim hover:text-text-main hover:bg-border-main/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="-mt-1.5 -mr-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-text-dim hover:text-text-main hover:bg-border-main/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <X size={16} aria-hidden="true" />
               </button>
@@ -251,12 +251,12 @@ export const NewsletterPromptModal = memo(() => {
                       placeholder="you@example.com"
                       aria-label="Email address for exclusive travel blueprints"
                       toolparamdescription="Email address to receive exclusive travel blueprints"
-                      className="w-full min-h-[42px] bg-bg border border-border-main rounded-lg px-3.5 py-2 text-sm text-text-main placeholder:text-text-dim/60 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 font-sans transition-colors disabled:opacity-50"
+                      className="w-full min-h-[44px] bg-bg border border-border-main rounded-lg px-3.5 py-2 text-sm text-text-main placeholder:text-text-dim/60 focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 font-sans transition-colors disabled:opacity-50"
                     />
                     <button
                       type="submit"
                       disabled={loading}
-                      className="min-h-[42px] px-4 py-2 bg-[#ffcc00] hover:bg-[#f5c400] text-zinc-950 rounded-lg text-xs font-ui font-bold tracking-wider uppercase whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="min-h-[44px] px-4 py-2 bg-[#ffcc00] hover:bg-[#f5c400] text-zinc-950 rounded-lg text-xs font-ui font-bold tracking-wider uppercase whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <span>{loading ? "Joining..." : "Subscribe"}</span>
                       {!loading && <ArrowRight size={13} aria-hidden="true" />}

@@ -150,11 +150,11 @@ export const TripCopyBanner = memo(
             role="dialog"
             aria-modal="true"
             aria-label={`Request custom ${destination} itinerary`}
-            className="fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             onClick={() => setIsOpen(false)}
           >
             <div
-              className="w-full max-w-lg rounded-xl bg-card-bg border border-border-main p-6 shadow-2xl space-y-5"
+              className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-xl bg-card-bg border border-border-main p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4 border-b border-border-main pb-4">
@@ -168,7 +168,7 @@ export const TripCopyBanner = memo(
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close modal"
-                  className="p-2 text-text-dim hover:text-text-main cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center text-text-dim hover:text-text-main cursor-pointer"
                 >
                   <X size={18} />
                 </button>
