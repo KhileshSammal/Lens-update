@@ -1,21 +1,63 @@
-import {
-  getSupabaseClient,
-  handleDatabaseError,
-  isSupabaseConfigured,
-  OperationType,
-} from "../supabase";
-
 const VALID_ID_REGEX = /^[a-zA-Z0-9_-]+$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function requireSupabaseClient() {
-  const supabase = await getSupabaseClient();
-  if (!supabase) {
-    throw new Error(
-      "Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment."
-    );
+const STORAGE_KEYS = {
+  subscribers: "ll_local_subscribers",
+  comments: "ll_local_comments",
+  inquiries: "ll_local_inquiries",
+  orders: "ll_local_orders",
+} as const;
+
+type StoreKey = keyof typeof STORAGE_KEYS;
+const MAX_LOCAL_RECORDS = 500;
+
+const listeners: Record<StoreKey, Set<() => void>> = {
+  subscribers: new Set(),
+  comments: new Set(),
+  inquiries: new Set(),
+  orders: new Set(),
+};
+
+function notifyStore(key: StoreKey): void {
+  for (const cb of listeners[key]) {
+    try {
+      cb();
+    } catch {
+      // Ignore listener errors so remaining subscribers still update
+    }
   }
-  return supabase;
+}
+
+function subscribeStore(key: StoreKey, cb: () => void): () => void {
+  listeners[key].add(cb);
+  return () => {
+    listeners[key].delete(cb);
+  };
+}
+
+function readLocalList<T>(key: StoreKey): T[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS[key]);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalList<T>(key: StoreKey, rows: T[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEYS[key],
+      JSON.stringify(rows.slice(0, MAX_LOCAL_RECORDS))
+    );
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+  notifyStore(key);
 }
 
 /**
@@ -28,7 +70,7 @@ function makeSafeId(prefix: string): string {
 }
 
 /**
- * Sanitizes article slugs so queries stay safe and within PostgreSQL field limits.
+ * Sanitizes article slugs so local records stay safe and bounded.
  */
 function sanitizePostId(raw: string): string {
   const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 128);
@@ -96,65 +138,8 @@ export function toMillis(val: unknown): number {
   return Date.now();
 }
 
-function mapCommentRow(row: Record<string, unknown>, fallbackPostId = ""): DbBlogComment {
-  const ms = toMillis(row.created_at);
-  return {
-    id: String(row.id || ""),
-    postId: String(row.post_id || fallbackPostId),
-    authorName: String(row.author_name || "Fellow Explorer"),
-    authorUid: row.author_uid ? String(row.author_uid) : null,
-    comment: String(row.comment || ""),
-    status: row.status === "hidden" ? "hidden" : "published",
-    createdAtMs: ms,
-    dateLabel: new Date(ms).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }),
-  };
-}
-
-function mapSubscriberRow(row: Record<string, unknown>): DbNewsletterSubscriber {
-  return {
-    id: String(row.id || ""),
-    email: String(row.email || ""),
-    source: row.source === "modal" || row.source === "webmcp" ? row.source : "footer",
-    status: row.status === "unsubscribed" ? "unsubscribed" : "active",
-    subscribedAtMs: toMillis(row.subscribed_at),
-  };
-}
-
-function mapInquiryRow(row: Record<string, unknown>): DbTravelInquiry {
-  return {
-    id: String(row.id || ""),
-    name: String(row.name || ""),
-    email: String(row.email || ""),
-    destination: String(row.destination || ""),
-    travelers: String(row.travelers || ""),
-    travelWindow: String(row.travel_window || ""),
-    inquiryType: String(row.inquiry_type || ""),
-    message: String(row.message || ""),
-    userId: row.user_id ? String(row.user_id) : null,
-    status: row.status === "reviewed" || row.status === "archived" ? row.status : "new",
-    createdAtMs: toMillis(row.created_at),
-  };
-}
-
-function mapOrderRow(row: Record<string, unknown>): DbShopOrder {
-  return {
-    id: String(row.id || ""),
-    userId: row.user_id ? String(row.user_id) : null,
-    customerEmail: row.customer_email ? String(row.customer_email) : null,
-    itemCount: Number(row.item_count || 0),
-    totalInr: Number(row.total_inr || 0),
-    itemSummary: String(row.item_summary || ""),
-    status: row.status === "completed" || row.status === "cancelled" ? row.status : "pending",
-    createdAtMs: toMillis(row.created_at),
-  };
-}
-
 // ==========================================================================
-// NEWSLETTER SUBSCRIBERS
+// NEWSLETTER SUBSCRIBERS (localStorage)
 // ==========================================================================
 
 export async function subscribeNewsletterInDb(
@@ -166,23 +151,19 @@ export async function subscribeNewsletterInDb(
     throw new Error("Please enter a valid email address.");
   }
 
-  const subscriberId = makeSafeId("sub");
-  const path = `newsletter_subscribers/${subscriberId}`;
-
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase.from("newsletter_subscribers").insert({
-      id: subscriberId,
+  const current = readLocalList<DbNewsletterSubscriber>("subscribers");
+  const exists = current.some((row) => row.email === email && row.status === "active");
+  if (!exists) {
+    const entry: DbNewsletterSubscriber = {
+      id: makeSafeId("sub"),
       email,
       source,
       status: "active",
-      subscribed_at: new Date().toISOString(),
-    });
-    if (error) throw error;
-    return email;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.CREATE, path);
+      subscribedAtMs: Date.now(),
+    };
+    writeLocalList("subscribers", [entry, ...current]);
   }
+  return email;
 }
 
 export async function updateNewsletterSubscriberStatusInDb(
@@ -190,36 +171,22 @@ export async function updateNewsletterSubscriberStatusInDb(
   status: "active" | "unsubscribed"
 ): Promise<void> {
   if (!VALID_ID_REGEX.test(subscriberId)) return;
-  const path = `newsletter_subscribers/${subscriberId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase
-      .from("newsletter_subscribers")
-      .update({ status })
-      .eq("id", subscriberId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.UPDATE, path);
-  }
+  const current = readLocalList<DbNewsletterSubscriber>("subscribers");
+  const next = current.map((row) => (row.id === subscriberId ? { ...row, status } : row));
+  writeLocalList("subscribers", next);
 }
 
 export async function deleteNewsletterSubscriberInDb(subscriberId: string): Promise<void> {
   if (!VALID_ID_REGEX.test(subscriberId)) return;
-  const path = `newsletter_subscribers/${subscriberId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase
-      .from("newsletter_subscribers")
-      .delete()
-      .eq("id", subscriberId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.DELETE, path);
-  }
+  const current = readLocalList<DbNewsletterSubscriber>("subscribers");
+  writeLocalList(
+    "subscribers",
+    current.filter((row) => row.id !== subscriberId)
+  );
 }
 
 // ==========================================================================
-// BLOG COMMENTS
+// BLOG COMMENTS (localStorage)
 // ==========================================================================
 
 export async function postBlogCommentInDb(params: {
@@ -235,25 +202,26 @@ export async function postBlogCommentInDb(params: {
     throw new Error("Please enter at least 2 characters in your comment.");
   }
 
+  const nowMs = Date.now();
   const commentId = makeSafeId("cmt");
-  const path = `blog_comments/${commentId}`;
+  const entry: DbBlogComment = {
+    id: commentId,
+    postId,
+    authorName,
+    authorUid: params.authorUid ? params.authorUid.slice(0, 128) : null,
+    comment,
+    status: "published",
+    createdAtMs: nowMs,
+    dateLabel: new Date(nowMs).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+  };
 
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase.from("blog_comments").insert({
-      id: commentId,
-      post_id: postId,
-      author_name: authorName,
-      author_uid: params.authorUid ? params.authorUid.slice(0, 128) : null,
-      comment,
-      status: "published",
-      created_at: new Date().toISOString(),
-    });
-    if (error) throw error;
-    return commentId;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.CREATE, path);
-  }
+  const current = readLocalList<DbBlogComment>("comments");
+  writeLocalList("comments", [entry, ...current]);
+  return commentId;
 }
 
 export async function updateBlogCommentStatusInDb(
@@ -261,112 +229,45 @@ export async function updateBlogCommentStatusInDb(
   status: "published" | "hidden"
 ): Promise<void> {
   if (!VALID_ID_REGEX.test(commentId)) return;
-  const path = `blog_comments/${commentId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase
-      .from("blog_comments")
-      .update({ status })
-      .eq("id", commentId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.UPDATE, path);
-  }
+  const current = readLocalList<DbBlogComment>("comments");
+  const next = current.map((row) => (row.id === commentId ? { ...row, status } : row));
+  writeLocalList("comments", next);
 }
 
 export async function deleteBlogCommentInDb(commentId: string): Promise<void> {
   if (!VALID_ID_REGEX.test(commentId)) return;
-  const path = `blog_comments/${commentId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase.from("blog_comments").delete().eq("id", commentId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.DELETE, path);
-  }
+  const current = readLocalList<DbBlogComment>("comments");
+  writeLocalList(
+    "comments",
+    current.filter((row) => row.id !== commentId)
+  );
 }
 
 /**
- * Opens a real-time Supabase Postgres subscription for published comments belonging to `postId`.
+ * Subscribes to published local comments belonging to `postId`.
  * Returns an unsubscribe function to clean up the listener when leaving the article.
  */
 export function subscribePostComments(
   postId: string,
   onData: (comments: DbBlogComment[]) => void,
-  onErr?: (err: unknown) => void
+  _onErr?: (err: unknown) => void
 ): () => void {
-  if (!isSupabaseConfigured()) {
-    onData([]);
-    return () => {};
-  }
-
   const safePostId = sanitizePostId(postId);
-  const path = "blog_comments";
-  let active = true;
-  let cleanup = () => {};
 
-  const fetchComments = async () => {
-    const supabase = await getSupabaseClient();
-    if (!supabase || !active) return null;
-
-    const { data, error } = await supabase
-      .from(path)
-      .select("id,post_id,author_name,author_uid,comment,status,created_at")
-      .eq("post_id", safePostId)
-      .eq("status", "published")
-      .order("created_at", { ascending: false })
-      .limit(100);
-
-    if (!active) return supabase;
-    if (error) {
-      if (onErr) onErr(error);
-      else handleDatabaseError(error, OperationType.LIST, path);
-      return supabase;
-    }
-
-    onData((data || []).map((row) => mapCommentRow(row as Record<string, unknown>, safePostId)));
-    return supabase;
+  const emit = () => {
+    const rows = readLocalList<DbBlogComment>("comments")
+      .filter((row) => row.postId === safePostId && row.status === "published")
+      .sort((a, b) => b.createdAtMs - a.createdAtMs)
+      .slice(0, 100);
+    onData(rows);
   };
 
-  void fetchComments()
-    .then((supabase) => {
-      if (!active || !supabase) return;
-      const channel = supabase
-        .channel(`blog-comments-${safePostId}`)
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: path,
-            filter: `post_id=eq.${safePostId}`,
-          },
-          () => {
-            if (active) {
-              void fetchComments().catch((err) => {
-                if (active && onErr) onErr(err);
-              });
-            }
-          }
-        )
-        .subscribe();
-
-      cleanup = () => {
-        void supabase.removeChannel(channel);
-      };
-    })
-    .catch((err) => {
-      if (active && onErr) onErr(err);
-    });
-
-  return () => {
-    active = false;
-    cleanup();
-  };
+  emit();
+  return subscribeStore("comments", emit);
 }
 
 // ==========================================================================
-// TRAVEL INQUIRIES
+// TRAVEL INQUIRIES (localStorage)
 // ==========================================================================
 
 export async function submitTravelInquiryInDb(params: {
@@ -396,30 +297,23 @@ export async function submitTravelInquiryInDb(params: {
   }
 
   const inquiryId = makeSafeId("inq");
-  const path = `travel_inquiries/${inquiryId}`;
-  const nowIso = new Date().toISOString();
+  const entry: DbTravelInquiry = {
+    id: inquiryId,
+    name,
+    email,
+    destination,
+    travelers,
+    travelWindow,
+    inquiryType,
+    message,
+    userId: params.userId ? params.userId.slice(0, 128) : null,
+    status: "new",
+    createdAtMs: Date.now(),
+  };
 
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase.from("travel_inquiries").insert({
-      id: inquiryId,
-      name,
-      email,
-      destination,
-      travelers,
-      travel_window: travelWindow,
-      inquiry_type: inquiryType,
-      message,
-      user_id: params.userId ? params.userId.slice(0, 128) : null,
-      status: "new",
-      created_at: nowIso,
-      updated_at: nowIso,
-    });
-    if (error) throw error;
-    return inquiryId;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.CREATE, path);
-  }
+  const current = readLocalList<DbTravelInquiry>("inquiries");
+  writeLocalList("inquiries", [entry, ...current]);
+  return inquiryId;
 }
 
 export async function updateInquiryStatusInDb(
@@ -427,21 +321,13 @@ export async function updateInquiryStatusInDb(
   status: "new" | "reviewed" | "archived"
 ): Promise<void> {
   if (!VALID_ID_REGEX.test(inquiryId)) return;
-  const path = `travel_inquiries/${inquiryId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase
-      .from("travel_inquiries")
-      .update({ status, updated_at: new Date().toISOString() })
-      .eq("id", inquiryId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.UPDATE, path);
-  }
+  const current = readLocalList<DbTravelInquiry>("inquiries");
+  const next = current.map((row) => (row.id === inquiryId ? { ...row, status } : row));
+  writeLocalList("inquiries", next);
 }
 
 // ==========================================================================
-// SHOP ORDERS
+// SHOP ORDERS (localStorage)
 // ==========================================================================
 
 export async function createShopOrderInDb(params: {
@@ -461,27 +347,20 @@ export async function createShopOrderInDb(params: {
   const itemSummary = (params.itemSummary.trim() || "Field Kit Selection").slice(0, 1000);
 
   const orderId = makeSafeId("ord");
-  const path = `shop_orders/${orderId}`;
-  const nowIso = new Date().toISOString();
+  const entry: DbShopOrder = {
+    id: orderId,
+    userId: params.userId ? params.userId.slice(0, 128) : null,
+    customerEmail: safeEmail,
+    itemCount,
+    totalInr,
+    itemSummary,
+    status: "pending",
+    createdAtMs: Date.now(),
+  };
 
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase.from("shop_orders").insert({
-      id: orderId,
-      user_id: params.userId ? params.userId.slice(0, 128) : null,
-      customer_email: safeEmail,
-      item_count: itemCount,
-      total_inr: totalInr,
-      item_summary: itemSummary,
-      status: "pending",
-      created_at: nowIso,
-      updated_at: nowIso,
-    });
-    if (error) throw error;
-    return orderId;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.CREATE, path);
-  }
+  const current = readLocalList<DbShopOrder>("orders");
+  writeLocalList("orders", [entry, ...current]);
+  return orderId;
 }
 
 export async function updateOrderStatusInDb(
@@ -489,21 +368,13 @@ export async function updateOrderStatusInDb(
   status: "pending" | "completed" | "cancelled"
 ): Promise<void> {
   if (!VALID_ID_REGEX.test(orderId)) return;
-  const path = `shop_orders/${orderId}`;
-  try {
-    const supabase = await requireSupabaseClient();
-    const { error } = await supabase
-      .from("shop_orders")
-      .update({ status, updated_at: new Date().toISOString() })
-      .eq("id", orderId);
-    if (error) throw error;
-  } catch (error) {
-    handleDatabaseError(error, OperationType.UPDATE, path);
-  }
+  const current = readLocalList<DbShopOrder>("orders");
+  const next = current.map((row) => (row.id === orderId ? { ...row, status } : row));
+  writeLocalList("orders", next);
 }
 
 // ==========================================================================
-// CONSOLE & ADMIN REALTIME SUBSCRIPTIONS
+// CONSOLE & ADMIN SUBSCRIPTIONS (localStorage)
 // ==========================================================================
 
 export function subscribeConsoleCollections(params: {
@@ -514,97 +385,39 @@ export function subscribeConsoleCollections(params: {
   onSubscribers: (rows: DbNewsletterSubscriber[]) => void;
   onComments: (rows: DbBlogComment[]) => void;
 }): () => void {
-  if (!isSupabaseConfigured()) {
-    return () => {};
-  }
-
-  let active = true;
-  let cleanup = () => {};
-
-  const loadAll = async () => {
-    const supabase = await getSupabaseClient();
-    if (!supabase || !active) return null;
-
-    const inqQuery = params.isAdmin
-      ? supabase.from("travel_inquiries").select("*").order("created_at", { ascending: false }).limit(250)
-      : supabase
-          .from("travel_inquiries")
-          .select("*")
-          .eq("user_id", params.userId)
-          .order("created_at", { ascending: false })
-          .limit(250);
-
-    const ordQuery = params.isAdmin
-      ? supabase.from("shop_orders").select("*").order("created_at", { ascending: false }).limit(250)
-      : supabase
-          .from("shop_orders")
-          .select("*")
-          .eq("user_id", params.userId)
-          .order("created_at", { ascending: false })
-          .limit(250);
-
-    const [inqRes, ordRes] = await Promise.all([inqQuery, ordQuery]);
-    if (!active) return supabase;
-    if (inqRes.error) handleDatabaseError(inqRes.error, OperationType.LIST, "travel_inquiries");
-    if (ordRes.error) handleDatabaseError(ordRes.error, OperationType.LIST, "shop_orders");
-
-    params.onInquiries((inqRes.data || []).map((r) => mapInquiryRow(r as Record<string, unknown>)));
-    params.onOrders((ordRes.data || []).map((r) => mapOrderRow(r as Record<string, unknown>)));
-
-    if (params.isAdmin) {
-      const [subRes, cmtRes] = await Promise.all([
-        supabase
-          .from("newsletter_subscribers")
-          .select("*")
-          .order("subscribed_at", { ascending: false })
-          .limit(250),
-        supabase
-          .from("blog_comments")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(250),
-      ]);
-      if (!active) return supabase;
-      if (subRes.error) {
-        handleDatabaseError(subRes.error, OperationType.LIST, "newsletter_subscribers");
-      }
-      if (cmtRes.error) handleDatabaseError(cmtRes.error, OperationType.LIST, "blog_comments");
-
-      params.onSubscribers(
-        (subRes.data || []).map((r) => mapSubscriberRow(r as Record<string, unknown>))
-      );
-      params.onComments((cmtRes.data || []).map((r) => mapCommentRow(r as Record<string, unknown>)));
-    }
-
-    return supabase;
+  const emitInquiries = () => {
+    const rows = readLocalList<DbTravelInquiry>("inquiries");
+    params.onInquiries(params.isAdmin ? rows : rows.filter((r) => r.userId === params.userId));
+  };
+  const emitOrders = () => {
+    const rows = readLocalList<DbShopOrder>("orders");
+    params.onOrders(params.isAdmin ? rows : rows.filter((r) => r.userId === params.userId));
+  };
+  const emitSubscribers = () => {
+    if (params.isAdmin) params.onSubscribers(readLocalList<DbNewsletterSubscriber>("subscribers"));
+  };
+  const emitComments = () => {
+    if (params.isAdmin) params.onComments(readLocalList<DbBlogComment>("comments"));
   };
 
-  void loadAll()
-    .then((supabase) => {
-      if (!active || !supabase) return;
-      const channel = supabase.channel(`db-console-${params.userId}-${params.isAdmin ? "adm" : "usr"}`);
-      const tables = params.isAdmin
-        ? ["travel_inquiries", "shop_orders", "newsletter_subscribers", "blog_comments"]
-        : ["travel_inquiries", "shop_orders"];
+  emitInquiries();
+  emitOrders();
+  emitSubscribers();
+  emitComments();
 
-      for (const table of tables) {
-        channel.on("postgres_changes", { event: "*", schema: "public", table }, () => {
-          if (active) void loadAll().catch((e) => console.warn("Console refresh failed:", e));
-        });
-      }
-      channel.subscribe();
-
-      cleanup = () => {
-        void supabase.removeChannel(channel);
-      };
-    })
-    .catch((err) => {
-      console.error("Database console subscription error:", err);
-    });
+  const unsubs = [
+    subscribeStore("inquiries", emitInquiries),
+    subscribeStore("orders", emitOrders),
+    ...(params.isAdmin
+      ? [
+          subscribeStore("subscribers", emitSubscribers),
+          subscribeStore("comments", emitComments),
+        ]
+      : []),
+  ];
 
   return () => {
-    active = false;
-    cleanup();
+    for (const unsub of unsubs) unsub();
   };
 }
 
@@ -615,103 +428,28 @@ export function subscribeAdminPortalCollections(params: {
   onComments: (rows: DbBlogComment[]) => void;
   onSettled: () => void;
 }): () => void {
-  if (!isSupabaseConfigured()) {
-    params.onSettled();
-    return () => {};
-  }
+  const emitSubscribers = () =>
+    params.onSubscribers(readLocalList<DbNewsletterSubscriber>("subscribers"));
+  const emitInquiries = () =>
+    params.onInquiries(readLocalList<DbTravelInquiry>("inquiries"));
+  const emitOrders = () => params.onOrders(readLocalList<DbShopOrder>("orders"));
+  const emitComments = () => params.onComments(readLocalList<DbBlogComment>("comments"));
 
-  let active = true;
-  let cleanup = () => {};
+  emitSubscribers();
+  emitInquiries();
+  emitOrders();
+  emitComments();
+  params.onSettled();
 
-  const loadAdminTables = async () => {
-    const supabase = await getSupabaseClient();
-    if (!supabase || !active) {
-      params.onSettled();
-      return null;
-    }
-
-    const [subRes, inqRes, ordRes, cmtRes] = await Promise.all([
-      supabase
-        .from("newsletter_subscribers")
-        .select("*")
-        .order("subscribed_at", { ascending: false })
-        .limit(500),
-      supabase
-        .from("travel_inquiries")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500),
-      supabase
-        .from("shop_orders")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500),
-      supabase
-        .from("blog_comments")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500),
-    ]);
-
-    if (!active) return supabase;
-    if (subRes.error) {
-      params.onSettled();
-      handleDatabaseError(subRes.error, OperationType.LIST, "newsletter_subscribers");
-    }
-    if (inqRes.error) {
-      params.onSettled();
-      handleDatabaseError(inqRes.error, OperationType.LIST, "travel_inquiries");
-    }
-    if (ordRes.error) {
-      params.onSettled();
-      handleDatabaseError(ordRes.error, OperationType.LIST, "shop_orders");
-    }
-    if (cmtRes.error) {
-      params.onSettled();
-      handleDatabaseError(cmtRes.error, OperationType.LIST, "blog_comments");
-    }
-
-    params.onSubscribers(
-      (subRes.data || []).map((r) => mapSubscriberRow(r as Record<string, unknown>))
-    );
-    params.onInquiries((inqRes.data || []).map((r) => mapInquiryRow(r as Record<string, unknown>)));
-    params.onOrders((ordRes.data || []).map((r) => mapOrderRow(r as Record<string, unknown>)));
-    params.onComments((cmtRes.data || []).map((r) => mapCommentRow(r as Record<string, unknown>)));
-    params.onSettled();
-
-    return supabase;
-  };
-
-  void loadAdminTables()
-    .then((supabase) => {
-      if (!active || !supabase) return;
-      const channel = supabase.channel("admin-portal-collections");
-      for (const table of [
-        "newsletter_subscribers",
-        "travel_inquiries",
-        "shop_orders",
-        "blog_comments",
-      ]) {
-        channel.on("postgres_changes", { event: "*", schema: "public", table }, () => {
-          if (active) {
-            void loadAdminTables().catch((e) => console.warn("Admin portal refresh failed:", e));
-          }
-        });
-      }
-      channel.subscribe();
-
-      cleanup = () => {
-        void supabase.removeChannel(channel);
-      };
-    })
-    .catch((err) => {
-      console.error("Admin portal subscription error:", err);
-      params.onSettled();
-    });
+  const unsubs = [
+    subscribeStore("subscribers", emitSubscribers),
+    subscribeStore("inquiries", emitInquiries),
+    subscribeStore("orders", emitOrders),
+    subscribeStore("comments", emitComments),
+  ];
 
   return () => {
-    active = false;
-    cleanup();
+    for (const unsub of unsubs) unsub();
   };
 }
 
@@ -719,67 +457,8 @@ export function subscribeAdminNewsletterSubscribers(params: {
   onData: (rows: DbNewsletterSubscriber[]) => void;
   onSettled: () => void;
 }): () => void {
-  if (!isSupabaseConfigured()) {
-    params.onSettled();
-    return () => {};
-  }
-
-  let active = true;
-  let cleanup = () => {};
-
-  const loadSubscribers = async () => {
-    const supabase = await getSupabaseClient();
-    if (!supabase || !active) {
-      params.onSettled();
-      return null;
-    }
-
-    const { data, error } = await supabase
-      .from("newsletter_subscribers")
-      .select("*")
-      .order("subscribed_at", { ascending: false })
-      .limit(500);
-
-    if (!active) return supabase;
-    if (error) {
-      params.onSettled();
-      handleDatabaseError(error, OperationType.LIST, "newsletter_subscribers");
-    }
-
-    params.onData((data || []).map((r) => mapSubscriberRow(r as Record<string, unknown>)));
-    params.onSettled();
-    return supabase;
-  };
-
-  void loadSubscribers()
-    .then((supabase) => {
-      if (!active || !supabase) return;
-      const channel = supabase
-        .channel("admin-newsletter-subscribers")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "newsletter_subscribers" },
-          () => {
-            if (active) {
-              void loadSubscribers().catch((e) =>
-                console.warn("Admin newsletter refresh failed:", e)
-              );
-            }
-          }
-        )
-        .subscribe();
-
-      cleanup = () => {
-        void supabase.removeChannel(channel);
-      };
-    })
-    .catch((err) => {
-      console.error("Admin newsletter subscription error:", err);
-      params.onSettled();
-    });
-
-  return () => {
-    active = false;
-    cleanup();
-  };
+  const emit = () => params.onData(readLocalList<DbNewsletterSubscriber>("subscribers"));
+  emit();
+  params.onSettled();
+  return subscribeStore("subscribers", emit);
 }

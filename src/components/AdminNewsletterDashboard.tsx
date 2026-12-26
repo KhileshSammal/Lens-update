@@ -664,7 +664,7 @@ export const AdminNewsletterDashboard: React.FC<AdminNewsletterDashboardProps> =
                   Cumulative Subscriber Growth &amp; Daily Velocity
                 </h2>
                 <p className="text-xs text-text-dim font-sans">
-                  Live Supabase signups from newsletter_subscribers ({analytics.series.length} days shown)
+                  Saved newsletter signups ({analytics.series.length} days shown)
                 </p>
               </div>
               <div className="flex items-center gap-4 text-[11px] font-mono text-text-dim">

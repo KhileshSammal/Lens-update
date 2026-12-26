@@ -886,7 +886,7 @@ export const BlogArchive = memo(
                         </button>
                         {commentSubmitted && (
                           <span className="text-xs text-emerald-400 font-ui font-semibold flex items-center gap-1.5 animate-fade-in">
-                            <CheckCircle2 size={14} /> Thank you! Your reflection is saved to Supabase.
+                            <CheckCircle2 size={14} /> Thank you! Your reflection is saved on this device.
                           </span>
                         )}
                         {commentError && (

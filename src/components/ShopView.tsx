@@ -419,7 +419,7 @@ export const ShopView = memo(
         setReviewError(
           err instanceof Error
             ? err.message
-            : "Reviews require Supabase to be configured. Please try again later."
+            : "Unable to save your review right now. Please try again later."
         );
       } finally {
         setReviewSubmitting(false);

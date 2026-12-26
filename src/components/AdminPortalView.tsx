@@ -75,8 +75,6 @@ interface BackendOverviewData {
     stripeMode: "live" | "test" | "unconfigured";
     indexNowConfigured: boolean;
     databaseProvider: string;
-    supabaseConfigured: boolean;
-    supabaseHost: string;
     appOrigin: string;
   };
   counters: {
@@ -715,7 +713,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                         Backend Server &amp; Integration Status
                       </h2>
                       <p className="text-xs text-text-dim font-sans">
-                        Authenticated via Supabase Bearer Token verification (/api/admin/overview)
+                        Protected backend status summary (/api/admin/overview)
                       </p>
                     </div>
                     {backendData && (
@@ -737,20 +735,6 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                         <div className="flex justify-between pt-2 first:pt-0">
                           <dt className="text-text-dim">Database Engine</dt>
                           <dd className="font-mono text-text-main">{backendData.integrations.databaseProvider}</dd>
-                        </div>
-                        <div className="flex justify-between pt-2">
-                          <dt className="text-text-dim">Supabase Status</dt>
-                          <dd
-                            className={`font-mono font-semibold truncate max-w-[230px] ${
-                              backendData.integrations.supabaseConfigured
-                                ? "text-emerald-400"
-                                : "text-amber-400"
-                            }`}
-                          >
-                            {backendData.integrations.supabaseConfigured
-                              ? `Connected (${backendData.integrations.supabaseHost})`
-                              : "Unconfigured"}
-                          </dd>
                         </div>
                         <div className="flex justify-between pt-2">
                           <dt className="text-text-dim">Gemini AI Advisor</dt>

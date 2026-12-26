@@ -7,7 +7,6 @@ import { createServer as createViteServer } from "vite";
 import Stripe from "stripe";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   isKnownRoute,
   getSeoMetadata,
@@ -34,57 +33,6 @@ let stripeClient: Stripe | null = null;
 let aiClient: GoogleGenAI | null = null;
 // Memoized /llms-full.txt payload (content is static at runtime, so we build it only once)
 let cachedLlmsFullTxt: string | null = null;
-
-function getSupabaseServerConfig(): { url: string; key: string; host: string } {
-  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
-  const key = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    process.env.VITE_SUPABASE_ANON_KEY ||
-    ""
-  ).trim();
-  const isValid =
-    Boolean(url) &&
-    Boolean(key) &&
-    !url.includes("YOUR_PROJECT_REF") &&
-    !key.includes("YOUR_SUPABASE_");
-
-  let host = "Not configured";
-  if (isValid) {
-    try {
-      host = new URL(url).host;
-    } catch {
-      host = "Configured";
-    }
-  }
-  return {
-    url: isValid ? url : "",
-    key: isValid ? key : "",
-    host,
-  };
-}
-
-let supabaseServerClient: SupabaseClient | null = null;
-
-/**
- * Returns the cached server-side Supabase client used by /api/admin/* routes
- * to verify Supabase Bearer access tokens cleanly against Supabase Auth.
- */
-function getSupabaseAdminClient(): SupabaseClient | null {
-  const { url, key } = getSupabaseServerConfig();
-  if (!url || !key) {
-    return null;
-  }
-  if (!supabaseServerClient) {
-    supabaseServerClient = createClient(url, key, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
-  }
-  return supabaseServerClient;
-}
 
 /**
  * Lazily creates and caches the Stripe SDK client if a valid secret key is configured.
@@ -452,13 +400,12 @@ async function startServer() {
   /**
    * Express middleware protecting all /api/admin/* endpoints:
    * 1) Rejects untrusted cross-origin requests.
-   * 2) Extracts and verifies the Supabase Bearer access token on the server.
-   * 3) Confirms the verified email matches the single authorized ADMIN_EMAIL.
+   * 2) Returns 503 while cloud authentication is disabled.
    */
   const requireAdminAuth = async (
     req: express.Request,
     res: express.Response,
-    next: express.NextFunction
+    _next: express.NextFunction
   ) => {
     try {
       res.setHeader("Vary", "Authorization, Origin");
@@ -474,43 +421,11 @@ async function startServer() {
         }
       }
 
-      const authHeader = req.get("authorization") || "";
-      if (!authHeader.startsWith("Bearer ")) {
-        return res.status(401).json({ error: "Authentication required. Missing Bearer token." });
-      }
-      const idToken = authHeader.slice(7).trim();
-      if (!idToken || idToken.length > 4096) {
-        return res.status(401).json({ error: "Invalid authorization token format." });
-      }
-
-      const supabaseAdmin = getSupabaseAdminClient();
-      if (!supabaseAdmin) {
-        return res.status(503).json({ error: "Supabase authentication is not configured on the server." });
-      }
-
-      const { data, error } = await supabaseAdmin.auth.getUser(idToken);
-      const user = data?.user;
-      if (error || !user) {
-        return res.status(401).json({ error: "Invalid or expired Supabase session token." });
-      }
-
-      const isVerified = Boolean(
-        user.email_confirmed_at ||
-          user.confirmed_at ||
-          user.app_metadata?.provider === "google"
-      );
-      if (!isVerified || user.email?.toLowerCase() !== ADMIN_EMAIL) {
-        return res.status(403).json({ error: "Forbidden: Administrator privileges required." });
-      }
-
-      (req as express.Request & { adminUser?: { uid: string; email: string } }).adminUser = {
-        uid: user.id,
-        email: user.email,
-      };
-      serverMetrics.adminCalls += 1;
-      return next();
+      return res.status(503).json({
+        error: "Cloud admin authentication is disabled.",
+      });
     } catch {
-      return res.status(401).json({ error: "Invalid or expired Supabase access token." });
+      return res.status(503).json({ error: "Cloud admin authentication is disabled." });
     }
   };
 
@@ -872,9 +787,7 @@ async function startServer() {
         geminiConfigured: Boolean(getAiClient()),
         stripeMode,
         indexNowConfigured: Boolean((process.env.INDEXNOW_KEY || "").trim()),
-        databaseProvider: "Supabase PostgreSQL",
-        supabaseConfigured: Boolean(getSupabaseServerConfig().url),
-        supabaseHost: getSupabaseServerConfig().host,
+        databaseProvider: "Local Storage",
         appOrigin: getSafeAppOrigin(req),
       },
       counters: {

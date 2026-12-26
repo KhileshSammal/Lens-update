@@ -172,7 +172,7 @@ export const DatabaseConsoleModal: React.FC<DatabaseConsoleModalProps> = ({
                     className="text-lg sm:text-xl font-serif font-bold text-text-main truncate"
                   >
                     {isAdmin
-                      ? "Explorer Account & Supabase Console"
+                      ? "Explorer Account & Data Console"
                       : "Explorer Account & Saved Routes"}
                   </h2>
                   <p className="text-xs text-text-dim font-sans truncate">
