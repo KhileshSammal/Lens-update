@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({isSsrBuild}) => {
   return {
+    publicDir: isSsrBuild ? false : undefined,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

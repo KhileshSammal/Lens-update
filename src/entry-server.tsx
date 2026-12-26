@@ -52,6 +52,7 @@ export function getPrerenderableRoutes(): string[] {
     "/disclaimer",
     "/shipping-policy",
     "/return-policy",
+    "/faq",
   ]);
 
   // Add every destination showcase page (e.g. /destination/thailand)

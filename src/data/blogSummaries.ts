@@ -22,6 +22,198 @@ export interface BlogPostSummary {
 
 export const BLOG_POST_SUMMARIES: readonly BlogPostSummary[] = [
   {
+    "id": "bangkok-to-koh-chang-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Bangkok to Koh Chang: Cheapest Bus & Ferry Round-Trip Guide",
+    "seoTitle": "Bangkok to Koh Chang: Cheapest Bus & Ferry Guide",
+    "keywords": [
+      "bangkok to koh chang cheapest route",
+      "bangkok to koh chang 12go bus ferry",
+      "bangkok to koh chang local bus 999",
+      "bangkok to koh chang round trip cost",
+      "ekkamai to koh chang bus ferry",
+      "koh chang to bangkok return bus",
+      "trat ao thammachat ferry price",
+      "bangkok to koh chang cheap transfer"
+    ],
+    "tag": "Itineraries",
+    "read": "5 Min Read",
+    "readingMinutes": 5,
+    "wordCount": 851,
+    "date": "Dec 26, 2026",
+    "img": "/assets/aistudio/route_bangkok_koh_chang.jpg",
+    "excerpt": "A simple, step-by-step round-trip guide from Bangkok to Koh Chang. Compare the cheapest local Bus 999 + pier ferry against 12Go combined tickets, with map links for every terminal and pier.",
+    "author": "Khilesh Sammal",
+    "introHook": "Koh Chang has no airport, so the cheapest way to reach the island is a bus or van to Trat Province followed by a short ferry ride. The whole trip takes around 6 hours each way. Use this plain-English guide to compare buying cheap tickets directly from local Thai operators versus booking an all-in-one ticket online—both going and coming back.",
+    "quickStats": {
+      "estimatedBudget": "660–760 THB round-trip (Local Bus + Ferry) | 900–1,400 THB round-trip (12Go Combined)",
+      "idealDuration": "5.5 to 7 hours each way (including ferry)",
+      "bestMonths": "November – April (calm sea & dry roads)",
+      "routeAccess": "Ekkamai / Mo Chit 2 / BKK Airport → Ao Thammachat Pier → Koh Chang",
+      "keyGear": "Small THB cash notes, light jacket for strong bus AC, waterproof bag cover"
+    }
+  },
+  {
+    "id": "bangkok-to-phuket-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Bangkok to Phuket: Cheapest Bus Round-Trip Guide (12Go vs Local)",
+    "seoTitle": "Bangkok to Phuket: Cheapest Bus Round-Trip Guide",
+    "keywords": [
+      "bangkok to phuket cheapest bus",
+      "bangkok to phuket 12go bus",
+      "bangkok to phuket local bus operators",
+      "bangkok to phuket round trip bus cost",
+      "sai tai mai to phuket bus 999",
+      "phuket to bangkok return overnight bus",
+      "bangkok to phuket bus vs flight",
+      "vip 24 bus bangkok to phuket"
+    ],
+    "tag": "Itineraries",
+    "read": "4 Min Read",
+    "readingMinutes": 4,
+    "wordCount": 747,
+    "date": "Dec 26, 2026",
+    "img": "/assets/aistudio/route_bangkok_phuket.jpg",
+    "excerpt": "Easy round-trip guide from Bangkok to Phuket by overnight bus. Compare 12Go versus local Thai companies, pick the best seat class, skip overpriced taxis, and check when flying is cheaper.",
+    "author": "Khilesh Sammal",
+    "introHook": "Bangkok to Phuket is roughly 840 km overland—a 12-to-14-hour overnight ride. When flights spike during holidays or when you carry heavy bags, a comfortable overnight coach is the cheapest way to travel and even saves you two nights of hotel costs. Here is a clear comparison between booking on 12Go and buying directly from local bus companies.",
+    "quickStats": {
+      "estimatedBudget": "1,300–1,950 THB round-trip (Local Bus) | 1,500–2,300 THB round-trip (12Go)",
+      "idealDuration": "12 to 14 hours each way (overnight)",
+      "bestMonths": "November – April (dry Andaman weather)",
+      "routeAccess": "Sai Tai Mai / Mo Chit 2 (Bangkok) ↔ Phuket Bus Terminal 2",
+      "keyGear": "Light hoodie for cold AC, neck pillow, eye mask, valuables in seat daypack"
+    }
+  },
+  {
+    "id": "bangkok-to-koh-samui-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Bangkok to Koh Samui: Cheapest Bus & Ferry Round-Trip Guide",
+    "seoTitle": "Bangkok to Koh Samui: Cheapest Bus & Ferry Guide",
+    "keywords": [
+      "bangkok to koh samui cheapest route",
+      "bangkok to koh samui 12go bus ferry",
+      "bangkok to koh samui local operators",
+      "bangkok to koh samui round trip cost",
+      "lomprayah vs raja ferry koh samui",
+      "koh samui to bangkok bus ferry return",
+      "surat thani donsak ferry to samui",
+      "bangkok to koh samui train and ferry"
+    ],
+    "tag": "Itineraries",
+    "read": "4 Min Read",
+    "readingMinutes": 4,
+    "wordCount": 703,
+    "date": "Dec 25, 2026",
+    "img": "/assets/aistudio/route_bangkok_koh_samui.jpg",
+    "excerpt": "Simple round-trip guide from Bangkok to Koh Samui. Compare 12Go joint tickets against local Transport Co., Raja Ferry, Seatran, Lomprayah, and night sleeper trains—plus the cheap URT flight hack.",
+    "author": "Khilesh Sammal",
+    "introHook": "Direct flights into Koh Samui Airport are expensive, so most budget travelers take an overnight bus or sleeper train to the coast and hop onto a ferry. Here is an easy, honest comparison of booking a connected 12Go ticket versus piecing together cheaper local Thai operators—both ways.",
+    "quickStats": {
+      "estimatedBudget": "1,550–2,120 THB round-trip (Local Bus + Ferry) | 2,200–3,200 THB round-trip (12Go / Lomprayah)",
+      "idealDuration": "11 to 14 hours each way (overnight coach or train + ferry)",
+      "bestMonths": "February – September (calm lower Gulf seas)",
+      "routeAccess": "Bangkok (Sai Tai Mai / Khao San) → Donsak or Chumphon → Koh Samui",
+      "keyGear": "Light jacket for AC, motion-sickness tablets, small THB cash notes"
+    }
+  },
+  {
+    "id": "bangkok-to-pattaya-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Bangkok to Pattaya: Cheapest Bus Guide (Ekkamai vs Mo Chit)",
+    "seoTitle": "Bangkok to Pattaya: Ekkamai vs Mo Chit Bus Guide",
+    "keywords": [
+      "bangkok to pattaya cheapest bus",
+      "ekkamai vs mo chit pattaya bus",
+      "roong reuang coach bangkok pattaya",
+      "bangkok to pattaya round trip cost",
+      "pattaya to bangkok return bus last bus",
+      "suvarnabhumi to pattaya direct bus",
+      "bangkok to pattaya 12go vs counter",
+      "pattaya 10 baht baht bus guide"
+    ],
+    "tag": "Itineraries",
+    "read": "4 Min Read",
+    "readingMinutes": 4,
+    "wordCount": 698,
+    "date": "Dec 25, 2026",
+    "img": "/assets/aistudio/route_bangkok_pattaya.jpg",
+    "excerpt": "The easiest round-trip guide from Bangkok to Pattaya under 320 THB. Compare Ekkamai vs Mo Chit 2 terminals, Roong Reuang Coach vs 12Go, and learn the 10 THB local baht bus loop.",
+    "author": "Khilesh Sammal",
+    "introHook": "Pattaya is only 150 km from Bangkok—about 2 to 2.5 hours by highway. Skip expensive 1,500 THB taxis. Clean, frequent air-conditioned coaches run directly between both cities all day for under 160 THB each way.",
+    "quickStats": {
+      "estimatedBudget": "262–320 THB round-trip (Local Bus) | 300–440 THB round-trip (Van / 12Go) | ~62 THB (Daily Train)",
+      "idealDuration": "2 to 2.5 hours each way (3+ hrs on weekend evenings)",
+      "bestMonths": "November – March (comfortable beach weather)",
+      "routeAccess": "Ekkamai / Mo Chit 2 / BKK Gate 8 ↔ North Pattaya Bus Terminal",
+      "keyGear": "10 THB coins for baht buses, light layer for bus AC"
+    }
+  },
+  {
+    "id": "hanoi-to-ha-long-bay-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Hanoi to Ha Long Bay: Cheapest Bus & Limousine Round-Trip Guide",
+    "seoTitle": "Hanoi to Ha Long Bay: Cheapest Bus & Limousine Guide",
+    "keywords": [
+      "hanoi to ha long bay cheapest bus",
+      "hanoi to halong bay round trip cost",
+      "hanoi to ha long limousine vs local bus",
+      "my dinh gia lam to bai chay bus",
+      "hanoi to ha long bay vexere 12go",
+      "tuan chau marina bus return to hanoi",
+      "ha long international cruise port transfer",
+      "cheap transfer hanoi to ha long bay"
+    ],
+    "tag": "Itineraries",
+    "read": "4 Min Read",
+    "readingMinutes": 4,
+    "wordCount": 702,
+    "date": "Dec 24, 2026",
+    "img": "/assets/aistudio/route_hanoi_halong_bay.jpg",
+    "excerpt": "Clear round-trip guide between Hanoi and Ha Long Bay. Compare cheap local buses from My Dinh/Gia Lam against Old Quarter limousine vans, with map links to both cruise ports.",
+    "author": "Khilesh Sammal",
+    "introHook": "Thanks to the modern coastal expressway, Hanoi to Ha Long Bay takes just 2.5 to 3 hours. The key choice is simple: save maximum cash with a local public coach to Bai Chay Bus Station, or pay a little more for a comfortable limousine van that picks you up right at your Old Quarter hotel and drops you at the boat pier.",
+    "quickStats": {
+      "estimatedBudget": "340,000–520,000 VND round-trip (Local Bus + Grab) | 500,000–800,000 VND round-trip (Limousine)",
+      "idealDuration": "2.5 to 3 hours each way via expressway",
+      "bestMonths": "March – May & September – November (clearer skies & calm water)",
+      "routeAccess": "Hanoi Old Quarter / My Dinh / Gia Lam ↔ Tuan Chau or Ha Long Cruise Port",
+      "keyGear": "Saved pier map pin, light jacket for strong van AC, small VND cash"
+    }
+  },
+  {
+    "id": "kuala-lumpur-to-langkawi-round-trip-cheapest",
+    "rootSlug": true,
+    "title": "Kuala Lumpur to Langkawi: Cheapest Bus, Ferry & Flight Guide",
+    "seoTitle": "KL to Langkawi: Cheapest Bus, Ferry & Flight Guide",
+    "keywords": [
+      "kuala lumpur to langkawi cheapest route",
+      "kl to langkawi bus and ferry round trip",
+      "tbs to kuala perlis bus langkawi ferry",
+      "kuala perlis vs kuala kedah ferry",
+      "langkawi ferry line ticket price",
+      "kl to langkawi bus ferry vs flight",
+      "ktm ets arau to langkawi",
+      "langkawi to kuala lumpur return ferry"
+    ],
+    "tag": "Itineraries",
+    "read": "4 Min Read",
+    "readingMinutes": 4,
+    "wordCount": 703,
+    "date": "Dec 23, 2026",
+    "img": "/assets/aistudio/route_kl_langkawi.jpg",
+    "excerpt": "Honest round-trip guide from Kuala Lumpur to Langkawi. Compare TBS buses + official Langkawi Ferry Line (Kuala Perlis vs Kuala Kedah), KTM ETS trains, and when budget flights actually cost less.",
+    "author": "Khilesh Sammal",
+    "introHook": "To reach Langkawi overland from Kuala Lumpur, you ride a bus or train north to a coastal jetty, then cross by ferry into Kuah Jetty (~9 to 10.5 hours total). Before committing to that overnight trip, always compare it with carry-on flight deals—because on quiet weekdays, flying actually costs about the same and saves 8 hours!",
+    "quickStats": {
+      "estimatedBudget": "135–175 MYR round-trip (Bus + Ferry) | 240–340 MYR (ETS Train + Ferry) | 100–180 MYR (Promo Flight)",
+      "idealDuration": "9 to 10.5 hours overland each way | ~1 hour by flight",
+      "bestMonths": "November – April (calm seas & sunny island days)",
+      "routeAccess": "TBS / KL Sentral → Kuala Perlis or Kuala Kedah ↔ Kuah Jetty, Langkawi",
+      "keyGear": "Warm jacket for cold ferry/bus AC, offline ferry QR ticket, Grab app"
+    }
+  },
+  {
     "id": "songkran-festival-2027-thailand-guide",
     "rootSlug": true,
     "title": "Songkran Festival 2027 Thailand Guide: Dates, Best Cities & Tips",

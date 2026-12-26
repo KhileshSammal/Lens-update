@@ -1033,7 +1033,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:loc>https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
       <image:title>Thailand Dec 2026 Expedition — Bangkok, Koh Chang &amp; Pattaya Itinerary</image:title>
     </image:image>
   </url>
